@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# build output
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# hosting
+.vercel/
+
+# tests
+/coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# logs
+*.log
+
+# env (commit .env.example only)
+.env
+.env.*
+!.env.example
+
+# local agent settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# raw source data and personal documents never enter this public repo
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.ods
+Resume/

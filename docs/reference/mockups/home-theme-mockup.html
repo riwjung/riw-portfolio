@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riw Portfolio — Home theme mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+  /* Theme A: dark indigo + orange */
+  [data-theme="dark"] {
+    --bg: #0A0F2E; --surface: #111842; --panel: #161F52;
+    --line: rgba(205, 212, 255, 0.12); --line-strong: rgba(205, 212, 255, 0.28);
+    --text: #EEF0FA; --muted: #AEB5DA;
+    --orange: #FF8A3D; --orange-text: #FF8A3D; --on-orange: #1A0D03;
+    --indigo: #9AA5FF; --photo-block: #26338F; --band: #1B2466;
+    --dot: rgba(174, 181, 218, 0.22); --chip-bg: rgba(127, 140, 255, 0.16); --chip-text: #CBD0FF;
+  }
+  /* Theme B: light + indigo ink + orange */
+  [data-theme="light"] {
+    --bg: #F5F6FB; --surface: #FFFFFF; --panel: #ECEEF8;
+    --line: #DDE0EE; --line-strong: #B9BEDA;
+    --text: #141B4D; --muted: #4B527E;
+    --orange: #FF7A2F; --orange-text: #C2410C; --on-orange: #141B4D;
+    --indigo: #2D3BA8; --photo-block: #26338F; --band: #141B4D;
+    --dot: rgba(20, 27, 77, 0.14); --chip-bg: #E8EAFB; --chip-text: #26338F;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans Thai', system-ui, sans-serif; font-size: 16px; line-height: 1.6; transition: background .25s, color .25s; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  .display { font-family: 'Bai Jamjuree', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .eyebrow { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-text); }
+  h2.section-title { margin: 0; font-family: 'Bai Jamjuree', sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+  h3.sub { margin: 0; font-family: 'Bai Jamjuree', sans-serif; font-weight: 600; font-size: 24px; }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--orange); color: var(--on-orange); }
+  .btn-outline { border-color: var(--line-strong); color: var(--text); }
+  .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--indigo); font-weight: 600; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .chip { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-text); font-size: 13px; font-weight: 500; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  section.pad { padding-top: 104px; padding-bottom: 104px; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 12px; padding-bottom: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: 'Bai Jamjuree', sans-serif; font-weight: 700; font-size: 22px; }
+  .logo-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--orange); color: var(--on-orange); display: grid; place-items: center; font-size: 18px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 10px 0; }
+  .nav-links a.active { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--orange); }
+  .seg { display: flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; cursor: pointer; border-radius: 999px; min-width: 44px; min-height: 38px; padding: 0 12px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; background: transparent; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--orange); color: var(--on-orange); }
+
+  /* Hero */
+  .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px; padding-top: 88px; padding-bottom: 104px; }
+  .hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .hero h1 { margin: 0; font-family: 'Bai Jamjuree', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 80px); line-height: 1.04; letter-spacing: -.02em; }
+  .accent { color: var(--orange-text); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; color: var(--muted); }
+  .meta span { display: inline-flex; align-items: center; gap: 8px; }
+  .photo-col { flex: 0 1 360px; display: flex; justify-content: center; padding: 28px; }
+  .photo { position: relative; width: 300px; max-width: 100%; aspect-ratio: 3 / 4; }
+  .photo .block { position: absolute; top: 28px; left: 28px; right: -28px; bottom: -28px; border-radius: 28px; background: var(--photo-block); }
+  .photo .ring { position: absolute; top: -18px; left: -18px; width: 92px; height: 92px; border: 3px solid var(--orange); border-radius: 22px; }
+  .photo img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
+  .photo .badge { position: absolute; left: -36px; bottom: 40px; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(10, 15, 46, .18); font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .photo .badge b { font-family: 'Bai Jamjuree', sans-serif; font-size: 24px; color: var(--orange-text); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; padding-top: 36px; padding-bottom: 36px; }
+  .stat b { display: block; font-family: 'Bai Jamjuree', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: var(--orange-text); margin-bottom: 6px; }
+  .stat span { font-size: 15px; color: var(--muted); }
+  .pending { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 6px; border: 1px dashed var(--orange-text); color: var(--orange-text); font-size: 11px; font-family: 'IBM Plex Mono', monospace; vertical-align: middle; }
+
+  /* About */
+  .about { display: flex; flex-wrap: wrap; gap: 56px; }
+  .about-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .facts { flex: 1 1 400px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 20px; }
+  .facts dt { color: var(--muted); font-size: 14px; }
+  .facts dd { margin: 0; font-weight: 600; }
+
+  /* Resume */
+  .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .head-row > div { display: flex; flex-direction: column; gap: 12px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 56px; }
+  .col-wide { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .col-narrow { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .timeline { list-style: none; margin: 0 0 0 7px; padding: 0; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 32px; }
+  .timeline li { position: relative; padding-left: 28px; }
+  .timeline li::before { content: ""; position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--indigo); border: 3px solid var(--surface); }
+  .timeline li.now::before { background: var(--orange); }
+  .timeline p { margin: 0; }
+  .date { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
+  .now .date { color: var(--orange-text); }
+  .role { margin-top: 4px !important; font-weight: 600; font-size: 19px; }
+  .edu { padding: 18px 20px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .edu p { margin: 0; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .skill-group { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { cursor: pointer; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; }
+  .filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
+  .project { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+  .project:hover { transform: translateY(-4px); border-color: var(--orange); }
+  .project[hidden] { display: none; }
+  .thumb { position: relative; height: 168px; display: grid; place-items: center; background-color: var(--panel); background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+  .thumb svg { width: 60px; height: 60px; stroke: var(--orange); }
+  .thumb .cat { position: absolute; top: 14px; left: 14px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+  .project-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 22px; }
+  .project-body .row { display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .project-body h3 { margin: 0; font-family: 'Bai Jamjuree', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.25; }
+  .project-body p { margin: 0; font-size: 15px; color: var(--muted); }
+  .project-body .chip { font-size: 12px; padding: 3px 10px; }
+  .project-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .impact { font-weight: 600; font-size: 14px; color: var(--orange-text); }
+
+  /* Contact */
+  .contact { position: relative; overflow: hidden; max-width: 1136px; margin: 0 auto; padding: 64px 56px; border-radius: 28px; background: var(--band); color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .contact .ring { position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; border: 30px solid var(--orange); }
+  .contact-text { position: relative; flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .contact .eyebrow { color: #FFB27A; }
+  .contact h2 { color: #FFFFFF; font-size: clamp(30px, 3.6vw, 44px); }
+  .contact-actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-ghost { border-color: rgba(255, 255, 255, .4); color: #FFFFFF; }
+
+  footer { border-top: 1px solid var(--line); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 24px; font-size: 14px; color: var(--muted); }
+
+  /* Mockup control panel (not part of the site) */
+  .mock-panel { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; color: #141B4D; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); font-size: 13px; font-family: 'IBM Plex Sans Thai', sans-serif; }
+  .mock-panel strong { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #4B527E; }
+  .mock-panel .seg { border-color: #B9BEDA; }
+  .mock-panel .seg button { color: #4B527E; font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 13px; }
+  .mock-panel .seg button[aria-pressed="true"] { background: #141B4D; color: #FFFFFF; }
+
+  @media (max-width: 640px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .contact { padding: 40px 24px; }
+    .photo .badge { left: -12px; }
+    section.pad { padding-top: 72px; padding-bottom: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-panel" role="region" aria-label="Mockup controls">
+  <strong>Mockup</strong>
+  <div class="seg" role="group" aria-label="Theme">
+    <button type="button" data-theme-btn="dark" aria-pressed="true">A · Dark</button>
+    <button type="button" data-theme-btn="light" aria-pressed="false">B · Light</button>
+  </div>
+</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">R</span><span>Riw<span class="accent">.</span></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="active" href="#top" data-i18n="navHome">Home</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#projects" data-i18n="navProjects">Projects</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="th" aria-pressed="false">TH</button>
+      </div>
+      <a class="btn btn-primary" style="min-height:44px;padding:0 18px;font-size:15px" href="#" data-i18n="cv">Download CV</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="mono accent" style="margin:0;font-size:14px;letter-spacing:.04em">// manufacturing apps · AI workflows · automation</p>
+      <div>
+        <p class="muted" style="margin:0 0 6px;font-size:22px;font-weight:500" data-i18n="hi">Hi, I'm</p>
+        <h1 id="hero-title">Sawettachat<br>Suthum <span class="accent" data-i18n="nick">(Riw)</span></h1>
+      </div>
+      <p class="muted" style="margin:0;max-width:560px;font-size:19px" data-i18n="tagline">Senior Programmer building manufacturing apps, AI workflows and automation that factory teams use every day.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-primary" href="#projects"><span data-i18n="ctaProjects">View projects</span> →</a>
+        <a class="btn btn-outline" href="#" data-i18n="cv">Download CV</a>
+      </div>
+      <div class="meta">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg>Chiang Mai, Thailand</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18"/></svg>Senior Programmer @ Hana Microelectronics</span>
+      </div>
+    </div>
+    <div class="photo-col">
+      <div class="photo">
+        <div class="block" aria-hidden="true"></div>
+        <div class="ring" aria-hidden="true"></div>
+        <img src="photo.jpeg" alt="Portrait of Sawettachat Suthum">
+        <div class="badge"><b>3+</b><span>years shipping<br>production systems</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Highlights">
+    <div class="wrap stats">
+      <div class="stat"><b>21</b><span>projects delivered, Jan–Sep 2026</span></div>
+      <div class="stat"><b>~6.7M</b><span>THB estimated yearly savings</span><span class="pending">ask owner</span></div>
+      <div class="stat"><b>5</b><span>departments served (QM, OP4, PE, QE, IT)</span></div>
+      <div class="stat"><b>Web · AI · RFID</b><span>from browser to serial port</span></div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap pad about" aria-labelledby="about-title">
+    <div class="about-text">
+      <p class="eyebrow">01 / About</p>
+      <h2 id="about-title" class="section-title" data-i18n="about">About me</h2>
+      <p class="muted" style="margin:0;font-size:18px" data-i18n="bio">I'm Riw, a Senior Programmer at Hana Microelectronics in Lamphun. I build the web systems factory teams rely on (document control, training, RFID tracking and AI-assisted workflows) with a focus on controlled approvals, clean data and traceability. I'm also studying for a Master's in Software Engineering at Chiang Mai University.</p>
+      <a class="link" href="#"><span data-i18n="moreAbout">More about me</span>&nbsp;→</a>
+    </div>
+    <dl class="facts">
+      <div class="card"><dt>Based in</dt><dd>Chiang Mai, Thailand</dd></div>
+      <div class="card"><dt>Now</dt><dd>Senior Programmer, Hana Microelectronics</dd></div>
+      <div class="card"><dt>Studying</dt><dd>MSc Software Engineering, CMU</dd></div>
+      <div class="card"><dt>Languages</dt><dd>Thai (native) · English (professional)</dd></div>
+      <div class="card"><dt>Off the keyboard</dt><dd>Boxing · Football · Cooking</dd></div>
+    </dl>
+  </section>
+
+  <section id="resume" class="band" aria-labelledby="resume-title">
+    <div class="wrap pad" style="display:flex;flex-direction:column;gap:56px">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow">02 / Resume</p>
+          <h2 id="resume-title" class="section-title" data-i18n="resume">Resume</h2>
+        </div>
+        <a class="btn btn-outline" href="#"><span data-i18n="cv">Download CV</span> (.pdf)</a>
+      </div>
+      <div class="cols">
+        <div class="col-wide">
+          <h3 class="sub" data-i18n="experience">Experience</h3>
+          <ol class="timeline">
+            <li class="now">
+              <p class="date">Jan 2024 — Present</p>
+              <p class="role">Senior Programmer</p>
+              <p class="muted">Hana Microelectronics, Lamphun · LPN2 (2024), LPN1 (2025)</p>
+              <p class="muted" style="margin-top:8px;font-size:15px">Manufacturing web apps, a private AI chatbot with human approval, UHF RFID integration, SQL-backed BI reports and automated follow-ups.</p>
+            </li>
+            <li>
+              <p class="date">2023 · 5 months</p>
+              <p class="role">USA Work and Travel</p>
+              <p class="muted">Bonita Beach Hotel and Tino's Mexican Grill, Ocean City, Maryland</p>
+            </li>
+            <li>
+              <p class="date">2022 · 3 months</p>
+              <p class="role">System Engineer Intern</p>
+              <p class="muted">Hana Microelectronics, Lamphun</p>
+              <p class="muted" style="margin-top:8px;font-size:15px">Configured TP-Link Omada wireless controllers and Cisco switches.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="col-narrow">
+          <h3 class="sub" data-i18n="education">Education</h3>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="edu"><p class="mono accent" style="font-size:13px">2026 — Present</p><p style="margin-top:4px;font-weight:600">MSc Software Engineering (CAMT)</p><p class="muted" style="font-size:15px">Chiang Mai University</p></div>
+            <div class="edu"><p class="date">2019 — 2023</p><p style="margin-top:4px;font-weight:600">B.Eng Information Systems and Network Engineering</p><p class="muted" style="font-size:15px">Chiang Mai University · International Program</p></div>
+            <div class="edu"><p class="date">2017 — 2018</p><p style="margin-top:4px;font-weight:600">Exchange year</p><p class="muted" style="font-size:15px">Spackenkill High School, New York, USA</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <h3 class="sub" data-i18n="skills">Skills</h3>
+        <div class="skills">
+          <div class="skill-group"><p style="margin:0;font-weight:600">Development</p><div class="chips">
+            <span class="chip">C#</span><span class="chip">VB.NET</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">React / Next.js</span><span class="chip">Vue.js</span><span class="chip">Node.js / Express</span><span class="chip">PHP</span><span class="chip">Tailwind CSS</span><span class="chip">Visual FoxPro</span><span class="chip">Python (basic)</span>
+          </div></div>
+          <div class="skill-group"><p style="margin:0;font-weight:600">Data and integration</p><div class="chips">
+            <span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Firebase</span><span class="chip">REST APIs</span><span class="chip">Web Serial API</span><span class="chip">Open WebUI</span><span class="chip">Telegram Bot</span><span class="chip">UiPath</span><span class="chip">Valor BI</span><span class="chip">Excel automation</span>
+          </div></div>
+          <div class="skill-group"><p style="margin:0;font-weight:600">Infrastructure and design</p><div class="chips">
+            <span class="chip">Switches and access points</span><span class="chip">NAS / QNAP</span><span class="chip">TP-Link routers</span><span class="chip">Firewalls</span><span class="chip">Figma</span><span class="chip">Canva</span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap pad" aria-labelledby="projects-title" style="display:flex;flex-direction:column;gap:32px">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">03 / Projects</p>
+        <h2 id="projects-title" class="section-title" data-i18n="projects">Highlight projects</h2>
+      </div>
+      <a class="link" href="#"><span data-i18n="allProjects">View all projects</span>&nbsp;→</a>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="web" aria-pressed="false">Web apps</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
+      <button type="button" data-filter="iot" aria-pressed="false">Hardware &amp; IoT</button>
+    </div>
+    <div class="grid">
+      <article class="project" data-cat="web">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h4"/></svg><span class="cat">Web app</span></div>
+        <div class="project-body">
+          <div class="row"><span>2026</span><span>PE · QE</span></div>
+          <h3>Document Creation Platform</h3>
+          <p>Moved controlled Process Flow authoring out of Excel into a web app: SAP routing import, sub-processes, rejection loops, revision control and publishing with release locking.</p>
+          <div class="chips"><span class="chip">SAP routing import</span><span class="chip">Revision control</span><span class="chip">Concurrency control</span><span class="chip">Scoped access</span></div>
+          <div class="project-foot"><span class="impact">Est. 5.6M THB / year</span><a class="link" style="font-size:14px" href="#"><span data-i18n="readMore">Read more</span>&nbsp;→</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="ai">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z M8.5 10.5h1 M11.5 10.5h1 M14.5 10.5h1"/></svg><span class="cat">AI &amp; automation</span></div>
+        <div class="project-body">
+          <div class="row"><span>2026</span><span>IT · QM</span></div>
+          <h3>Private AI Chatbot for PDM</h3>
+          <p>Engineers handle routine PDM requests through a chatbot on a private AI server. An expert approves every change in Telegram before it reaches PDM.</p>
+          <div class="chips"><span class="chip">Open WebUI</span><span class="chip">Telegram Bot</span><span class="chip">PDM API</span><span class="chip">Human approval</span></div>
+          <div class="project-foot"><span class="impact">Proof of concept · phase 4</span><a class="link" style="font-size:14px" href="#"><span data-i18n="readMore">Read more</span>&nbsp;→</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="iot">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a11 11 0 0 1 16 0 M7 12a7 7 0 0 1 10 0 M10 15a3 3 0 0 1 4 0 M12 18.5v.5"/></svg><span class="cat">Hardware &amp; IoT</span></div>
+        <div class="project-body">
+          <div class="row"><span>2026</span><span>QM</span></div>
+          <h3>UHF RFID Garment Tracking</h3>
+          <p>Connected UHF readers to the laundry-request web app over the Web Serial API, so staff scan a whole batch of ESD garments at once and track each garment's cycle.</p>
+          <div class="chips"><span class="chip">Web Serial API</span><span class="chip">UHF RFID</span><span class="chip">Serial commands</span></div>
+          <div class="project-foot"><span class="impact">Est. 746K THB / year</span><a class="link" style="font-size:14px" href="#"><span data-i18n="readMore">Read more</span>&nbsp;→</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="web">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z M9 12l2 2l4-4"/></svg><span class="cat">Web app</span></div>
+        <div class="project-body">
+          <div class="row"><span>2026</span><span>QM</span></div>
+          <h3>X-Ray Centralization Portal</h3>
+          <p>One portal for the X-ray inspection team: a landing page they edit themselves, a machine database, film badge requests with reminders, and training records.</p>
+          <div class="chips"><span class="chip">Self-service CMS</span><span class="chip">File uploads</span><span class="chip">Email alerts</span></div>
+          <div class="project-foot"><span class="impact">4 systems in one portal</span><a class="link" style="font-size:14px" href="#"><span data-i18n="readMore">Read more</span>&nbsp;→</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="web">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5l10 5l-10 5z M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5 M22 9v6"/></svg><span class="cat">Web app</span></div>
+        <div class="project-body">
+          <div class="row"><span>2026</span><span>Company-wide</span></div>
+          <h3>Hana E-Learning Center</h3>
+          <p>Course platform where admins build their own courses, quizzes, time limits and passing scores, with per-course owners and automated email escalation.</p>
+          <div class="chips"><span class="chip">Quiz engine</span><span class="chip">Role-based admin</span><span class="chip">Email escalation</span></div>
+          <div class="project-foot"><span class="impact">Est. 23K THB / year</span><a class="link" style="font-size:14px" href="#"><span data-i18n="readMore">Read more</span>&nbsp;→</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="web">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2"/></svg><span class="cat">Web app</span></div>
+        <div class="project-body">
+          <div class="row"><span>2026</span><span>OP4 Automotive</span></div>
+          <h3>Customer Change-Management Portal</h3>
+          <p>External portal where automotive customers review and approve engineering change notices online, secured with authenticator-app 2FA and a full audit trail.</p>
+          <div class="chips"><span class="chip">TOTP 2FA</span><span class="chip">Audit trail</span><span class="chip">External access</span></div>
+          <div class="project-foot"><span class="impact">Est. 25K THB / year</span><a class="link" style="font-size:14px" href="#"><span data-i18n="readMore">Read more</span>&nbsp;→</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title" style="padding:0 32px 104px">
+    <div class="contact">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="contact-text">
+        <p class="eyebrow">04 / Contact</p>
+        <h2 id="contact-title" class="section-title" data-i18n="contact">Let's build something useful.</h2>
+        <p style="margin:0;max-width:520px;font-size:18px;color:#CDD2F2" data-i18n="contactSub">Open to conversations about software engineering, manufacturing systems and automation.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:sawettachatsuthum@gmail.com" data-i18n="email">Email me</a>
+        <a class="btn btn-ghost" href="#">LinkedIn</a>
+        <a class="btn btn-ghost" href="#">GitHub</a>
+        <a class="btn btn-ghost" href="#">LINE</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Sawettachat Suthum · Designed and built by Riw</span>
+    <a class="link" style="color:var(--muted)" href="#top"><span data-i18n="backTop">Back to top</span>&nbsp;↑</a>
+  </div>
+</footer>
+
+<script>
+  const dict = {
+    en: {
+      navHome: 'Home', navAbout: 'About', navProjects: 'Projects', navContact: 'Contact',
+      cv: 'Download CV', hi: "Hi, I'm", nick: '(Riw)',
+      tagline: 'Senior Programmer building manufacturing apps, AI workflows and automation that factory teams use every day.',
+      ctaProjects: 'View projects', about: 'About me', moreAbout: 'More about me',
+      bio: "I'm Riw, a Senior Programmer at Hana Microelectronics in Lamphun. I build the web systems factory teams rely on (document control, training, RFID tracking and AI-assisted workflows) with a focus on controlled approvals, clean data and traceability. I'm also studying for a Master's in Software Engineering at Chiang Mai University.",
+      resume: 'Resume', experience: 'Experience', education: 'Education', skills: 'Skills',
+      projects: 'Highlight projects', allProjects: 'View all projects', readMore: 'Read more',
+      contact: "Let's build something useful.",
+      contactSub: 'Open to conversations about software engineering, manufacturing systems and automation.',
+      email: 'Email me', backTop: 'Back to top'
+    },
+    th: {
+      navHome: 'หน้าแรก', navAbout: 'เกี่ยวกับ', navProjects: 'ผลงาน', navContact: 'ติดต่อ',
+      cv: 'ดาวน์โหลด CV', hi: 'สวัสดีครับ ผมชื่อ', nick: '(ริว)',
+      tagline: 'Senior Programmer ที่พัฒนาแอปสำหรับงานผลิต, AI workflow และระบบอัตโนมัติ ที่ทีมในโรงงานใช้งานจริงทุกวัน',
+      ctaProjects: 'ดูผลงาน', about: 'เกี่ยวกับผม', moreAbout: 'อ่านเพิ่มเติม',
+      bio: 'ผมชื่อริว ทำงานเป็น Senior Programmer ที่ Hana Microelectronics ลำพูน พัฒนาระบบเว็บที่ทีมในโรงงานใช้งานจริง ทั้งระบบควบคุมเอกสาร ระบบฝึกอบรม ระบบติดตามด้วย RFID และ workflow ที่มี AI ช่วย โดยเน้นการอนุมัติที่ควบคุมได้ ข้อมูลที่ถูกต้อง และการตรวจสอบย้อนกลับได้ ตอนนี้กำลังเรียนปริญญาโทสาขาวิศวกรรมซอฟต์แวร์ที่มหาวิทยาลัยเชียงใหม่',
+      resume: 'ประวัติย่อ', experience: 'ประสบการณ์ทำงาน', education: 'การศึกษา', skills: 'ทักษะ',
+      projects: 'ผลงานเด่น', allProjects: 'ดูผลงานทั้งหมด', readMore: 'อ่านต่อ',
+      contact: 'มาสร้างสิ่งที่มีประโยชน์ด้วยกันครับ',
+      contactSub: 'ยินดีคุยเรื่องงานพัฒนาซอฟต์แวร์ ระบบสำหรับงานผลิต และระบบอัตโนมัติ',
+      email: 'ส่งอีเมล', backTop: 'กลับขึ้นด้านบน'
+    }
+  };
+
+  function press(group, attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach((b) => {
+      if (group && !group.contains(b)) return;
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+
+  document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-theme-btn');
+      document.documentElement.setAttribute('data-theme', theme);
+      press(null, 'data-theme-btn', theme);
+    });
+  });
+
+  document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang-btn');
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+      press(null, 'data-lang-btn', lang);
+    });
+  });
+
+  document.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.getAttribute('data-filter');
+      document.querySelectorAll('.project').forEach((card) => {
+        card.hidden = f !== 'all' && card.getAttribute('data-cat') !== f;
+      });
+      press(null, 'data-filter', f);
+    });
+  });
+</script>
+</body>
+</html>
