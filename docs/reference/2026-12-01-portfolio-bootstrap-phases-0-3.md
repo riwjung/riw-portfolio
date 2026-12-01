@@ -128,6 +128,18 @@ Resume/
 Run: `cd "$REPO" && touch probe.csv && git status --porcelain && rm probe.csv`
 Expected: only `?? .gitignore` (the new, untracked `.gitignore`); no `probe.csv` line, because the CSV is ignored.
 
+- [ ] **Step 3: Write `.gitattributes`** (added during execution on 2026-12-01: this machine has `core.autocrlf=true`, which would check files out with CRLF and make Biome's LF formatting check fail; the owner also works on macOS)
+
+```gitattributes
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.woff2 binary
+```
+
 ### Task 0.3: Root `AGENTS.md`, `CLAUDE.md`, `README.md`
 
 **Files:**
