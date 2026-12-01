@@ -8,7 +8,7 @@ The user (project owner, maintains everything) prefers Thai in conversation. Cod
 
 ## What this repo is
 
-The personal portfolio website of Sawettachat Suthum (Riw): one Next.js app, built as a static export and hosted on Vercel. The repo root is also the gb-sdlc root (decisions D01, D15). Remote: not created yet (owner step), branch `main`.
+The personal portfolio website of Sawettachat Suthum (Riw): one Next.js app, built as a static export and hosted on Vercel. The repo root is also the gb-sdlc root (decisions D01, D15). Remote: `origin` = https://github.com/riwjung/riw-portfolio (public), branch `main`.
 
 | Path | State |
 |---|---|

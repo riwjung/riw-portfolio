@@ -7,17 +7,19 @@
 
 ## 1. Executive Summary & Progress
 
-- **Project Status**: `INITIALIZED` <!-- INITIALIZED | SPEC_DRAFTING | PLANNING | EXECUTING | VERIFYING | IDLE -->
+- **Project Status**: `PLANNING` <!-- INITIALIZED | SPEC_DRAFTING | PLANNING | EXECUTING | VERIFYING | IDLE -->
 - **Last Updated**: 2026-12-01
-- **Active Session Agent**: Developer + Claude Code (bootstrap)
-- **Progress Snapshot**: Bootstrap phases 0 to 3 are done. The Next.js scaffold builds as a static export, and check, unit tests and E2E pass. The next step is the Spectre session for SPEC-001.
+- **Active Session Agent**: Developer + Claude Code (Spectre)
+- **Progress Snapshot**: Bootstrap phases 0 to 3 are done and pushed to GitHub (`origin/main`, 2026-12-01). The Spectre session for SPEC-001 is done: SPEC-001a (site foundation + TODO-010) and SPEC-001b (CSP hashes, TODO-009) are APPROVED (Spectre audit PASSED, owner sign-off 2026-12-01), with decisions D17–D26. Planning SPEC-001a waits for two owner inputs.
 
 ### Milestone Checklist
 - [x] Bootstrap phase 0: repository skeleton (2026-12-01)
 - [x] Bootstrap phase 1: context and decisions (2026-12-01)
 - [x] Bootstrap phase 2: gb-sdlc framework (2026-12-01)
 - [x] Bootstrap phase 3: Next.js scaffold, toolchain, CI (2026-12-01)
-- [ ] SPEC-001: site foundation (i18n routing, layout, design tokens and fonts, content schemas, `/` redirect)
+- [x] Repository pushed to GitHub: https://github.com/riwjung/riw-portfolio (public, 2026-12-01)
+- [ ] SPEC-001a: site foundation (i18n routing, layout, design tokens and fonts, content schemas, `/` redirect, wider public-safe guard)
+- [ ] SPEC-001b: CSP hashes (TODO-009)
 - [ ] SPEC-002: pages and real content (home, about, projects, case studies)
 - [ ] Deploy to Vercel (owner steps in `docs/deployment.md`)
 
@@ -27,7 +29,8 @@
 
 - **Working Components**:
   - `docs/context/`: overview, current state, architecture (proposal), content model, roadmap, open decisions, glossary
-  - `docs/decisions/`: D01–D16
+  - `docs/decisions/`: D01–D26
+  - `docs/specs/`: SPEC-001a and SPEC-001b (APPROVED), `OUT_OF_SCOPE.md`
   - `.gb-sdlc/`, `.claude/skills/gb-*`: copied from MaeMorKratai `backend/` on 2026-12-01; project wording adjusted in the three skill wrappers and in `GEMINI.md` section 0
   - Next.js scaffold: placeholder page, static export to `out/`, `vercel.json` security headers (also applied to the local E2E server), public-safe guard, CI workflow
   - `docs/knowledges/code-standards.md` and `docs/architectures/tech-stack.md`: the toolchain is in place; plans must not re-bootstrap it
@@ -42,8 +45,8 @@
 
 ## 3. Active In-Flight Work
 
-- **Active Spec**: None
-- **Active Plan**: None. The bootstrap follows `docs/reference/2026-12-01-portfolio-bootstrap-phases-0-3.md`.
+- **Active Spec**: `docs/specs/SPEC-001a-site-foundation.md` (`APPROVED`, complexity `complex`) and `docs/specs/SPEC-001b-csp-hashes.md` (`APPROVED`, complexity `standard`; runs after SPEC-001a). Research notes: `docs/researches/2026-12-01-*`.
+- **Active Plan**: None.
 - **Current Task In-Flight**: None
 - **Active Battleground**: None
 
@@ -52,12 +55,14 @@
 ## 4. Leftovers, Blockers & Next Steps
 
 ### Immediate Next Steps (For Next Agent / Developer)
-1. [ ] Spectre session with the owner for SPEC-001 site foundation (workflow 01). Include TODO-009 (CSP hashes) in its research step and consider TODO-010 (wider public-safe guard).
-2. [ ] Owner answers the open items in docs/context/08-open-decisions.md before SPEC-002.
+1. [ ] Owner inputs for SPEC-001a (its Appendix E), needed before planning: the path of the web CV without the home address (D20), and the MaeMorKratai start month (`YYYY-MM`; the project is ongoing, D26).
+2. [ ] Then run the planning flow for SPEC-001a: `/gb-plan docs/specs/SPEC-001a-site-foundation.md` (plan estimator, parallel planners, plan auditor) into `docs/plans/`. SPEC-001b is planned after SPEC-001a is verified.
+3. [ ] Owner: add the `main` ruleset (docs/deployment.md step 2; CI has run once, so the checks are selectable), then import into Vercel (step 3).
+4. [ ] Owner answers the open items in docs/context/08-open-decisions.md before SPEC-002.
 
 ### Leftovers & Technical Nuances
 - **Leftover Tasks**: the open items in `docs/context/08-open-decisions.md`.
-- **Known Blockers / Warnings**: The repo is public (D03): never copy files from PortfolioWeb\Resume\ except the CV PDF and the portrait. Local Node.js 26 comes from nvm-windows (`C:\nvm4w\nodejs`); a shell or editor opened before the install may still resolve Node.js 22, so check `node -v` first. Commits use the repo-local `user.email` `sawettachatsuthum@gmail.com`; on any other machine, set it before the first commit. SPEC-002: strip metadata from the CV PDF and the portrait before committing them (TODO-010).
+- **Known Blockers / Warnings**: The repo is public (D03): never copy files from PortfolioWeb\Resume\ except the CV PDF and the portrait. Local Node.js 26 comes from nvm-windows (`C:\nvm4w\nodejs`); a shell or editor opened before the install may still resolve Node.js 22, so check `node -v` first. Commits use the repo-local `user.email` `sawettachatsuthum@gmail.com`; on any other machine, set it before the first commit. Strip metadata before committing binaries: the CV PDF in SPEC-001a (D20), the portrait in SPEC-002.
 
 ---
 
@@ -85,3 +90,5 @@
 | 2026-12-01 | Owner + Claude Code | Bootstrap design approved. Phases 0–2 done. |
 | 2026-12-01 | Owner + Claude Code | Phase 3 done: Next.js scaffold, Vitest, Playwright, CI, vercel.json headers. |
 | 2026-12-01 | Owner + Claude Code | Final bootstrap review: commit emails rewritten to the public address before any push; `npm start` serves with the production headers; TODO-009 and TODO-010 added; doc fixes. |
+| 2026-12-01 | Owner + Claude Code | Pushed `main` to https://github.com/riwjung/riw-portfolio. Spectre session for SPEC-001 started: split into 001a/001b, D17–D20 recorded. |
+| 2026-12-01 | Owner + Claude Code (Spectre) | Research (menu, fonts, Vercel 404, CSP hashes, guard); D21–D26. SPEC-001a and SPEC-001b drafted, Spectre audit PASSED, owner APPROVED. TODO-009 and TODO-010 graduated. |
