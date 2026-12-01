@@ -33,8 +33,25 @@ The personal portfolio website of Sawettachat Suthum (Riw): one Next.js app, bui
 
 ## Commands
 
-The npm scripts arrive with the Next.js scaffold in bootstrap phase 3.
+```sh
+npm ci
+npm run dev        # http://127.0.0.1:3010/
+npm run check      # Biome, tsc and the public-safe guard
+npm test           # Vitest
+npm run build      # static export to out/
+npm run e2e:local  # build, then Playwright against out/ on port 4010
+```
 
 ## Open items
 
 See `docs/context/08-open-decisions.md`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

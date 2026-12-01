@@ -38,7 +38,7 @@
 | `docs/{specs,architectures,knowledges/features,researches,battlegrounds,plans,plan-records}/README.md` | One-line folder descriptions | 2.5 |
 | `docs/deployment.md` | Deployment owner steps | 2.5 |
 | `docs/researches/2026-12-01-stack-versions.md` | Verified versions and static-export limits | 3.2, 3.3 |
-| `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `biome.json`, `.nvmrc`, `.env.example` | App toolchain | 3.3, 3.4 |
+| `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `biome.json`, `.nvmrc`, `.env.example` | App toolchain | 3.3, 3.4 |
 | `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css` | Placeholder app | 3.5 |
 | `vitest.config.mts`, `tests/setup.ts`, `tests/home.test.tsx` | Unit test harness and first test | 3.5 |
 | `scripts/check-public-safe.ts`, `tests/public-safe.test.ts` | Guard against internal data in tracked files | 3.6 |
@@ -1587,32 +1587,35 @@ Copied from the static exports guide in `node_modules/next/dist/docs/` (Task 3.3
 ### Task 3.3: Scaffold with create-next-app and move it into the repo
 
 **Files:**
-- Create (from the scaffold): `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `biome.json`, `src/**`, `public/**`
+- Create (from the scaffold): `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `biome.json`, `src/**`, `public/**`
 - Modify: `AGENTS.md` (append the Next.js block), `docs/researches/2026-12-01-stack-versions.md` (section 4)
 
 The repo root is not empty, so the scaffold is generated next to it and the app files are copied in.
 
 - [ ] **Step 1: Generate the scaffold next to the repo**
 
+npm package names cannot start with `_`, so the project is created as `riw-portfolio` inside a `_scaffold` folder (corrected during execution on 2026-12-01).
+
 ```bash
-cd /c/Users/sawettachats/Desktop/PortfolioWeb
-npx --yes create-next-app@16.4.6 _scaffold --ts --tailwind --biome --app --src-dir --import-alias "@/*" --use-npm --disable-git --agents-md --no-agent-feedback --yes
-ls -A _scaffold
+mkdir -p /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold
+cd /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold
+npx --yes create-next-app@16.4.6 riw-portfolio --ts --tailwind --biome --app --src-dir --import-alias "@/*" --use-npm --disable-git --agents-md --no-agent-feedback --yes
+ls -A riw-portfolio
 ```
 
-Expected: the command ends with `Success! Created _scaffold`. The listing includes `AGENTS.md biome.json next.config.ts package.json package-lock.json postcss.config.mjs public src tsconfig.json`.
+Expected: the command ends with `Success! Created riw-portfolio`. The listing includes `AGENTS.md biome.json next.config.ts package.json package-lock.json public src tsconfig.json`. There is no `postcss.config.mjs`: create-next-app 16.4.6 wires Tailwind v4 through the `@tailwindcss/turbopack` loader in `next.config.ts` instead of PostCSS.
 
 - [ ] **Step 2: Copy the app files into the repo**
 
 ```bash
-cd /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold
-cp -r src public package.json package-lock.json tsconfig.json next.config.ts postcss.config.mjs biome.json "$REPO/"
+cd /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold/riw-portfolio
+cp -r src public package.json package-lock.json tsconfig.json next.config.ts biome.json "$REPO/"
 ```
 
 - [ ] **Step 3: Append the Next.js agent block to the root `AGENTS.md`**
 
 ```bash
-cd /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold
+cd /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold/riw-portfolio
 printf '\n' >> "$REPO/AGENTS.md"
 sed -n '/BEGIN:nextjs-agent-rules/,/END:nextjs-agent-rules/p' AGENTS.md >> "$REPO/AGENTS.md"
 tail -12 "$REPO/AGENTS.md"
@@ -1622,7 +1625,7 @@ Expected: the tail ends with `<!-- END:nextjs-agent-rules -->`.
 
 - [ ] **Step 4: Remove the scaffold folder**
 
-Run: `rm -rf /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold && ls /c/Users/sawettachats/Desktop/PortfolioWeb`
+Run: `rm -rf /c/Users/sawettachats/Desktop/PortfolioWeb/_scaffold && ls /c/Users/sawettachats/Desktop/PortfolioWeb`  (this removes `_scaffold/riw-portfolio` with it)
 Expected: `Resume  docs  mockup  project-bootstrap-standard.md  riw-portfolio` (no `_scaffold`).
 
 - [ ] **Step 5: Install from the lockfile**
@@ -1634,7 +1637,17 @@ Expected: `added N packages`, no errors.
 
 Run: `cd "$REPO" && grep -ril "output: 'export'\|output: \"export\"" node_modules/next/dist/docs | head`
 
-Open the static exports guide that the command lists. Replace the line under section 4 of `docs/researches/2026-12-01-stack-versions.md` with its "Unsupported Features" list, copied verbatim as bullets, followed by a line naming the guide's file path.
+Open the static exports guide (`node_modules/next/dist/docs/01-app/02-guides/static-exports.md`). Replace the line under section 4 of `docs/researches/2026-12-01-stack-versions.md` with its App Router "Unsupported Features" list, copied verbatim as bullets, followed by a line naming the guide's file path.
+
+Then append this section to the end of the research note:
+
+```markdown
+## 6. What create-next-app 16.4.6 generated (2026-12-01)
+
+- No `postcss.config.mjs`. Tailwind v4 runs through the `@tailwindcss/turbopack` loader rule in `next.config.ts` (`tailwindcss` and `@tailwindcss/turbopack` 4.3.3).
+- `next.config.ts` had `cacheComponents: true` and `partialPrefetching: true`. We removed both: the site is a full static export and uses neither.
+- Pinned by the scaffold: `react` and `react-dom` 19.3.0, `@biomejs/biome` 2.4.2, `typescript` ^5, `@types/node` ^20 (raised to 26 in Task 3.5). These pins are kept; upgrades go through a later spec.
+```
 
 ### Task 3.4: Package scripts, Node pin, Next config, Biome config, env example
 
@@ -1648,6 +1661,7 @@ Open the static exports guide that the command lists. Replace the line under sec
 cd "$REPO"
 npm pkg set name=riw-portfolio
 npm pkg set engines.node=26.x
+npm pkg set type=module
 npm pkg set scripts.dev="next dev --hostname 127.0.0.1 --port 3010"
 npm pkg set scripts.build="next build"
 npm pkg set scripts.start="serve out --listen tcp://127.0.0.1:3010"
@@ -1662,7 +1676,7 @@ npm pkg get scripts engines
 
 Expected: the printed JSON shows exactly these scripts and `"engines": { "node": "26.x" }`.
 
-`next typegen` writes `next-env.d.ts` and route types. That file is git-ignored, so a fresh checkout (CI) needs it generated before `tsc` runs.
+`type: module` lets Node 26 run `scripts/check-public-safe.ts` as ESM without the `MODULE_TYPELESS_PACKAGE_JSON` warning (added during execution on 2026-12-01). `next typegen` writes `next-env.d.ts` and route types. That file is git-ignored, so a fresh checkout (CI) needs it generated before `tsc` runs.
 
 - [ ] **Step 1b: Confirm `next typegen` exists in this Next.js version**
 
@@ -1677,6 +1691,8 @@ Expected: `next-env.d.ts` is listed. If the command is unknown, stop and tell th
 
 - [ ] **Step 3: Replace `next.config.ts`**
 
+This keeps the scaffold's Tailwind loader rule and drops the scaffold's `cacheComponents: true` and `partialPrefetching: true`. Those were create-next-app defaults; a fully static export does not use them. A build spike on 2026-12-01 confirmed that this config exports `out/` and compiles Tailwind classes.
+
 ```ts
 import type { NextConfig } from "next";
 
@@ -1684,6 +1700,14 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;
@@ -1697,7 +1721,7 @@ export default nextConfig;
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/*.md", "!docs/**", "!.gb-sdlc/**", "!.claude/**"]
+    "includes": ["**", "!**/*.md", "!docs", "!.gb-sdlc", "!.claude"]
   },
   "css": { "parser": { "tailwindDirectives": true } },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
@@ -2299,7 +2323,7 @@ If Biome reports only formatting differences (not lint rules) in files this plan
 
 Expected:
 - `npm run check`: Biome reports no errors, `tsc` prints nothing, then `public-safe check: N files, no violations`.
-- `npm test`: `Test Files 3 passed (3)` and `Tests 9 passed (9)`.
+- `npm test`: `Test Files 4 passed (4)` and `Tests 15 passed (15)`.
 - `npm run build`: exit code 0 and an `out/` folder containing `index.html`.
 - `npm run e2e:local`: `1 passed`.
 - `npm audit --audit-level=high`: exit code 0. If it reports high or critical issues, stop and show the owner the report. Do not run `npm audit fix --force`.
@@ -2309,7 +2333,7 @@ Expected:
 - Progress Snapshot → `Bootstrap phases 0 to 3 are done. The Next.js scaffold builds as a static export, and check, unit tests and E2E pass. The next step is the Spectre session for SPEC-001.`
 - Milestone `- [ ] Bootstrap phase 3: Next.js scaffold, toolchain, CI` → `- [x] Bootstrap phase 3: Next.js scaffold, toolchain, CI (2026-12-01)`
 - Under Working Components, add: ``  - Next.js scaffold: placeholder page, static export to `out/`, `vercel.json` security headers, public-safe guard, CI workflow``
-- Tests → `` `Passing (9 Vitest tests, 1 Playwright test) on 2026-12-01, Node <output of node -v>` `` (use the actual counts and the `node -v` output if they differ)
+- Tests → `` `Passing (15 Vitest tests, 1 Playwright test) on 2026-12-01, Node <output of node -v>` `` (use the actual counts and the `node -v` output if they differ)
 - Immediate Next Steps → replace the list with:
   `1. [ ] Spectre session with the owner for SPEC-001 site foundation (workflow 01).`
   `2. [ ] Owner answers the open items in docs/context/08-open-decisions.md before SPEC-002.`
@@ -2338,6 +2362,15 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 Before committing, check that `git status --short` lists no `.env` file, no `out/`, no `node_modules/` and no `.csv`/`.xlsx`.
 
 ---
+
+## Changes made during execution (2026-12-01)
+
+Code review found gaps in Tasks 3.6–3.9; the fixes were applied in the repo and are the source of truth over the code blocks above:
+- `scripts/check-public-safe.ts`: scans every non-binary file under `content/`, `src/` and `public/` (binary deny-list instead of a text allow-list), and skips paths that no longer exist on disk. Three more tests in `tests/public-safe.test.ts` (upper-case `.CSV`, a YAML file, a skipped PNG).
+- E2E runs under the production headers: `scripts/write-serve-config.ts` turns `vercel.json` into `out/serve.json` before `serve` starts (tested in `tests/serve-config.test.ts`), and `e2e/smoke.spec.ts` checks the CSP header and fails on console errors such as CSP violations.
+- `.github/workflows/ci.yml`: `actions/checkout` runs with `persist-credentials: false`.
+- `docs/knowledges/code-standards.md`: the E2E line describes the production-header setup.
+- Considered and not taken: `upgrade-insecure-requests` (would break E2E on http://127.0.0.1), `npm audit --omit=dev` (keeps the stricter audit, Security #1), an HTML Playwright report artifact (not needed yet).
 
 ## After this plan
 

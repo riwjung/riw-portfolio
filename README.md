@@ -20,4 +20,28 @@ The personal portfolio website of Sawettachat Suthum (Riw): a static Next.js sit
 
 ## Commands
 
-The npm scripts arrive with the Next.js scaffold in bootstrap phase 3.
+Requires Node.js 26 (`.nvmrc`).
+
+```sh
+npm ci
+npm run dev        # http://127.0.0.1:3010/
+npm run check      # Biome, tsc and the public-safe guard
+npm test           # Vitest
+npm run build      # static export to out/
+npm start          # serve out/ on http://127.0.0.1:3010/
+npm run e2e:local  # build, then Playwright against out/ on port 4010
+```
+
+| Script | What it does |
+|---|---|
+| `dev` | Next.js dev server on 127.0.0.1:3010 |
+| `build` | Static export into `out/` |
+| `start` | Serves `out/` on 127.0.0.1:3010 |
+| `typecheck` | `next typegen`, then `tsc --noEmit` |
+| `lint` | `biome check .` |
+| `format` | `biome format --write .` |
+| `check` | `biome check .`, `next typegen`, `tsc --noEmit`, then `scripts/check-public-safe.ts` |
+| `test` | Vitest, once |
+| `e2e:local` | Build, then Playwright against the local static build |
+
+No script changes cloud state. Deploying is an owner step (`docs/deployment.md`).

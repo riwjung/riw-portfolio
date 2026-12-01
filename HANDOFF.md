@@ -10,13 +10,13 @@
 - **Project Status**: `INITIALIZED` <!-- INITIALIZED | SPEC_DRAFTING | PLANNING | EXECUTING | VERIFYING | IDLE -->
 - **Last Updated**: 2026-12-01
 - **Active Session Agent**: Developer + Claude Code (bootstrap)
-- **Progress Snapshot**: Bootstrap phases 0 to 2 are done: repository skeleton, project context, decisions D01–D16 and the gb-sdlc framework. Phase 3 (Next.js scaffold) is next.
+- **Progress Snapshot**: Bootstrap phases 0 to 3 are done. The Next.js scaffold builds as a static export, and check, unit tests and E2E pass. The next step is the Spectre session for SPEC-001.
 
 ### Milestone Checklist
 - [x] Bootstrap phase 0: repository skeleton (2026-12-01)
 - [x] Bootstrap phase 1: context and decisions (2026-12-01)
 - [x] Bootstrap phase 2: gb-sdlc framework (2026-12-01)
-- [ ] Bootstrap phase 3: Next.js scaffold, toolchain, CI
+- [x] Bootstrap phase 3: Next.js scaffold, toolchain, CI (2026-12-01)
 - [ ] SPEC-001: site foundation (i18n routing, layout, design tokens and fonts, content schemas, `/` redirect)
 - [ ] SPEC-002: pages and real content (home, about, projects, case studies)
 - [ ] Deploy to Vercel (owner steps in `docs/deployment.md`)
@@ -29,11 +29,13 @@
   - `docs/context/`: overview, current state, architecture (proposal), content model, roadmap, open decisions, glossary
   - `docs/decisions/`: D01–D16
   - `.gb-sdlc/`, `.claude/skills/gb-*`: copied from MaeMorKratai `backend/` on 2026-12-01; project wording adjusted in the three skill wrappers and in `GEMINI.md` section 0
+  - Next.js scaffold: placeholder page, static export to `out/`, `vercel.json` security headers (also applied to the local E2E server), public-safe guard, CI workflow
+  - `docs/knowledges/code-standards.md` and `docs/architectures/tech-stack.md`: the toolchain is in place; plans must not re-bootstrap it
 - **Architecture & Tech Stack**:
   - Core Stack: Next.js (App Router, static export), TypeScript strict, Tailwind CSS v4, Biome, Vitest, Playwright, Node.js 26
   - Database / Storage: none; content is JSON in the repo (D01)
 - **Verification Status**:
-  - Tests: `Pending` (no app yet)
+  - Tests: `Passing (15 Vitest tests, 1 Playwright test) on 2026-12-01, Node v26.14.0`; `npm audit --audit-level=high`: 0 vulnerabilities
   - Security Audit: `Pending`
 
 ---
@@ -50,13 +52,12 @@
 ## 4. Leftovers, Blockers & Next Steps
 
 ### Immediate Next Steps (For Next Agent / Developer)
-1. [ ] Owner step: install Node.js 26 (bootstrap plan, Task 3.1).
-2. [ ] Bootstrap phase 3: scaffold the Next.js app (bootstrap plan, Tasks 3.2–3.10).
-3. [ ] Spectre session with the owner for `SPEC-001` site foundation (workflow 01).
+1. [ ] Spectre session with the owner for SPEC-001 site foundation (workflow 01).
+2. [ ] Owner answers the open items in docs/context/08-open-decisions.md before SPEC-002.
 
 ### Leftovers & Technical Nuances
 - **Leftover Tasks**: the open items in `docs/context/08-open-decisions.md`.
-- **Known Blockers / Warnings**: this machine has Node.js 22.23.5 and the project pins Node.js 26 (D07). The repo is public (D03): never copy files from `PortfolioWeb\Resume\` except the CV PDF and the portrait.
+- **Known Blockers / Warnings**: The repo is public (D03): never copy files from PortfolioWeb\Resume\ except the CV PDF and the portrait. Local Node.js 26 comes from nvm-windows (`C:\nvm4w\nodejs`); a shell or editor opened before the install may still resolve Node.js 22, so check `node -v` first.
 
 ---
 
@@ -82,3 +83,4 @@
 | Date | Who | What |
 |---|---|---|
 | 2026-12-01 | Owner + Claude Code | Bootstrap design approved. Phases 0–2 done. |
+| 2026-12-01 | Owner + Claude Code | Phase 3 done: Next.js scaffold, Vitest, Playwright, CI, vercel.json headers. |
