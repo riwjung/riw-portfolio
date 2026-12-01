@@ -34,6 +34,7 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 - [D23: Public-safe guard with an allowlist and a metadata check](../decisions/D23.md)
 - [D25: Required site URL, English name, copy review](../decisions/D25.md)
 - [D26: Decisions from the Spectre audit](../decisions/D26.md)
+- [D27: Optional project period](../decisions/D27.md) (amendment after approval, 2026-12-01)
 
 ## 4. Behavioral Requirements (EARS Syntax)
 
@@ -73,7 +74,7 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 ### 4.6 Content and validation
 - **R23 (UBIQUITOUS)**: THE SYSTEM SHALL read `content/profile.json`, `content/projects/*.json` and `content/dictionaries/{en,th}.json` at build time and validate each with a strict schema (unknown keys are errors).
 - **R24 (UBIQUITOUS)**: The profile schema of this spec SHALL hold only the layout fields: `name` (string), `nickname` (string), `cv` (path under `public/`), `contacts` (`email`, `linkedin` https URL, `github` https URL, `line`, `phone`). SPEC-002 adds the page fields.
-- **R25 (UBIQUITOUS)**: The project schema SHALL be the one in section 5.1 of the bootstrap design, with: both `en` and `th` non-empty in every bilingual value; `slug` in kebab-case, equal to its file name and unique; `period` as `YYYY-MM`, `YYYY-MM/YYYY-MM` (end not before start), or `YYYY-MM/present` for ongoing work; every `links[].url` an `https://` URL. How "present" is displayed ("Present" / "ปัจจุบัน") is SPEC-002, where periods are first shown.
+- **R25 (UBIQUITOUS)**: The project schema SHALL be the one in section 5.1 of the bootstrap design, with: both `en` and `th` non-empty in every bilingual value; `slug` in kebab-case, equal to its file name and unique; `period` optional ([D27](../decisions/D27.md)); when present, `YYYY-MM`, `YYYY-MM/YYYY-MM` (end not before start), or `YYYY-MM/present` for ongoing work; every `links[].url` an `https://` URL. How "present" is displayed ("Present" / "ปัจจุบัน") is SPEC-002, where periods are first shown.
 - **R26 (UBIQUITOUS)**: The dictionaries SHALL have identical key sets and no empty values.
 - **R27 (UNWANTED)**: IF a content file fails validation, THEN THE SYSTEM SHALL fail the build with a message that names the file and the field path.
 - **R28 (UNWANTED)**: IF the file named by `profile.cv` does not exist under `public/`, THEN THE SYSTEM SHALL fail the build.
@@ -117,7 +118,7 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 - [ ] **AC12**: GIVEN any exported page WHEN the build-output test scans it THEN no `src`/`href` points to another origin except the allowed outbound links in the footer and the project's links, and those carry `target="_blank"` and `rel="noopener noreferrer"`.
 - [ ] **AC13**: GIVEN the header WHEN the visitor clicks the CV button THEN the response for `/cv/Sawettachat_Suthum_CV.pdf` has status 200 and content type `application/pdf`.
 - [ ] **AC14**: GIVEN a copy of `content/projects/maemorkratai-tarot.json` with `title.th` emptied WHEN the content loader runs (unit test) THEN it throws, and the message names the file and `title.th`.
-- [ ] **AC15**: GIVEN a project file with an extra key, a bad `period` (`2026-13`, `2026-05/2026-01`, `2026-05/now`), an `http://` link, or a slug that differs from the file name WHEN the loader runs THEN each case throws a message naming the file and the field; AND `2026-05`, `2026-01/2026-05` and `2026-05/present` are accepted.
+- [ ] **AC15**: GIVEN a project file with an extra key, a bad `period` (`2026-13`, `2026-05/2026-01`, `2026-05/now`), an `http://` link, or a slug that differs from the file name WHEN the loader runs THEN each case throws a message naming the file and the field; AND `2026-05`, `2026-01/2026-05`, `2026-05/present` and a file with no `period` key are accepted.
 - [ ] **AC16**: GIVEN `en.json` with a key that `th.json` lacks WHEN `npm test` runs THEN the dictionary test fails and names the key.
 - [ ] **AC17**: GIVEN `profile.cv` pointing to a missing file WHEN the loader runs THEN it throws and names `profile.cv`.
 - [ ] **AC18**: GIVEN `NEXT_PUBLIC_SITE_URL` unset, set to a URL with the `http:` scheme, or set to an `https` URL with a path (for example `/blog`) WHEN `npm run build` runs THEN the build fails with a message naming the variable; AND GIVEN the value with a single trailing `/` THEN the build succeeds and no generated URL contains `//` after the host.
@@ -200,7 +201,7 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 
 **`content/projects/maemorkratai-tarot.json`** (facts from section 5.2 of the bootstrap design; the planner drafts the EN and TH copy from them, and the owner reviews it in SPEC-002, D25)
 - `kind`: personal · `category`: web · `teams`: [] · `highlight`: true · `order`: 5 · `sourceItems`: []
-- `period`: `YYYY-MM/present` (ongoing; the start month is an owner input, see Appendix E)
+- `period`: omitted. The owner chose not to show development dates for this project (D27).
 - `tech`: Next.js 16, Cloudflare Workers, Rust, axum, Cloudflare D1, OpenAPI
 - `impact`: `costSavingThbPerYear` null; label "Personal project" / "โปรเจกต์ส่วนตัว"
 - `links`: the live site https://mmk-frontend-client.maemorkratai.workers.dev/reading/ (label "Live site" / "เว็บไซต์จริง"). The repository is private and is not linked.
@@ -226,9 +227,9 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 - **Hosts**: `www.linkedin.com`, `github.com`, `mmk-frontend-client.maemorkratai.workers.dev`, `www.w3.org` (XML namespaces only).
 - **Email addresses**: `sawettachatsuthum@gmail.com`.
 
-## Appendix E: Inputs needed before planning (`/gb-plan` waits for both)
-1. **Web CV** (D20): the path of the owner's CV export without the address line. It is stripped with `qpdf --remove-info --remove-metadata` and copied to `public/cv/Sawettachat_Suthum_CV.pdf`.
-2. **MaeMorKratai start month** (`YYYY-MM`). The project is ongoing, so its period is `{start}/present` (D26).
+## Appendix E: Inputs needed before planning (resolved on 2026-12-01)
+1. **Web CV** (D20): `PortfolioWeb\Resume\Sawettachat_Resume_web.pdf`, outside the repo. It was exported on 2026-12-01 from the owner's full CV (`Sawettachat_Resume.docx`) with only the address paragraph removed, and the owner chose that source. During execution it is stripped with `qpdf --remove-info --remove-metadata` and copied to `public/cv/Sawettachat_Suthum_CV.pdf`. Nothing else from `Resume\` is read or copied.
+2. **MaeMorKratai period**: none; `period` is omitted (D27).
 
 ## Appendix F: Values Spectre proposed; confirmed by the owner in the audit on 2026-12-01
 - The mobile breakpoint is 768 px (Tailwind `md`); the mockup defines none.
