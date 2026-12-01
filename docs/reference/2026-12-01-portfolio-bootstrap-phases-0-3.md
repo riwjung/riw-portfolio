@@ -45,6 +45,7 @@
 | `vercel.json`, `tests/vercel-config.test.ts` | Security headers and their test | 3.7 |
 | `playwright.config.ts`, `e2e/smoke.spec.ts` | E2E harness and first test | 3.8 |
 | `.github/workflows/ci.yml` | CI | 3.9 |
+| `docs/knowledges/code-standards.md`, `docs/architectures/tech-stack.md` | Toolchain rules and stack summary read by gb-sdlc planners | 3.9b |
 
 ---
 
@@ -652,7 +653,7 @@ No contact form and no admin editor in v1. Content changes are commits. `docs/ap
 - **Status**: APPROVED
 
 ## 1. Context & Problem Statement
-`C:\Users\sawettachats\Desktop\PortfolioWeb\` also holds `Resume\`, with ID card scans, a house registration, a transcript and the raw contribution CSV. The repo is public (D03).
+The parent folder `PortfolioWeb\` also holds `Resume\`, with personal documents and the raw contribution CSV. The repo is public (D03).
 
 ## 2. Decision
 The repo lives in `C:\Users\sawettachats\Desktop\PortfolioWeb\riw-portfolio\`. `Resume\` stays outside git.
@@ -1345,7 +1346,7 @@ Next free ID: `TODO-009`
 - **Discovered By / During**: Developer, bootstrap design (D16)
 - **Priority**: `P3 (Low)`
 - **Why Not Now?**: Content changes a few times a year; editing JSON is enough.
-- **Context & Problem Statement**: The standard plans a `frontend-admin`, which v1 does not need.
+- **Context & Problem Statement**: The bootstrap standard (`docs/reference/project-bootstrap-standard.md`) plans a `frontend-admin`, which v1 does not need.
 - **Proto-Spec Sketch (Suggested Approach)**:
   - Revisit `D-shape`, `D-db` and `D-auth` together.
 - **Graduation / Promotion Criteria**:
@@ -1479,7 +1480,7 @@ Open a pull request, check the Vercel preview link on the pull request, merge in
 - [ ] **Step 1: Confirm the gb-sdlc root files**
 
 Run: `cd "$REPO" && ls -A`
-Expected: `.claude .gb-sdlc .git .gitignore AGENTS.md CLAUDE.md GEMINI.md HANDOFF.md README.md TODO.md docs`
+Expected: `.claude .gb-sdlc .git .gitattributes .gitignore AGENTS.md CLAUDE.md GEMINI.md HANDOFF.md README.md TODO.md docs`
 
 - [ ] **Step 2: Checkpoint.** Show the owner, in Thai, the gb-sdlc files and the wording changes from Task 2.2 and 2.3. Ask whether to commit.
 
@@ -2215,6 +2216,66 @@ npm run e2e:local  # build, then Playwright against out/ on port 4010
 
 Run: `cd "$REPO" && node -e "const fs=require('fs');const t=fs.readFileSync('.github/workflows/ci.yml','utf8');if(!t.includes('node-version-file: .nvmrc'))process.exit(1);console.log('ok')"`
 Expected: `ok`. (Full YAML validation happens on GitHub when the owner pushes.)
+
+### Task 3.9b: Code standards and tech stack docs
+
+Added during execution on 2026-12-01: the gb-sdlc estimator and planner read `docs/knowledges/code-standards.md` and `docs/architectures/`. Without them, SPEC-001's first plan would re-bootstrap the toolchain that this phase installs.
+
+**Files:**
+- Create: `docs/knowledges/code-standards.md`, `docs/architectures/tech-stack.md`
+
+- [ ] **Step 1: Write `docs/knowledges/code-standards.md`** (from `.gb-sdlc/templates/code-standards.md`)
+
+```markdown
+# Code Standards (Living)
+
+> One way of writing code in this project, enforced by tools. Agents follow this file; the first plan creates the toolchain if it is missing (guardrail 05). Prefer adding a lint rule over adding prose.
+
+The toolchain already exists: bootstrap phase 3 installed it on 2026-12-01. Plans follow it and never re-bootstrap it.
+
+## 1. Stack & Toolchain
+| Stack | Linter / formatter | Type check | Check command |
+| :--- | :--- | :--- | :--- |
+| TypeScript, React (Next.js App Router), CSS (Tailwind v4) | Biome (`biome.json`: recommended rules, Next and React domains) | `tsc --noEmit` with `strict`, after `next typegen` | `npm run check` (`biome check . && next typegen && tsc --noEmit && node scripts/check-public-safe.ts`) |
+
+## 2. Test Harness
+- Unit runner: Vitest with jsdom and React Testing Library; command: `npm test`. Setup file: `tests/setup.ts` (jest-dom matchers, cleanup after each test).
+- E2E runner: Playwright (Chromium) against the static build in `out/`, served by `serve` on 127.0.0.1:4010; command: `npm run e2e:local`.
+- Shared fixtures / factories / fakes: none yet.
+- Layout: unit tests in `tests/**/*.test.ts(x)`; E2E specs in `e2e/*.spec.ts`; repo scripts in `scripts/`, tested from `tests/`.
+
+## 3. Conventions
+- Naming: React components in PascalCase files under `src/components/`; routes follow the App Router (`page.tsx`, `layout.tsx`); test files are named after the unit they test.
+- Structure: `src/app/` routes, `src/components/` UI, `src/lib/` content loading, schemas and i18n helpers, `content/` JSON copy, `public/` static assets. The import alias `@/` maps to `src/`.
+- Errors: content is validated at build time; invalid content throws and fails the build. There is no runtime server (D01).
+- API / data shapes: no API. Content shapes are Zod schemas in `src/lib/schema.ts` (from SPEC-001), documented in `docs/context/05-content-model.md`.
+- No suppression comments (`biome-ignore`, `@ts-ignore`) and no in-code `TODO` comments (use `TODO.md`).
+
+## 4. Learned Rules
+> Added by each plan's documentation task. Note whether a lint rule now enforces it.
+- 2026-12-01 bootstrap: text files use LF line endings (enforced by: `.gitattributes`); Biome formats with 2-space indents and a 100-character line width (enforced by: `biome check`).
+```
+
+- [ ] **Step 2: Write `docs/architectures/tech-stack.md`**
+
+```markdown
+# Tech stack
+
+Last reviewed: 2026-12-01
+
+| Layer | Choice | Decision |
+|---|---|---|
+| Runtime | Node.js 26 LTS (`.nvmrc`, `engines.node` `26.x`) | D07 |
+| Framework | Next.js 16 App Router, React, TypeScript strict; `output: "export"`, `trailingSlash: true` | D01, D09 |
+| Styling | Tailwind CSS v4 | D06 |
+| Lint and format | Biome | bootstrap standard |
+| Tests | Vitest, React Testing Library, jsdom; Playwright | D08 |
+| Hosting | Vercel, static files; headers and redirect in `vercel.json` | D09, D10 |
+| Data | JSON files in `content/`, validated at build time; no database | D01, D16 |
+| CI | GitHub Actions `ci.yml` with jobs `check-and-test` and `e2e` | D03 |
+
+The build diagram and routes are in `docs/context/03-architecture.md`. Exact versions on 2026-12-01 are in `docs/researches/2026-12-01-stack-versions.md`.
+```
 
 ### Task 3.10: Full verification, HANDOFF update and phase 3 checkpoint
 

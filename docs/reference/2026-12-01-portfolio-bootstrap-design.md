@@ -69,7 +69,7 @@ Why static export: there is no runtime code to attack, nothing to patch on a ser
 
 ### 3.2 Repository location (decided: `D-repo-location`)
 
-`C:\Users\sawettachats\Desktop\PortfolioWeb\Resume\` holds ID card scans, a house registration, a transcript and the raw CSV with internal company data. The repository is public, so it must never contain those files.
+`PortfolioWeb\Resume\` holds personal documents and the raw CSV with internal company data. The repository is public, so it must never contain those files.
 
 The repo is created in the clean subfolder `PortfolioWeb\riw-portfolio\`, so `Resume\` is outside git entirely. Only the files the site needs are copied in: the CV PDF and the portrait. The content JSON is written by hand from the CSV, and the CSV itself never enters the repo.
 
