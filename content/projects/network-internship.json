@@ -1,0 +1,53 @@
+{
+  "slug": "network-internship",
+  "title": {
+    "en": "System Engineer Internship",
+    "th": "ฝึกงาน System Engineer"
+  },
+  "kind": "academic",
+  "category": "network",
+  "period": "2022-03/2022-05",
+  "teams": ["MIS"],
+  "highlight": false,
+  "order": 16,
+  "summary": {
+    "en": "Internship with the MIS team at Hana Microelectronics: a new wireless system for the LPN2 store and a Cisco switch for redundant wireless controllers.",
+    "th": "ฝึกงานกับทีม MIS ที่ Hana Microelectronics ทำระบบ wireless ใหม่ให้คลังสินค้า LPN2 และติดตั้ง Cisco switch สำหรับ wireless controller สำรอง"
+  },
+  "problem": {
+    "en": "The LPN2 store needed outdoor wireless coverage for material scanning and data collection, with secure, interference-free connections for scanners and laptops.",
+    "th": "คลังสินค้า LPN2 ต้องการสัญญาณ wireless กลางแจ้งสำหรับสแกนวัตถุดิบและเก็บข้อมูล โดยเชื่อมต่อสแกนเนอร์และแล็ปท็อปได้อย่างปลอดภัยและไม่มีสัญญาณรบกวน"
+  },
+  "solution": {
+    "en": "Set up a TP-Link Omada wireless controller for the store and implemented a Cisco Catalyst 2960L switch to build a high-availability, redundant link between wireless LAN controllers.",
+    "th": "ตั้งค่า TP-Link Omada wireless controller ให้คลังสินค้า และติดตั้ง Cisco Catalyst 2960L เพื่อทำระบบสำรองแบบ high availability ระหว่าง wireless LAN controller"
+  },
+  "features": [
+    {
+      "en": "Outdoor wireless for the store area",
+      "th": "wireless กลางแจ้งสำหรับพื้นที่คลังสินค้า"
+    },
+    {
+      "en": "Secure connections for scanners and laptops",
+      "th": "เชื่อมต่อสแกนเนอร์และแล็ปท็อปอย่างปลอดภัย"
+    },
+    {
+      "en": "Interference prevention",
+      "th": "ป้องกันสัญญาณรบกวน"
+    },
+    {
+      "en": "Redundant wireless LAN controllers",
+      "th": "wireless LAN controller สำรองแบบ high availability"
+    }
+  ],
+  "tech": ["TP-Link Omada", "Cisco Catalyst 2960L"],
+  "impact": {
+    "costSavingThbPerYear": null,
+    "label": {
+      "en": "3-month internship, 2022",
+      "th": "ฝึกงาน 3 เดือน ปี 2022"
+    }
+  },
+  "links": [],
+  "sourceItems": []
+}

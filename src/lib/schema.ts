@@ -6,10 +6,23 @@ const httpsUrl = z.url({ protocol: /^https$/ }).refine((value) => /^https:\/\//i
 export const localizedStringSchema = z.strictObject({ en: text, th: text });
 export type LocalizedString = z.infer<typeof localizedStringSchema>;
 
+const publicPath = z.string().regex(/^\/(?!\/)[^?#\\]+$/, "expected a public file path");
+const labelled = z.strictObject({ value: text, label: localizedStringSchema });
+
 export const profileSchema = z.strictObject({
   name: text,
   nickname: text,
-  cv: z.string().regex(/^\/(?!\/)[^?#\\]+$/, "expected a public file path"),
+  role: localizedStringSchema,
+  org: localizedStringSchema,
+  location: localizedStringSchema,
+  tagline: localizedStringSchema,
+  bio: localizedStringSchema,
+  about: z.array(localizedStringSchema).min(1),
+  photo: publicPath,
+  cv: publicPath,
+  badge: labelled,
+  facts: z.array(z.strictObject({ label: localizedStringSchema, value: localizedStringSchema })),
+  stats: z.array(labelled),
   contacts: z.strictObject({
     email: z.email(),
     linkedin: httpsUrl,
@@ -19,6 +32,37 @@ export const profileSchema = z.strictObject({
   }),
 });
 export type Profile = z.infer<typeof profileSchema>;
+
+const entryId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
+export const experienceSchema = z.array(
+  z.strictObject({
+    id: entryId,
+    date: localizedStringSchema,
+    current: z.boolean(),
+    role: localizedStringSchema,
+    org: localizedStringSchema,
+    highlights: z.array(localizedStringSchema),
+  }),
+);
+export type Experience = z.infer<typeof experienceSchema>;
+
+export const educationSchema = z.array(
+  z.strictObject({
+    id: entryId,
+    date: localizedStringSchema,
+    current: z.boolean(),
+    degree: localizedStringSchema,
+    school: localizedStringSchema,
+    featured: z.boolean(),
+  }),
+);
+export type Education = z.infer<typeof educationSchema>;
+
+export const skillsSchema = z.array(
+  z.strictObject({ group: localizedStringSchema, items: z.array(text).min(1) }),
+);
+export type Skills = z.infer<typeof skillsSchema>;
 
 const month = /^\d{4}-(0[1-9]|1[0-2])$/;
 const period = z.string().refine((value) => {
@@ -78,4 +122,51 @@ export const dictionarySchema = z.strictObject({
   "notFound.body": text,
   "notFound.home": text,
   "root.redirect": text,
+  "hero.kicker": text,
+  "hero.greeting": text,
+  "hero.viewProjects": text,
+  "hero.photoAlt": text,
+  "stats.label": text,
+  "home.aboutEyebrow": text,
+  "home.aboutTitle": text,
+  "home.aboutMore": text,
+  "home.resumeEyebrow": text,
+  "home.resumeTitle": text,
+  "resume.experience": text,
+  "resume.education": text,
+  "resume.skills": text,
+  "resume.cv": text,
+  "home.projectsEyebrow": text,
+  "home.projectsTitle": text,
+  "home.contactEyebrow": text,
+  "projects.intro": text,
+  "projects.viewAll": text,
+  "projects.readMore": text,
+  "projects.filter": text,
+  "projects.saving": text,
+  "filter.all": text,
+  "category.web": text,
+  "category.ai": text,
+  "category.iot": text,
+  "category.data": text,
+  "category.network": text,
+  "kind.personal": text,
+  "kind.academic": text,
+  "contact.title": text,
+  "contact.body": text,
+  "contact.email": text,
+  "case.impact": text,
+  "case.teams": text,
+  "case.problem": text,
+  "case.solution": text,
+  "case.features": text,
+  "case.tech": text,
+  "case.links": text,
+  "case.newTab": text,
+  "case.back": text,
+  "case.prev": text,
+  "case.next": text,
+  "meta.aboutDescription": text,
+  "meta.projectsDescription": text,
+  "period.present": text,
 });

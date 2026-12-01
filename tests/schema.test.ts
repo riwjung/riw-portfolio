@@ -13,9 +13,10 @@ it("requires exactly two non-empty translations", () => {
   expect(localizedStringSchema.safeParse({ en: "Title", th: "  " }).success).toBe(false);
   expect(localizedStringSchema.safeParse({ ...project.title, fr: "test" }).success).toBe(false);
 });
-it("accepts layout fields and rejects page fields and unknown contact fields", () => {
+it("accepts the shipped profile and rejects unknown profile and contact fields", () => {
   expect(profileSchema.parse(profile)).toEqual(profile);
-  expect(profileSchema.safeParse({ ...profile, role: project.title }).success).toBe(false);
+  expect(profileSchema.safeParse({ ...profile, extra: project.title }).success).toBe(false);
+  expect(profileSchema.safeParse({ ...profile, about: [] }).success).toBe(false);
   expect(
     profileSchema.safeParse({ ...profile, contacts: { ...profile.contacts, extra: "x" } }).success,
   ).toBe(false);

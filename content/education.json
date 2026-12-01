@@ -1,0 +1,87 @@
+[
+  {
+    "id": "msc-software-engineering",
+    "date": {
+      "en": "2026 — Present",
+      "th": "2026 — ปัจจุบัน"
+    },
+    "current": true,
+    "degree": {
+      "en": "MSc Software Engineering (CAMT)",
+      "th": "วิทยาศาสตรมหาบัณฑิต สาขาวิศวกรรมซอฟต์แวร์ (CAMT)"
+    },
+    "school": {
+      "en": "Chiang Mai University",
+      "th": "มหาวิทยาลัยเชียงใหม่"
+    },
+    "featured": true
+  },
+  {
+    "id": "beng-isne",
+    "date": {
+      "en": "2019 — 2023",
+      "th": "2019 — 2023"
+    },
+    "current": false,
+    "degree": {
+      "en": "B.Eng Information Systems and Network Engineering",
+      "th": "วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมระบบสารสนเทศและเครือข่าย"
+    },
+    "school": {
+      "en": "Chiang Mai University · International Program",
+      "th": "มหาวิทยาลัยเชียงใหม่ · หลักสูตรนานาชาติ"
+    },
+    "featured": true
+  },
+  {
+    "id": "exchange-year",
+    "date": {
+      "en": "2017 — 2018",
+      "th": "2017 — 2018"
+    },
+    "current": false,
+    "degree": {
+      "en": "Exchange year",
+      "th": "นักเรียนแลกเปลี่ยน 1 ปี"
+    },
+    "school": {
+      "en": "Spackenkill High School, New York, USA",
+      "th": "Spackenkill High School นิวยอร์ก สหรัฐอเมริกา"
+    },
+    "featured": true
+  },
+  {
+    "id": "high-school",
+    "date": {
+      "en": "2015 — 2019",
+      "th": "2015 — 2019"
+    },
+    "current": false,
+    "degree": {
+      "en": "High school, English Program",
+      "th": "มัธยมปลาย English Program"
+    },
+    "school": {
+      "en": "Wichai Wittaya",
+      "th": "โรงเรียนวิชัยวิทยา"
+    },
+    "featured": false
+  },
+  {
+    "id": "middle-school",
+    "date": {
+      "en": "2012 — 2014",
+      "th": "2012 — 2014"
+    },
+    "current": false,
+    "degree": {
+      "en": "Middle school",
+      "th": "มัธยมต้น"
+    },
+    "school": {
+      "en": "Ambassador Bilingual School (ABS)",
+      "th": "Ambassador Bilingual School (ABS)"
+    },
+    "featured": false
+  }
+]

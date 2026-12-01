@@ -10,11 +10,16 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it("emits eight absolute localized URLs and allows crawling", () => {
+it("emits an absolute localized URL for every page and allows crawling", () => {
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", origin + "/");
   expect(sitemapMode).toBe("force-static");
   expect(robotsMode).toBe("force-static");
-  const paths = ["/", "/about/", "/projects/", "/projects/maemorkratai-tarot/"];
+  const paths = [
+    "/",
+    "/about/",
+    "/projects/",
+    ...content.loadProjects().map(({ slug }) => `/projects/${slug}/`),
+  ];
   expect(sitemap()).toEqual(
     ["en", "th"].flatMap((lang) => paths.map((path) => ({ url: origin + "/" + lang + path }))),
   );

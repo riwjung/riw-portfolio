@@ -21,8 +21,10 @@ export function createContentFixture() {
   }
   try {
     cpSync("content", contentDir, { recursive: true });
-    mkdirSync(join(publicDir, "cv"), { recursive: true });
-    writeFileSync(join(publicDir, profile.cv.slice(1)), "fixture");
+    for (const file of [profile.cv, profile.photo]) {
+      mkdirSync(dirname(join(publicDir, file.slice(1))), { recursive: true });
+      writeFileSync(join(publicDir, file.slice(1)), "fixture");
+    }
   } catch (error) {
     cleanup();
     throw error;

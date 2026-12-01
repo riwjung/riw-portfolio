@@ -9,8 +9,8 @@
 
 - **Project Status**: `IDLE` <!-- INITIALIZED | SPEC_DRAFTING | PLANNING | EXECUTING | VERIFYING | IDLE -->
 - **Last Updated**: 2026-12-01
-- **Active Session Agent**: Antigravity
-- **Progress Snapshot**: Bootstrap phases 0 to 3 are pushed to GitHub (`origin/main`, 2026-12-01). `SPEC-001a` (site foundation and `TODO-010`) completed all 31 tasks across plans p1 to p5 and passed independent acceptance verification and the OWASP Top 10 audit (`PASS`). Verified plans, estimate, plan audit, and `security-audit.md` are archived in `docs/plan-records/`, and `SPEC-001a` is `COMPLETED`. Next steps: open the pull request to run remote GitHub Actions and Vercel preview checks, complete owner mobile and Safari verification, and plan `SPEC-001b` (CSP hashes, `TODO-009`).
+- **Active Session Agent**: Claude Code
+- **Progress Snapshot**: SPEC-001a was merged in PR #2. SPEC-001b passed all eight acceptance criteria and the OWASP review on the feature branch. Its draft pull request is open for owner review. [PR #3](https://github.com/riwjung/riw-portfolio/pull/3) · [CI run](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638)
 
 ### Milestone Checklist
 - [x] Bootstrap phase 0: repository skeleton (2026-12-01)
@@ -21,8 +21,8 @@
 - [x] `main` ruleset `main-protection` active: pull request required (0 approvals), required check `check-and-test`, force pushes and deletion blocked (2026-12-01)
 - [x] Vercel project imported; the placeholder is live at https://riw-portfolio.vercel.app with all five security headers (checked with `curl -I` on 2026-12-01)
 - [x] SPEC-001a: site foundation (i18n routing, layout, design tokens and fonts, content schemas, `/` redirect, wider public-safe guard) (verified 2026-12-01)
-- [ ] SPEC-001b: CSP hashes (TODO-009)
-- [ ] SPEC-002: pages and real content (home, about, projects, case studies)
+- [x] SPEC-001b: per-page script CSP hashes (TODO-009), verified 2026-12-01
+- [ ] SPEC-002: pages and real content (home, about, projects, case studies), built directly per [D29](docs/decisions/D29.md) on `feat/spec-002-pages`; waiting for the owner's copy review and the pull request
 - [ ] Deploy to Vercel (owner steps in `docs/deployment.md`)
 
 ---
@@ -32,7 +32,7 @@
 - **Working Components**:
   - `docs/context/`: overview, current state, architecture (proposal), content model, roadmap, open decisions, glossary
   - `docs/decisions/`: D01–D28
-  - `docs/specs/`: `SPEC-001a` (`COMPLETED`), `SPEC-001b` (`APPROVED`), `OUT_OF_SCOPE.md`
+  - `docs/specs/`: `SPEC-001a` and `SPEC-001b` (`COMPLETED`), `OUT_OF_SCOPE.md`
   - `.gb-sdlc/`, `.claude/skills/gb-*`: copied from MaeMorKratai `backend/` on 2026-12-01; project wording adjusted in the three skill wrappers and in `GEMINI.md` section 0
   - Next.js scaffold: placeholder page, static export to `out/`, `vercel.json` security headers (also applied to the local E2E server), public-safe guard, CI workflow
   - The public-safe guard checks text against the allowlist and inspects PDF, PNG and JPEG files for metadata.
@@ -46,21 +46,30 @@
   - Root `fonts/` holds the 13 verified Fontsource 5.3.0 woff2 files (Bai Jamjuree, IBM Plex Sans Thai, IBM Plex Mono), unedited `OFL.txt` licences, and `SOURCE.md` SHA-256 manifests; `src/lib/fonts.ts`, Theme B tokens in `src/app/globals.css`, `src/app/icon.svg` (replacing `favicon.ico`), and the Fonts row in `docs/architectures/tech-stack.md` are complete.
   - Locale app frame (`src/lib/route-locale.ts`, `src/app/[lang]/{layout,page,about/page,projects/page,projects/[slug]/page}.tsx`, `Header`, `MobileMenu`, `LanguageSwitch`, `SkipLink`, `Footer`, `ContactLinks`), `vitest.build.config.mts`, and `docs/context/03-architecture.md` / `docs/knowledges/code-standards.md` p4 notes are complete.
   - Site plumbing (`src/app/(root)/{layout,page}.tsx`, `src/app/global-not-found.tsx`, `vercel.json`, `.github/workflows/ci.yml`, `tests/build/site-plumbing.test.ts`, `e2e/{plumbing-routing,a11y}.spec.ts`) and consolidated foundation docs (`docs/knowledges/features/site-foundation.md`, `docs/context/03-architecture.md`, `docs/architectures/tech-stack.md`, `docs/knowledges/code-standards.md`) are complete.
+  - `scripts/add-csp-hashes.ts` uses `parse5@8.1.1` to insert a script policy into each exported HTML page. Five unit fixtures cover source preservation, independent hashing, and validation failures.
   - `docs/knowledges/code-standards.md` and `docs/architectures/tech-stack.md`: the toolchain is in place; plans must not re-bootstrap it
+  - The production build runs the CSP CLI after Next.js. The CLI publishes the byte-for-byte dotted segment files required by Windows exports. Build-output tests independently recompute the inline script hashes for every page.
+  - `e2e/smoke.spec.ts` checks four routes under the production CSP, hydrated contact links, same-document About navigation and an enforced CSP violation for a new inline script.
+  - The script CSP guide, code standards, tech stack, D09 and TODO-009 document the production build and response policies.
 - **Architecture & Tech Stack**:
   - Core Stack: Next.js (App Router, static export), TypeScript strict, Tailwind CSS v4, Biome, Vitest, Playwright, Node.js 26
   - Database / Storage: none; content is JSON in the repo (D01)
 - **Verification Status**:
-  - Tests: `Passing (134 Vitest unit tests across 21 files, 12 build-output tests across 3 files, 31 Playwright Chromium tests) on 2026-12-01, Node v26.14.0`. Independent `gb-verify` ran `npm ci` (202 packages, 0 vulnerabilities), `npm run check`, `npm run build` (14 static pages exported to `out/`), `npm run test:build`, `npm run e2e:local`, `npm audit --audit-level=high` (0 vulnerabilities), `qpdf --check public/cv/Sawettachat_Suthum_CV.pdf`, and `git diff --check` with exit 0. Mobile Lighthouse 13.6.0 on local `out/`: `/en/` and `/th/projects/maemorkratai-tarot/` both scored Performance 100, Accessibility 100, Best Practices 96, SEO 100 (local context; `TODO-012` tracks the Windows `next` static-export prefetch 404).
+  - SPEC-001b Task 01 passed all five fixture cases and 139 unit tests across 22 files on Node.js 26.14.0. `npm ci`, `npm run check` and `git diff --check` exited zero.
+  - SPEC-001b Task 02 passed all 13 focused unit tests and all 14 build-output tests. The Windows build hashed 12 HTML files and copied 10 dotted segments. The repository check and Git whitespace check passed.
+  - SPEC-001b Task 03 verified AC2 and AC3 on Windows with Node.js 26.14.0. The raw export preserved the document during About navigation and returned five prefetch HTTP 404s. Publishing the dotted segment files without the meta CSP allowed the test script to set `data-csp-canary`. Both controls failed as expected. The production build hashed 12 HTML files and copied 10 dotted segments. All 36 Chromium tests passed, including the six smoke cases. `npm run check` and `git diff --check` exited zero.
+  - SPEC-001b Task NN passed all eight local commands on Node.js 26.14.0 and npm 11.21.3. `npm ci` audited 202 packages. `npm run check` passed with 27 informational Biome diagnostics. `npm test` passed 146 unit tests across 24 files. `npm run build` hashed 12 HTML files and copied 10 dotted segments. `npm run test:build` passed 14 tests across 4 files. `npm audit --audit-level=high` found zero vulnerabilities. `npm run e2e:local` passed 36 Chromium tests. `git diff --check` passed.
+  - SPEC-001b independent verification passed 146 unit tests, 14 build-output tests and 36 Chromium tests. The build hashed 12 pages and published 10 dotted payloads. The dependency audit found zero vulnerabilities. Removing one generated CSP policy made the focused build test fail as expected. The original file was restored and the test passed. [Security and verification audit](docs/plan-records/SPEC-001b-p1-csp-hashes/security-audit.md)
+  - SPEC-001a baseline tests: `Passing (134 Vitest unit tests across 21 files, 12 build-output tests across 3 files, 31 Playwright Chromium tests) on 2026-12-01, Node v26.14.0`. Independent `gb-verify` ran `npm ci` (202 packages, 0 vulnerabilities), `npm run check`, `npm run build` (14 static pages exported to `out/`), `npm run test:build`, `npm run e2e:local`, `npm audit --audit-level=high` (0 vulnerabilities), `qpdf --check public/cv/Sawettachat_Suthum_CV.pdf`, and `git diff --check` with exit 0. Mobile Lighthouse 13.6.0 on local `out/`: `/en/` and `/th/projects/maemorkratai-tarot/` both scored Performance 100, Accessibility 100, Best Practices 96, SEO 100 (local context; `TODO-012` tracks the Windows `next` static-export prefetch 404).
   - Security Audit: `PASSED (SPEC-001a OWASP Top 10 A01-A10; report in docs/plan-records/SPEC-001a-p5-site-plumbing-quality/security-audit.md)`
 
 ---
 
 ## 3. Active In-Flight Work
 
-- **Active Spec**: `docs/specs/SPEC-001b-csp-hashes.md` (`APPROVED`, complexity `standard`; queued next after `SPEC-001a` `COMPLETED`). Research notes: `docs/researches/2026-12-01-*`.
-- **Active Plan**: None (`SPEC-001a` plans p1 to p5, [estimate](docs/plan-records/SPEC-001a-site-foundation-ESTIMATE.md), [plan audit](docs/plan-records/SPEC-001a-site-foundation-PLAN-AUDIT.md), and [security audit](docs/plan-records/SPEC-001a-p5-site-plumbing-quality/security-audit.md) are archived in [docs/plan-records/](docs/plan-records/)).
-- **Current Task In-Flight**: None
+- **Active Spec**: None. SPEC-001b is complete on its feature branch.
+- **Active Plan**: None. [Verified SPEC-001b plan](docs/plan-records/SPEC-001b-p1-csp-hashes/00_OVERVIEW.md) · [Estimate](docs/plan-records/SPEC-001b-csp-hashes-ESTIMATE.md) · [Plan audit](docs/plan-records/SPEC-001b-csp-hashes-PLAN-AUDIT.md)
+- **Current Task In-Flight**: Owner review of draft PR #3 (SPEC-001b), then the SPEC-002 pages on `feat/spec-002-pages` (branched from PR #3, D29).
 - **Active Battleground**: None
 
 ---
@@ -68,10 +77,11 @@
 ## 4. Leftovers, Blockers & Next Steps
 
 ### Immediate Next Steps (For Next Agent / Developer)
-1. [ ] Commit reviewed changes on `plan/spec-001a` (when owner authorizes) and open a pull request to `main` so both GitHub Actions jobs (`check-and-test` and `e2e`) run remotely and Vercel builds a preview.
-2. [ ] On the deployed Vercel preview or production URL, check that `/` and `/en` return HTTP 308 to `/en/` with all five headers (`curl -I`), run mobile Lighthouse on `/en/` and `/th/projects/maemorkratai-tarot/` verifying SEO at least 90, and run the owner phone/Safari/Firefox check in `docs/deployment.md`.
-3. [ ] Owner adds `e2e` to the required checks on `main-protection`, turns off the Vercel Toolbar for previews if needed, and resolves the SPEC-002 decisions in `docs/context/08-open-decisions.md`.
-4. [ ] Plan [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) (`TODO-009`) to enforce per-page `<meta>` CSP script hashes and remove `'unsafe-inline'`.
+1. [x] Complete independent local acceptance and OWASP Top 10 review of SPEC-001b.
+2. [ ] Review the draft PR before merging. Both required SPEC-001b CI jobs passed on the implementation commit. [Draft PR #3](https://github.com/riwjung/riw-portfolio/pull/3)
+3. [ ] On the deployed Vercel preview or production URL, check that `/` and `/en` return HTTP 308 to `/en/` with all five headers (`curl -I`), run mobile Lighthouse on `/en/` and `/th/projects/maemorkratai-tarot/` verifying SEO at least 90, and run the owner phone/Safari/Firefox check in `docs/deployment.md`.
+4. [ ] Owner adds `e2e` to the required checks on `main-protection`, turns off the Vercel Toolbar for previews if needed, and resolves the SPEC-002 decisions in `docs/context/08-open-decisions.md`.
+5. [ ] Merge PR #3 first, then open the SPEC-002 pull request from `feat/spec-002-pages`. Before merging it, the owner reviews all EN and TH copy in `content/` on the Vercel preview, and supplies the tech stack of the work projects if wanted.
 
 ### Leftovers & Technical Nuances
 - **Leftover Tasks**: the open items in `docs/context/08-open-decisions.md`.
@@ -112,3 +122,11 @@
 | 2026-12-01 | Codex | Completed p2 task 02. The schema test failed on the missing module before implementation. All four schema tests passed after implementation, and the full suite passed 53 tests. The repository check passed and npm audit reported zero vulnerabilities. |
 | 2026-12-01 | Antigravity (`gb-execute`) | Resumed from p2 task 03 through p5 task NN across p2 to p5 (including `p4/03` deviation resolution for `__NEXT_TRAILING_SLASH` in `vitest.config.mts`). All 31 tasks across `SPEC-001a` p1 to p5 completed and verified. |
 | 2026-12-01 | Antigravity (`gb-verify`) | Independent acceptance and OWASP Top 10 audit returned `PASS` (`docs/plan-records/SPEC-001a-p5-site-plumbing-quality/security-audit.md`). Archived p1 to p5 plans, estimate, and plan audit into `docs/plan-records/`, logged `TODO-011` and `TODO-012`, marked `SPEC-001a` `COMPLETED`, and set `HANDOFF.md` to `IDLE`. |
+| 2026-12-01 | Codex Plan Auditor | Audited all four SPEC-001b tasks and issued `ALIGNED` after a Windows rehearsal in a temporary checkout. Task 01 is ready and AC8 awaits the implementation PR. |
+| 2026-12-01 | Codex Executor | Completed SPEC-001b Task 01. The fixture suite first failed on the missing module. After implementation, all five fixtures and 139 unit tests passed, along with the repository check. |
+| 2026-12-01 | Codex Executor | Completed SPEC-001b Task 02. The baseline tests confirmed the missing segment module, build wiring, meta policies, and dotted payload. After implementation, 13 focused unit tests and 14 build-output tests passed. The build hashed 12 HTML pages and copied 10 dotted payloads. |
+| 2026-12-01 | Codex Executor | Completed SPEC-001b Task 03. Both controls failed as expected. The production build passed all 36 Chromium tests, the repository check and the Git whitespace check. |
+| 2026-12-01 | Codex Executor | Completed SPEC-001b Task NN. All local commands passed and the plan moved to independent verification. AC8 awaits the implementation PR checks. |
+| 2026-12-01 | Codex Verifier | Independently verified SPEC-001b AC1–AC7 and completed the local OWASP Top 10 review. AC8 awaits both implementation PR checks. |
+| 2026-12-01 | Codex | Opened draft PR #3. Both GitHub Actions jobs passed for `0d75348`. Recorded AC8, archived the verified plan and marked SPEC-001b complete. |
+| 2026-12-01 | Owner + Claude Code | Owner chose to build SPEC-002 directly (D29). Home, About, Projects (filter) and case-study pages; 16 projects, profile page fields, experience, education, skills; portrait without metadata; collection-rule tests. Check, 151 unit tests, 14 build-output tests and 41 E2E tests passed. |

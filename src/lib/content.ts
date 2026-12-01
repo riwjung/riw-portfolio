@@ -4,10 +4,16 @@ import type { z } from "zod";
 import type { Dictionary, Locale } from "./i18n";
 import {
   dictionarySchema,
+  type Education,
+  type Experience,
+  educationSchema,
+  experienceSchema,
   type Profile,
   type Project,
   profileSchema,
   projectSchema,
+  type Skills,
+  skillsSchema,
 } from "./schema";
 
 export type LoadOptions = { contentDir?: string; publicDir?: string };
@@ -40,30 +46,48 @@ function readContent<T>(file: string, schema: z.ZodType<T>): T {
   throw new ContentError(file, path.join(".") || "$", issue.message);
 }
 
-export function loadProfile(opts: LoadOptions = {}): Profile {
-  const file = join(opts.contentDir ?? "content", "profile.json");
-  const profile = readContent(file, profileSchema);
+function isPublicFile(publicDir: string, urlPath: string): boolean {
   try {
-    const root = realpathSync(opts.publicDir ?? "public");
-    const segments = profile.cv.slice(1).split("/").map(decodeURIComponent);
-    if (segments.some((part) => !part || part === "." || part === ".." || /[\\/:]/.test(part))) {
-      throw new Error();
+    const root = realpathSync(publicDir);
+    const segments = urlPath.slice(1).split("/").map(decodeURIComponent);
+    if (segments.some((part) => !part || part === "." || part === ".." || /[/:]/.test(part))) {
+      return false;
     }
     const target = realpathSync(join(root, ...segments));
     const path = relative(root, target);
-    if (
-      !path ||
-      path === ".." ||
-      path.startsWith(`..${sep}`) ||
-      isAbsolute(path) ||
-      !statSync(target).isFile()
-    ) {
-      throw new Error();
-    }
+    return (
+      !!path &&
+      path !== ".." &&
+      !path.startsWith(`..${sep}`) &&
+      !isAbsolute(path) &&
+      statSync(target).isFile()
+    );
   } catch {
-    throw new ContentError(file, "profile.cv", "expected an existing file under public");
+    return false;
+  }
+}
+
+export function loadProfile(opts: LoadOptions = {}): Profile {
+  const file = join(opts.contentDir ?? "content", "profile.json");
+  const profile = readContent(file, profileSchema);
+  for (const field of ["cv", "photo"] as const) {
+    if (!isPublicFile(opts.publicDir ?? "public", profile[field])) {
+      throw new ContentError(file, `profile.${field}`, "expected an existing file under public");
+    }
   }
   return profile;
+}
+
+export function loadExperience(opts: LoadOptions = {}): Experience {
+  return readContent(join(opts.contentDir ?? "content", "experience.json"), experienceSchema);
+}
+
+export function loadEducation(opts: LoadOptions = {}): Education {
+  return readContent(join(opts.contentDir ?? "content", "education.json"), educationSchema);
+}
+
+export function loadSkills(opts: LoadOptions = {}): Skills {
+  return readContent(join(opts.contentDir ?? "content", "skills.json"), skillsSchema);
 }
 
 export function loadProjects(opts: LoadOptions = {}): Project[] {

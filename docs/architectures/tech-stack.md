@@ -12,6 +12,7 @@ Last reviewed: 2026-12-01
 | Tests | Vitest, React Testing Library, jsdom; Playwright | D08 |
 | Accessibility | `@axe-core/playwright` dev dependency; serious and critical violations fail E2E; external Lighthouse CLI supplies mobile performance evidence | D19, SPEC-001a |
 | Hosting | Vercel, static files; headers and redirect in `vercel.json` | D09, D10 |
+| Script policy | `parse5` 8.1.1 parses script text and provides head offsets in the post-build step. Each exported page carries SHA-256 inline script hashes alongside the Vercel response CSP. [Script CSP](../knowledges/features/script-csp.md) | D24, D26, SPEC-001b |
 | Data | JSON files in `content/`, validated at build time; no database | D01, D16 |
 | Content validation | Zod 4 strict schemas for profile, projects and EN/TH dictionaries | SPEC-001a R23 to R29, D25 to D27 |
 | CI | GitHub Actions `ci.yml` with jobs `check-and-test` and `e2e` | D03 |

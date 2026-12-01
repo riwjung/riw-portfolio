@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3010",
-    "build": "next build",
+    "build": "next build && node scripts/add-csp-hashes.ts",
     "start": "node scripts/write-serve-config.ts && serve out --listen tcp://127.0.0.1:3010",
     "lint": "biome check .",
     "format": "biome format --write .",
@@ -12,10 +12,11 @@
     "check": "biome check . && next typegen && tsc --noEmit && node scripts/check-public-safe.ts",
     "test": "vitest run",
     "test:build": "vitest run --config vitest.build.config.mts",
-    "e2e:local": "next build && playwright test"
+    "e2e:local": "npm run build && playwright test"
   },
   "dependencies": {
     "next": "16.4.6",
+    "parse5": "8.1.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"

@@ -1,0 +1,35 @@
+{
+  "slug": "ai-video-pipeline",
+  "title": {
+    "en": "AI Video Pipeline",
+    "th": "ระบบสร้างวิดีโอด้วย AI"
+  },
+  "kind": "personal",
+  "category": "ai",
+  "teams": [],
+  "highlight": true,
+  "order": 6,
+  "summary": {
+    "en": "Video generation driven by Claude through MCP servers, with Blender and Higgsfield. Full details are coming soon.",
+    "th": "ระบบสร้างวิดีโอที่ Claude สั่งงาน Blender และ Higgsfield ผ่าน MCP server รายละเอียดเต็มจะตามมาเร็ว ๆ นี้"
+  },
+  "problem": {
+    "en": "Details coming soon.",
+    "th": "รายละเอียดจะตามมาเร็ว ๆ นี้"
+  },
+  "solution": {
+    "en": "Claude drives Blender and Higgsfield through MCP servers to produce video.",
+    "th": "Claude สั่งงาน Blender และ Higgsfield ผ่าน MCP server เพื่อสร้างวิดีโอ"
+  },
+  "features": [],
+  "tech": ["Claude", "MCP", "Blender", "Higgsfield"],
+  "impact": {
+    "costSavingThbPerYear": null,
+    "label": {
+      "en": "Personal project · details coming soon",
+      "th": "งานส่วนตัว · รายละเอียดตามมาเร็ว ๆ นี้"
+    }
+  },
+  "links": [],
+  "sourceItems": []
+}

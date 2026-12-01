@@ -1,7 +1,131 @@
 {
   "name": "Sawettachat Suthum",
   "nickname": "Riw",
+  "role": {
+    "en": "Senior Programmer",
+    "th": "Senior Programmer"
+  },
+  "org": {
+    "en": "Hana Microelectronics",
+    "th": "Hana Microelectronics"
+  },
+  "location": {
+    "en": "Chiang Mai, Thailand",
+    "th": "เชียงใหม่"
+  },
+  "tagline": {
+    "en": "Senior Programmer building manufacturing apps, AI workflows and automation that factory teams use every day.",
+    "th": "Senior Programmer ที่พัฒนาแอปสำหรับงานผลิต AI workflow และระบบอัตโนมัติ ที่ทีมในโรงงานใช้งานจริงทุกวัน"
+  },
+  "bio": {
+    "en": "I'm Riw, a Senior Programmer at Hana Microelectronics in Lamphun. I build the web systems factory teams rely on (document control, training, RFID tracking and AI-assisted workflows) with a focus on controlled approvals, clean data and traceability. I'm also studying for a Master's in Software Engineering at Chiang Mai University.",
+    "th": "ผมชื่อริว ทำงานเป็น Senior Programmer ที่ Hana Microelectronics ลำพูน พัฒนาระบบเว็บที่ทีมในโรงงานใช้งานจริง ทั้งระบบควบคุมเอกสาร ระบบฝึกอบรม ระบบติดตามด้วย RFID และ workflow ที่มี AI ช่วย โดยเน้นการอนุมัติที่ควบคุมได้ ข้อมูลที่ถูกต้อง และการตรวจสอบย้อนกลับได้ ตอนนี้กำลังเรียนปริญญาโทสาขาวิศวกรรมซอฟต์แวร์ที่มหาวิทยาลัยเชียงใหม่"
+  },
+  "about": [
+    {
+      "en": "I'm Riw (Sawettachat Suthum), a Senior Programmer at Hana Microelectronics in Lamphun. Since January 2024 I have built the web systems that factory teams rely on: process documents, training, RFID tracking and AI-assisted workflows.",
+      "th": "ผมชื่อริว (Sawettachat Suthum) ทำงานเป็น Senior Programmer ที่ Hana Microelectronics ลำพูน ตั้งแต่เดือนมกราคม 2024 ผมพัฒนาระบบเว็บที่ทีมในโรงงานใช้งานจริง ทั้งเอกสารกระบวนการผลิต การฝึกอบรม การติดตามด้วย RFID และ workflow ที่มี AI ช่วย"
+    },
+    {
+      "en": "My strength is joining web systems, SQL data and hardware, with controlled approvals, data validation and traceability built in from the start.",
+      "th": "จุดแข็งของผมคือการเชื่อมระบบเว็บ ข้อมูล SQL และฮาร์ดแวร์เข้าด้วยกัน โดยวางการอนุมัติที่ควบคุมได้ การตรวจสอบข้อมูล และการตรวจสอบย้อนกลับไว้ตั้งแต่ต้น"
+    },
+    {
+      "en": "Before Hana, I spent five months in the USA on a Work and Travel program and interned as a system engineer, configuring wireless controllers and switches. I hold a B.Eng in Information Systems and Network Engineering (International Program) from Chiang Mai University, and I'm now studying for an MSc in Software Engineering at CAMT, Chiang Mai University.",
+      "th": "ก่อนมาที่ Hana ผมไปโครงการ Work and Travel ที่สหรัฐอเมริกา 5 เดือน และฝึกงานเป็น system engineer ตั้งค่า wireless controller และ switch ผมจบวิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมระบบสารสนเทศและเครือข่าย (หลักสูตรนานาชาติ) จากมหาวิทยาลัยเชียงใหม่ และตอนนี้กำลังเรียนปริญญาโทสาขาวิศวกรรมซอฟต์แวร์ที่ CAMT มหาวิทยาลัยเชียงใหม่"
+    }
+  ],
+  "photo": "/images/riw-portrait.png",
   "cv": "/cv/Sawettachat_Suthum_CV.pdf",
+  "badge": {
+    "value": "3+",
+    "label": {
+      "en": "years shipping production systems",
+      "th": "ปีที่ส่งมอบระบบใช้งานจริง"
+    }
+  },
+  "facts": [
+    {
+      "label": {
+        "en": "Based in",
+        "th": "อยู่ที่"
+      },
+      "value": {
+        "en": "Chiang Mai, Thailand",
+        "th": "เชียงใหม่"
+      }
+    },
+    {
+      "label": {
+        "en": "Now",
+        "th": "ตอนนี้"
+      },
+      "value": {
+        "en": "Senior Programmer, Hana Microelectronics",
+        "th": "Senior Programmer, Hana Microelectronics"
+      }
+    },
+    {
+      "label": {
+        "en": "Studying",
+        "th": "กำลังเรียน"
+      },
+      "value": {
+        "en": "MSc Software Engineering, CMU",
+        "th": "ปริญญาโท วิศวกรรมซอฟต์แวร์ มช."
+      }
+    },
+    {
+      "label": {
+        "en": "Languages",
+        "th": "ภาษา"
+      },
+      "value": {
+        "en": "Thai (native) · English (professional)",
+        "th": "ไทย (ภาษาแม่) · อังกฤษ (ระดับทำงาน)"
+      }
+    },
+    {
+      "label": {
+        "en": "Off the keyboard",
+        "th": "นอกเวลางาน"
+      },
+      "value": {
+        "en": "Boxing · Football · Cooking",
+        "th": "มวย · ฟุตบอล · ทำอาหาร"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "value": "21",
+      "label": {
+        "en": "projects delivered, Jan–Sep 2026",
+        "th": "โปรเจกต์ที่ส่งมอบ ม.ค.–ก.ย. 2026"
+      }
+    },
+    {
+      "value": "~6.7M",
+      "label": {
+        "en": "THB estimated yearly savings",
+        "th": "บาทต่อปี ที่คาดว่าประหยัดได้"
+      }
+    },
+    {
+      "value": "5",
+      "label": {
+        "en": "departments served (QM, OP4, PE, QE, IT)",
+        "th": "แผนกที่ใช้งาน (QM, OP4, PE, QE, IT)"
+      }
+    },
+    {
+      "value": "Web · AI · RFID",
+      "label": {
+        "en": "from browser to serial port",
+        "th": "ตั้งแต่เบราว์เซอร์ถึงพอร์ต serial"
+      }
+    }
+  ],
   "contacts": {
     "email": "sawettachatsuthum@gmail.com",
     "linkedin": "https://www.linkedin.com/in/sawettachat-suthum-0685a8453/",

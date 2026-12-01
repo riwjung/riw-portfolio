@@ -1,0 +1,53 @@
+{
+  "slug": "manufacturing-tools-improvements",
+  "title": {
+    "en": "Manufacturing Tools Improvements",
+    "th": "ปรับปรุงเครื่องมือในงานผลิต"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-02/2026-07",
+  "teams": ["QM"],
+  "highlight": false,
+  "order": 12,
+  "summary": {
+    "en": "Three upgrades to in-house tools: the component-placement program creator (LCR), drafts for new equipment requests, and a faster equipment search.",
+    "th": "ปรับปรุงเครื่องมือภายใน 3 ตัว ได้แก่ ระบบสร้างโปรแกรมวางชิ้นส่วน (LCR) การบันทึกร่างคำขออุปกรณ์ใหม่ และหน้าค้นหาอุปกรณ์ที่เร็วขึ้น"
+  },
+  "problem": {
+    "en": "Engineers re-entered BOM data for every revision and checked quantities, sides, zones and skip positions by hand. Equipment requests could not be saved as drafts, and the equipment search page was hard to use.",
+    "th": "วิศวกรต้องกรอก BOM ใหม่ทุก revision และตรวจจำนวน ด้าน zone และตำแหน่ง skip เอง คำขออุปกรณ์บันทึกร่างไม่ได้ และหน้าค้นหาอุปกรณ์ใช้งานยาก"
+  },
+  "solution": {
+    "en": "LCR now uploads and parses BOM files, fills fields from the file name, validates saves, and duplicates a revision into a new one with all its data. Equipment Online gained a Draft/Save button and a list of drafted requests, and a new search page finds equipment faster and more accurately.",
+    "th": "LCR อัปโหลดและอ่านไฟล์ BOM ได้ กรอกข้อมูลจากชื่อไฟล์ ตรวจสอบก่อนบันทึก และคัดลอก revision เดิมเป็น revision ใหม่พร้อมข้อมูลทั้งหมด ระบบ Equipment Online มีปุ่มบันทึกร่างและหน้ารายการร่าง และหน้าค้นหาใหม่ช่วยหาอุปกรณ์ได้เร็วและแม่นขึ้น"
+  },
+  "features": [
+    {
+      "en": "BOM upload, parsing and auto-fill",
+      "th": "อัปโหลด อ่าน และกรอก BOM อัตโนมัติ"
+    },
+    {
+      "en": "Revision duplication with full data",
+      "th": "คัดลอก revision พร้อมข้อมูลครบ"
+    },
+    {
+      "en": "Draft equipment requests",
+      "th": "บันทึกร่างคำขออุปกรณ์"
+    },
+    {
+      "en": "New equipment search page",
+      "th": "หน้าค้นหาอุปกรณ์ใหม่"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 37593,
+    "label": {
+      "en": "3 tool upgrades",
+      "th": "ปรับปรุงเครื่องมือ 3 ตัว"
+    }
+  },
+  "links": [],
+  "sourceItems": [2, 8, 14]
+}

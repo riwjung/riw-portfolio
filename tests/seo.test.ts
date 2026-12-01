@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { loadProjects } from "../src/lib/content";
 import { buildPageMetadata, listSitePaths } from "../src/lib/seo";
 
 const origin = "https://riw-portfolio.vercel.app";
@@ -7,7 +8,12 @@ afterEach(() => {
 });
 
 it("lists locale-less paths for the shipped inventory", () => {
-  expect(listSitePaths()).toEqual(["/", "/about/", "/projects/", "/projects/maemorkratai-tarot/"]);
+  expect(listSitePaths()).toEqual([
+    "/",
+    "/about/",
+    "/projects/",
+    ...loadProjects().map(({ slug }) => `/projects/${slug}/`),
+  ]);
 });
 it("produces self-canonical Thai and path-specific English fallback", () => {
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", origin + "/");

@@ -1,0 +1,49 @@
+{
+  "slug": "event-e-coupon",
+  "title": {
+    "en": "Event E-Coupon System",
+    "th": "ระบบ E-Coupon สำหรับงานบริษัท"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-03/2026-09",
+  "teams": ["Company-wide"],
+  "highlight": false,
+  "order": 11,
+  "summary": {
+    "en": "Adapted the online registration and e-coupon web apps for two company-wide events, with new themes and new coupon rules.",
+    "th": "ปรับเว็บแอปลงทะเบียนออนไลน์และ e-coupon สำหรับงานบริษัท 2 งาน พร้อมธีมใหม่และกติกาคูปองใหม่"
+  },
+  "problem": {
+    "en": "Every employee pays with e-coupons at company events, and each event needs its own theme and coupon rules.",
+    "th": "พนักงานทุกคนใช้ e-coupon จ่ายเงินในงานของบริษัท และแต่ละงานต้องมีธีมและกติกาคูปองของตัวเอง"
+  },
+  "solution": {
+    "en": "Re-themed online registration and the e-coupon app for each event, a Lanna theme and a rock theme, and changed the coupon logic to daily and monthly allowances split by category.",
+    "th": "ปรับธีมระบบลงทะเบียนออนไลน์และแอป e-coupon ให้เข้ากับแต่ละงาน (ธีมล้านนาและธีมร็อก) และเปลี่ยน logic คูปองเป็นวงเงินรายวันและรายเดือนแยกตามหมวด"
+  },
+  "features": [
+    {
+      "en": "Online registration",
+      "th": "ลงทะเบียนออนไลน์"
+    },
+    {
+      "en": "Event themes",
+      "th": "ธีมตามงาน"
+    },
+    {
+      "en": "Daily and monthly coupon allowances by category",
+      "th": "วงเงินคูปองรายวันและรายเดือนแยกตามหมวด"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 60000,
+    "label": {
+      "en": "Payments for every employee at two events",
+      "th": "รองรับการจ่ายเงินของพนักงานทุกคนใน 2 งาน"
+    }
+  },
+  "links": [],
+  "sourceItems": [6, 18]
+}

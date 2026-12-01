@@ -1,0 +1,49 @@
+{
+  "slug": "pdm-workflow-improvements",
+  "title": {
+    "en": "PDM Workflow Improvements",
+    "th": "ปรับปรุง Workflow ใน PDM"
+  },
+  "kind": "work",
+  "category": "ai",
+  "period": "2026-02/2026-03",
+  "teams": ["QM"],
+  "highlight": false,
+  "order": 14,
+  "summary": {
+    "en": "Two document-workflow changes in PDM: rejection comments carried into document properties, and parallel approval for engineering change notices.",
+    "th": "ปรับ workflow เอกสารใน PDM 2 เรื่อง คือ นำความเห็นที่ตีกลับมาเก็บใน property ของเอกสาร และให้อนุมัติ ECN แบบขนาน"
+  },
+  "problem": {
+    "en": "Document control had to dig through process history to see why a task was rejected, and ECN approvals ran one after another.",
+    "th": "ฝ่ายควบคุมเอกสารต้องไล่ดูประวัติ process เพื่อหาสาเหตุที่งานถูกตีกลับ และการอนุมัติ ECN ต้องรอกันทีละขั้น"
+  },
+  "solution": {
+    "en": "Added the previous task's rejection comment and the actioner's email to PDM properties. Changed the ECN flow so that approvers and QM approve at the same time, and the document is released before the training dates and evidence are recorded.",
+    "th": "เพิ่มความเห็นที่ตีกลับจากงานก่อนหน้าและอีเมลของผู้ดำเนินการลงใน property ของ PDM และเปลี่ยน flow ของ ECN ให้ผู้อนุมัติและ QM อนุมัติพร้อมกัน และปล่อยเอกสารก่อนบันทึกวันที่และหลักฐานการอบรม"
+  },
+  "features": [
+    {
+      "en": "Rejection comments in document properties",
+      "th": "ความเห็นที่ตีกลับอยู่ใน property ของเอกสาร"
+    },
+    {
+      "en": "Parallel ECN approval",
+      "th": "อนุมัติ ECN แบบขนาน"
+    },
+    {
+      "en": "Reordered release and training steps",
+      "th": "จัดลำดับขั้นปล่อยเอกสารและการอบรมใหม่"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 5888.19,
+    "label": {
+      "en": "Faster ECN approvals",
+      "th": "อนุมัติ ECN ได้เร็วขึ้น"
+    }
+  },
+  "links": [],
+  "sourceItems": [3, 5]
+}

@@ -23,11 +23,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen bg-bg font-sans text-text">
         <SkipLink lang={lang} />
         <Header lang={lang} />
-        <main
-          id="main"
-          tabIndex={-1}
-          className="mx-auto min-h-[50vh] max-w-6xl space-y-8 px-5 py-12"
-        >
+        <main id="main" tabIndex={-1} className="min-h-[50vh] focus:outline-none">
           {children}
         </main>
         <Footer lang={lang} />

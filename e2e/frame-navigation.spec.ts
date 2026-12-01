@@ -26,7 +26,7 @@ for (const lang of ["en", "th"]) {
 test("CV button downloads the served PDF", async ({ page, request }) => {
   await page.goto("/en/");
   const downloadEvent = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download CV" }).click();
+  await page.locator("header nav:visible").getByRole("link", { name: "Download CV" }).click();
   const download = await downloadEvent;
   expect(await download.failure()).toBeNull();
   expect(new URL(download.url()).pathname).toBe("/cv/Sawettachat_Suthum_CV.pdf");

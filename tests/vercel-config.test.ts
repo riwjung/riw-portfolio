@@ -40,8 +40,19 @@ describe("vercel.json security headers", () => {
     }
   });
 
-  it("does not allow eval in scripts", () => {
-    const csp = headersForAllPaths().get("content-security-policy") ?? "";
-    expect(csp).not.toContain("unsafe-eval");
+  it("keeps the exact response CSP on every path", () => {
+    const expected = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data:",
+      "font-src 'self'",
+      "connect-src 'self'",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'none'",
+      "object-src 'none'",
+    ].join("; ");
+    expect(headersForAllPaths().get("content-security-policy")).toBe(expected);
   });
 });

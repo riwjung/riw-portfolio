@@ -1,0 +1,57 @@
+{
+  "slug": "xray-centralization-portal",
+  "title": {
+    "en": "X-Ray Centralization Portal",
+    "th": "พอร์ทัลรวมงาน X-Ray"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-04/2026-09",
+  "teams": ["QM"],
+  "highlight": false,
+  "order": 7,
+  "summary": {
+    "en": "One portal for the X-ray inspection team: a landing page they edit themselves, a machine database, film badge requests with reminders, and training records.",
+    "th": "พอร์ทัลเดียวสำหรับทีมตรวจ X-Ray มีหน้าแรกที่ทีมแก้เองได้ ฐานข้อมูลเครื่อง ระบบขอ film badge พร้อมแจ้งเตือน และประวัติการอบรม"
+  },
+  "problem": {
+    "en": "The failure analysis team's X-ray work (re-certification training, film badges, government forms and machine data) was spread across separate places and manual steps.",
+    "th": "งาน X-Ray ของทีม FA ทั้งการอบรมต่ออายุ film badge แบบฟอร์มราชการ และข้อมูลเครื่อง กระจายอยู่หลายที่และต้องทำด้วยมือ"
+  },
+  "solution": {
+    "en": "One portal covers four systems: X-ray inspection re-certification e-learning, an OSL film badge system with request, acknowledgement and admin parts plus email reminders, auto-filled government forms for X-ray staff, and an X-ray machine database. The team edits its own landing page, article and activity cards, and knowledge and regulation PDFs.",
+    "th": "พอร์ทัลเดียวครอบคลุม 4 ระบบ ได้แก่ e-learning ต่ออายุการตรวจ X-Ray ระบบ OSL film badge ที่มีส่วนขอ ส่วนรับทราบผล และส่วนแอดมิน พร้อมอีเมลแจ้งเตือน แบบฟอร์มราชการที่กรอกให้อัตโนมัติ และฐานข้อมูลเครื่อง X-Ray ทีมแก้ไขหน้าแรก การ์ดบทความและกิจกรรม และไฟล์ PDF ความรู้และกฎหมายได้เอง"
+  },
+  "features": [
+    {
+      "en": "Self-service landing page with article and activity cards",
+      "th": "หน้าแรกที่ทีมแก้ไขเอง พร้อมการ์ดบทความและกิจกรรม"
+    },
+    {
+      "en": "Machine list by site with photos, details and file uploads",
+      "th": "รายการเครื่องแยกตาม site พร้อมรูป รายละเอียด และอัปโหลดไฟล์"
+    },
+    {
+      "en": "OSL film badge requests with email reminders",
+      "th": "ขอ OSL film badge พร้อมอีเมลแจ้งเตือน"
+    },
+    {
+      "en": "Training records pulled from exam results",
+      "th": "ประวัติการอบรมดึงจากผลสอบ"
+    },
+    {
+      "en": "Regulation documents grouped by category",
+      "th": "เอกสารกฎหมายจัดกลุ่มตามหมวด"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 17975,
+    "label": {
+      "en": "4 systems in one portal",
+      "th": "รวม 4 ระบบไว้ในพอร์ทัลเดียว"
+    }
+  },
+  "links": [],
+  "sourceItems": [7, 15, 17, 21]
+}

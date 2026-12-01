@@ -1,0 +1,68 @@
+[
+  {
+    "id": "senior-programmer",
+    "date": {
+      "en": "Jan 2024 — Present",
+      "th": "ม.ค. 2024 — ปัจจุบัน"
+    },
+    "current": true,
+    "role": {
+      "en": "Senior Programmer",
+      "th": "Senior Programmer"
+    },
+    "org": {
+      "en": "Hana Microelectronics, Lamphun · LPN2 (2024), LPN1 (2025)",
+      "th": "Hana Microelectronics ลำพูน · LPN2 (2024), LPN1 (2025)"
+    },
+    "highlights": [
+      {
+        "en": "Manufacturing web apps, a private AI chatbot with human approval, UHF RFID integration, SQL-backed BI reports and automated follow-ups.",
+        "th": "เว็บแอปสำหรับงานผลิต แชตบอต AI ส่วนตัวที่มีคนอนุมัติ การเชื่อมต่อ UHF RFID รายงาน BI จากข้อมูล SQL และระบบติดตามงานอัตโนมัติ"
+      }
+    ]
+  },
+  {
+    "id": "work-and-travel",
+    "date": {
+      "en": "2023 · 5 months",
+      "th": "2023 · 5 เดือน"
+    },
+    "current": false,
+    "role": {
+      "en": "USA Work and Travel",
+      "th": "Work and Travel สหรัฐอเมริกา"
+    },
+    "org": {
+      "en": "Bonita Beach Hotel and Tino's Mexican Grill, Ocean City, Maryland",
+      "th": "Bonita Beach Hotel และ Tino's Mexican Grill เมือง Ocean City รัฐแมริแลนด์"
+    },
+    "highlights": [
+      {
+        "en": "Houseman at the hotel and various roles at the restaurant.",
+        "th": "Houseman ที่โรงแรม และทำหลายตำแหน่งที่ร้านอาหาร"
+      }
+    ]
+  },
+  {
+    "id": "system-engineer-intern",
+    "date": {
+      "en": "2022 · 3 months",
+      "th": "2022 · 3 เดือน"
+    },
+    "current": false,
+    "role": {
+      "en": "System Engineer Intern",
+      "th": "System Engineer Intern"
+    },
+    "org": {
+      "en": "Hana Microelectronics, Lamphun",
+      "th": "Hana Microelectronics ลำพูน"
+    },
+    "highlights": [
+      {
+        "en": "Configured TP-Link Omada wireless controllers and Cisco switches.",
+        "th": "ตั้งค่า TP-Link Omada wireless controller และ Cisco switch"
+      }
+    ]
+  }
+]
