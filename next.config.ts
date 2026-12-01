@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
+import { getSiteUrl } from "./src/lib/site-url.ts";
+
+getSiteUrl();
 
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

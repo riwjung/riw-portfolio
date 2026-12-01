@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-01
 
-All site copy lives in `content/` as JSON and is validated at build time (SPEC-001 implements the schemas). `L` means a bilingual string: `{ "en": "...", "th": "..." }`, both non-empty.
+Site copy lives in `content/` as JSON. SPEC-001a validates the layout profile, projects and UI dictionaries at build time with strict Zod 4 objects in `src/lib/schema.ts`. An unknown key or an invalid value stops the export with the file and field path. `L` means an object with non-empty English and Thai strings.
 
 ## Entities
 
@@ -10,14 +10,12 @@ All site copy lives in `content/` as JSON and is validated at build time (SPEC-0
 type L = { en: string; th: string };
 
 profile: {
-  name: string; nickname: L; role: L; location: L;
-  tagline: L; bio: L;
-  photo: string; cv: string;                      // paths under public/
-  facts: { label: L; value: L }[];
-  stats: { value: string; label: L }[];
+  name: string; nickname: string;
+  cv: string;                                     // URL path to an existing file under public/
   contacts: { email: string; linkedin: string; github: string; line: string; phone: string };
 }
 
+// SPEC-002 adds the page profile fields and the following collections.
 experience: { id: string; start: string; end: string | null; role: L; org: L; location: L; summary: L }[]
 education:  { id: string; start: string; end: string | null; degree: L; school: L; note?: L }[]
 skills:     { group: L; items: string[] }[]
@@ -27,9 +25,9 @@ project: {
   title: L;
   kind: "work" | "personal" | "academic";
   category: "web" | "ai" | "iot" | "data" | "network";
-  period: string;                                 // "2026-05" or "2026-01/2026-05"
+  period?: string;                                // YYYY-MM, YYYY-MM/YYYY-MM or YYYY-MM/present
   teams: string[];
-  highlight: boolean;                             // exactly 6 are true
+  highlight: boolean;                             // SPEC-002 adds the collection-wide count
   order: number;
   summary: L; problem: L; solution: L;
   features: L[];
@@ -40,7 +38,11 @@ project: {
 }
 ```
 
-UI strings live in `content/dictionaries/en.json` and `th.json`, which must have identical keys.
+Place each project in `content/projects/{slug}.json`. Both versions of each bilingual field must have text. Dates use months 01 through 12, and a closed range ends on or after its start. Omit `period` when the project has no published date (D27). Project URLs use HTTPS. The loader sorts projects by ascending `order` and breaks ties by slug.
+
+The two files in `content/dictionaries/` contain exactly the 23 flat keys in SPEC-001a Appendix A. Use `getDictionary(lang)` in server code. Call `loadProfile()` or `loadProjects()` in server code to validate and read the corresponding files. `loadProject(slug)` returns `undefined` when the slug is absent. The export validates the CV path and both dictionaries even if a page only consumes a subset of fields.
+
+SPEC-001a ships `maemorkratai-tarot` with no development dates. SPEC-002 adds the remaining projects, the portrait, the role, location, tagline, biography, facts and stats, and the aggregate rules. The full planned inventory follows.
 
 ## Projects (16)
 
@@ -64,7 +66,7 @@ Never published:
 - screenshots that show real data;
 - the raw CSV or Excel export.
 
-`npm run check` runs `scripts/check-public-safe.ts`. It fails when any file in the repo is a CSV, TSV or spreadsheet (`.csv`, `.tsv`, `.xls`, `.xlsx`, `.xlsm`, `.xlsb`, `.ods`), or when a file under `content/`, `src/` or `public/` contains an IPv4 address or an `.aspx` link.
+`npm run check` runs `scripts/check-public-safe.ts`. It fails when any file in the repo is a CSV, TSV or spreadsheet (`.csv`, `.tsv`, `.xls`, `.xlsx`, `.xlsm`, `.xlsb`, `.ods`), or when a file under `content/`, `src/` or `public/` contains an IPv4 address or a legacy ASP.NET Web Forms link.
 
 ## Personal data
 

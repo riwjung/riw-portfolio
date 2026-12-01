@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+@theme static {
+  --color-*: initial;
+  --color-bg: #f5f6fb;
+  --color-surface: #ffffff;
+  --color-panel: #eceef8;
+  --color-line: #dde0ee;
+  --color-line-strong: #b9beda;
+  --color-text: #141b4d;
+  --color-muted: #4b527e;
+  --color-orange: #ff7a2f;
+  --color-orange-text: #c2410c;
+  --color-on-orange: #141b4d;
+  --color-indigo: #2d3ba8;
+  --color-band: #141b4d;
+  --font-display: var(--font-bai-jamjuree), var(--font-bai-jamjuree-th), sans-serif;
+  --font-sans: var(--font-plex-sans-thai), var(--font-plex-sans-thai-th), sans-serif;
+  --font-mono: var(--font-plex-mono), var(--font-plex-sans-thai-th), monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}

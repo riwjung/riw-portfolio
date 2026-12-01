@@ -7,7 +7,7 @@
 > Rather than letting these ideas get lost or polluting active tasks, capture them here as **Proto-Specs** (Candidate Specs).
 > When the project is ready for its next cycle, **Spectre** reviews this file and graduates high-value proto-specs into formal specifications (`docs/specs/<spec-name>.md`).
 
-Next free ID: `TODO-011`
+Next free ID: `TODO-013`
 
 ---
 
@@ -25,6 +25,8 @@ Next free ID: `TODO-011`
 | `TODO-008` | Video section | P3 | PROPOSED | Bootstrap design | - |
 | `TODO-009` | Enforce script hashes through meta CSP | P2 | GRADUATED_TO_SPEC | Final bootstrap review | [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) |
 | `TODO-010` | Wider public-safe guard | P2 | GRADUATED_TO_SPEC | Final bootstrap review | [SPEC-001a](docs/specs/SPEC-001a-site-foundation.md) |
+| `TODO-011` | Explicit Strict-Transport-Security header | P3 | PROPOSED | SPEC-001a OWASP audit | - |
+| `TODO-012` | Next.js Windows segment export fix and Biome style hints | P3 | PROPOSED | SPEC-001a verification | - |
 
 ---
 
@@ -147,12 +149,38 @@ Next free ID: `TODO-011`
 - **Discovered By / During**: Final bootstrap review
 - **Priority**: `P2 (Medium)`
 - **Why Not Now?**: There is no real content yet; the current rules match the design.
-- **Context & Problem Statement**: `scripts/check-public-safe.ts` flags only IPv4 addresses and `.aspx` URLs under `content/`, `src/` and `public/`. It would miss internal URLs that use host names, CSV rows quoted in specs or plans, and metadata inside binary files such as the CV PDF and the portrait.
+- **Context & Problem Statement**: `scripts/check-public-safe.ts` flags only IPv4 addresses and ASP.NET Web Forms URLs under `content/`, `src/` and `public/`. It would miss internal URLs that use host names, CSV rows quoted in specs or plans, and metadata inside binary files such as the CV PDF and the portrait.
 - **Proto-Spec Sketch (Suggested Approach)**:
   - Also flag `http://` (non-https) URLs and internal domain strings; scan `docs/` except `docs/reference/`.
   - Strip metadata from the CV PDF and the portrait before committing them in SPEC-002 (for example `exiftool -all=`), and check that it is gone.
 - **Graduation / Promotion Criteria**:
   - SPEC-001 or SPEC-002, before any real content or binary file is committed.
+
+### [TODO-011] Explicit Strict-Transport-Security header
+- **Status**: `PROPOSED`
+- **Discovered On**: 2026-12-01
+- **Discovered By / During**: `gb-verify` / SPEC-001a OWASP Top 10 audit
+- **Priority**: `P3 (Low)`
+- **Why Not Now?**: Vercel adds HSTS on HTTPS edge responses by default, and SPEC-001a required keeping the five baseline headers in `vercel.json` unchanged.
+- **Context & Problem Statement**: `vercel.json` sets `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and `X-Frame-Options` on `/(.*)`, while relying on Vercel's edge default for `Strict-Transport-Security`. Evaluating an explicit `Strict-Transport-Security` header documents the HSTS policy in version control.
+- **Proto-Spec Sketch (Suggested Approach)**:
+  - Check the live Vercel `Strict-Transport-Security` response header after deployment.
+  - Decide whether to define an explicit `Strict-Transport-Security` header with a reviewed `max-age` alongside domain hardening.
+- **Graduation / Promotion Criteria**:
+  - Reviewed after the initial Vercel deployment check or during `TODO-006` (Custom domain).
+
+### [TODO-012] Next.js Windows segment export fix and Biome style hints
+- **Status**: `PROPOSED`
+- **Discovered On**: 2026-12-01
+- **Discovered By / During**: `gb-verify` / SPEC-001a local Lighthouse and lint verification
+- **Priority**: `P3 (Low)`
+- **Why Not Now?**: Linux CI and Vercel static builds emit flat dotted segment files and are unaffected, and the 27 Biome `lint/style/useTemplate` diagnostics are informational hints that pass `npm run check`.
+- **Context & Problem Statement**: On Windows, `next@16.4.6` static export emits nested `out/<route>/__next.$d$lang/__PAGE__.txt` paths because `collectSegmentPathsImpl` does not normalize backslashes before `convertSegmentPathToStaticExportFilename`, causing a 404 prefetch console error under local Windows Lighthouse (`errors-in-console`, Best Practices 96). Separately, `biome check .` logs 27 `lint/style/useTemplate` `info` hints across `scripts/check-public-safe.ts` and test files.
+- **Proto-Spec Sketch (Suggested Approach)**:
+  - Upgrade `next` once an upstream patch normalizes Windows path separators during static export, and verify zero console errors in local Windows Lighthouse runs.
+  - Convert non-guard string concatenations to template literals where clean for zero-info Biome output.
+- **Graduation / Promotion Criteria**:
+  - An upstream `next` release resolves the Windows static-export segment path issue or a maintenance cleanup pass is scheduled.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: SPEC-001a
 title: "Site foundation"
-status: APPROVED # DRAFT | SPECTRE_REVIEW | APPROVED | IMPLEMENTING | COMPLETED
+status: COMPLETED # DRAFT | SPECTRE_REVIEW | APPROVED | IMPLEMENTING | COMPLETED
 spectre_audit: PASSED # PENDING | PASSED
 complexity: complex # many subsystems plus security tooling; confirmed by the owner on 2026-12-01
 created_at: "2026-12-01"
