@@ -1,0 +1,53 @@
+{
+  "slug": "spare-part-online",
+  "title": {
+    "en": "Spare Part Online",
+    "th": "Spare Part Online"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-03",
+  "teams": ["QM"],
+  "highlight": false,
+  "order": 13,
+  "summary": {
+    "en": "A web app for the yearly spare-part review, with automated data import, review requests and escalation to managers.",
+    "th": "เว็บแอปสำหรับการทบทวนอะไหล่ประจำปี มีการนำเข้าข้อมูล ส่งคำขอทบทวน และแจ้งเตือนผู้จัดการอัตโนมัติ"
+  },
+  "problem": {
+    "en": "Each spare part needs a yearly review by its owner, new spare-part data lived in a separate stock system, and overdue reviews were chased by hand.",
+    "th": "อะไหล่แต่ละรายการต้องให้เจ้าของทบทวนทุกปี ข้อมูลอะไหล่ใหม่อยู่ในระบบสต็อกอีกระบบ และต้องตามคำขอที่เลยกำหนดด้วยมือ"
+  },
+  "solution": {
+    "en": "A web app for product owners and the review team. A scheduled SQL job imports newly created spare parts, an email job sends review requests one year before each due date, and waiting requests escalate to managers at 14 and 21 days. Owners keep part details and pictures up to date from the UI.",
+    "th": "เว็บแอปสำหรับเจ้าของผลิตภัณฑ์และทีมที่ทบทวน SQL job ตามเวลานำเข้าอะไหล่ที่สร้างใหม่ email job ส่งคำขอทบทวนก่อนครบกำหนด 1 ปี และคำขอที่ค้างจะแจ้งผู้จัดการเมื่อครบ 14 และ 21 วัน เจ้าของอัปเดตรายละเอียดและรูปอะไหล่ได้เองจากหน้าเว็บ"
+  },
+  "features": [
+    {
+      "en": "Scheduled import of new spare parts",
+      "th": "นำเข้าอะไหล่ใหม่ตามเวลา"
+    },
+    {
+      "en": "Review requests a year before the due date",
+      "th": "ส่งคำขอทบทวนก่อนครบกำหนด 1 ปี"
+    },
+    {
+      "en": "Escalation at 14 and 21 days",
+      "th": "แจ้งเตือนผู้จัดการเมื่อครบ 14 และ 21 วัน"
+    },
+    {
+      "en": "Owner-maintained details and pictures",
+      "th": "เจ้าของอัปเดตรายละเอียดและรูปเอง"
+    }
+  ],
+  "tech": ["SQL"],
+  "impact": {
+    "costSavingThbPerYear": 29150,
+    "label": {
+      "en": "Automated yearly spare-part reviews",
+      "th": "ทบทวนอะไหล่ประจำปีแบบอัตโนมัติ"
+    }
+  },
+  "links": [],
+  "sourceItems": [4]
+}

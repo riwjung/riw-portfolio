@@ -33,11 +33,13 @@ function normalizeColor(value: string): string {
 
 describe("complete static export", () => {
   it("exports exactly the expected locale pages with the right document languages", () => {
-    expect(pages).toHaveLength(8);
+    expect(pages).toHaveLength(LOCALES.length * listSitePaths().length);
     const expectedFiles = pages.map((page) => `${page.url.slice(1)}index.html`).sort();
     const localizedFiles = files.filter((file) => /^(?:en|th)\/.*index\.html$/.test(file)).sort();
     expect(localizedFiles).toEqual(expectedFiles);
-    expect(files.filter((file) => /^[a-z]{2}\/.*index\.html$/.test(file))).toHaveLength(8);
+    expect(files.filter((file) => /^[a-z]{2}\/.*index\.html$/.test(file))).toHaveLength(
+      pages.length,
+    );
     for (const page of pages) {
       expect(html(`${page.url.slice(1)}index.html`).documentElement.lang).toBe(page.lang);
     }
@@ -74,7 +76,7 @@ describe("complete static export", () => {
           const url = new URL(raw, `${origin}/${file}`);
           if (url.origin === origin) continue;
           const slug = /^(?:en|th)\/projects\/([^/]+)\/index\.html$/.exec(file)?.[1];
-          const allowed = element.closest("footer")
+          const allowed = element.closest("footer, main #contact")
             ? footerLinks.has(url.href)
             : slug !== undefined &&
               element.closest("main") !== null &&

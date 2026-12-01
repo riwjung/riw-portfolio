@@ -1,0 +1,53 @@
+{
+  "slug": "change-management-portal",
+  "title": {
+    "en": "Customer Change-Management Portal",
+    "th": "พอร์ทัลอนุมัติการเปลี่ยนแปลงสำหรับลูกค้า"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-08",
+  "teams": ["OP4"],
+  "highlight": true,
+  "order": 4,
+  "summary": {
+    "en": "External portal where automotive customers review and approve engineering change notices online, secured with authenticator-app 2FA and a full audit trail.",
+    "th": "พอร์ทัลภายนอกที่ลูกค้ากลุ่มยานยนต์ใช้ตรวจและอนุมัติ ECN ทางออนไลน์ ป้องกันด้วย 2FA ผ่านแอป authenticator และเก็บ audit trail ครบทุกขั้น"
+  },
+  "problem": {
+    "en": "Automotive customers acknowledged engineering changes (SREA, PCN and PPAP submissions) through a manually maintained Excel tracking file.",
+    "th": "ลูกค้ากลุ่มยานยนต์รับทราบการเปลี่ยนแปลงทางวิศวกรรม (SREA, PCN และ PPAP) ผ่านไฟล์ Excel ที่ต้องอัปเดตเอง"
+  },
+  "solution": {
+    "en": "An externally accessible web portal where customers review and approve engineering change notices online. Each account is set up once by scanning a QR code into an authenticator app, which then supplies a one-time code at every sign-in. One system with a full audit trail replaces the Excel file.",
+    "th": "พอร์ทัลบนเว็บที่ลูกค้าเข้าจากภายนอกได้ ใช้ตรวจและอนุมัติ ECN ทางออนไลน์ แต่ละบัญชีตั้งค่าครั้งเดียวด้วยการสแกน QR code ในแอป authenticator ซึ่งให้รหัสใช้ครั้งเดียวทุกครั้งที่เข้าสู่ระบบ ระบบเดียวที่มี audit trail ครบแทนที่ไฟล์ Excel"
+  },
+  "features": [
+    {
+      "en": "Access for external customers",
+      "th": "รองรับผู้ใช้ภายนอกบริษัท"
+    },
+    {
+      "en": "TOTP two-factor authentication",
+      "th": "ยืนยันตัวตนสองชั้นแบบ TOTP"
+    },
+    {
+      "en": "Online ECN review and approval",
+      "th": "ตรวจและอนุมัติ ECN ออนไลน์"
+    },
+    {
+      "en": "Full audit trail",
+      "th": "บันทึก audit trail ครบทุกขั้น"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 24996,
+    "label": {
+      "en": "Online ECN approval for automotive customers",
+      "th": "อนุมัติ ECN ออนไลน์สำหรับลูกค้ายานยนต์"
+    }
+  },
+  "links": [],
+  "sourceItems": [16]
+}

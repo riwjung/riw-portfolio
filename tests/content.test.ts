@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import en from "../content/dictionaries/en.json";
@@ -55,9 +55,11 @@ it.each([
   expect(loadProject(project.slug, fixture.opts)?.slug).toBe(project.slug);
 });
 it("orders by order then slug and returns undefined for missing projects", () => {
-  fixture.write("projects/b.json", { ...project, slug: "b", order: 1 });
-  fixture.write("projects/a.json", { ...project, slug: "a" });
-  expect(loadProjects(fixture.opts).map(({ slug }) => slug)).toEqual(["b", "a", project.slug]);
+  const shipped = loadProjects().map(({ slug }) => slug);
+  fixture.write("projects/b.json", { ...project, slug: "b", order: -1 });
+  fixture.write("projects/a.json", { ...project, slug: "a", order: -1 });
+  fixture.write("projects/zz.json", { ...project, slug: "zz", order: -2 });
+  expect(loadProjects(fixture.opts).map(({ slug }) => slug)).toEqual(["zz", "a", "b", ...shipped]);
   expect(loadProject("../profile", fixture.opts)).toBeUndefined();
 });
 it("rejects a repeated slug", () => {
@@ -87,7 +89,8 @@ it("rejects a key missing from Thai and an unexpected English key", () => {
 });
 it("loads the shipped data through the same API", () => {
   expect(loadProfile()).toEqual(profile);
-  expect(loadProjects()).toEqual([project]);
+  expect(loadProjects()).toContainEqual(project);
+  expect(loadProjects()).toHaveLength(readdirSync("content/projects").length);
   expect(getDictionary("th")).toEqual(th);
   expect(getDictionary("en")).toEqual(en);
 });

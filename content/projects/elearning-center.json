@@ -1,0 +1,57 @@
+{
+  "slug": "elearning-center",
+  "title": {
+    "en": "Hana E-Learning Center",
+    "th": "Hana E-Learning Center"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-06",
+  "teams": ["Company-wide"],
+  "highlight": false,
+  "order": 8,
+  "summary": {
+    "en": "Course platform where admins build their own courses, quizzes, time limits and passing scores, with per-course owners and automated email escalation.",
+    "th": "แพลตฟอร์มคอร์สเรียนที่แอดมินสร้างคอร์ส แบบทดสอบ เวลาทำข้อสอบ และเกณฑ์ผ่านได้เอง มีเจ้าของแยกแต่ละคอร์ส และอีเมล escalation อัตโนมัติ"
+  },
+  "problem": {
+    "en": "Departments needed one place to run their own training courses and quizzes.",
+    "th": "แต่ละแผนกต้องการที่เดียวสำหรับจัดคอร์สอบรมและแบบทดสอบของตัวเอง"
+  },
+  "solution": {
+    "en": "A course platform where administrators build their own courses with multiple-choice and true/false questions, PDFs and images, time limits, passing scores and automated email escalation. A second phase added five courses with their own business logic, per-course owners and admins, a secured exam-history search and validated training-record integration.",
+    "th": "แพลตฟอร์มที่แอดมินสร้างคอร์สเองได้ มีข้อสอบปรนัยและถูก/ผิด ไฟล์ PDF และรูปภาพ เวลาทำข้อสอบ เกณฑ์ผ่าน และอีเมล escalation อัตโนมัติ เฟสที่สองเพิ่ม 5 คอร์สที่มี business logic ของตัวเอง เจ้าของและแอดมินแยกรายคอร์ส การค้นหาประวัติสอบที่ควบคุมสิทธิ์ และการเชื่อมประวัติการอบรมพร้อมตรวจสอบข้อมูล"
+  },
+  "features": [
+    {
+      "en": "Course and quiz builder",
+      "th": "สร้างคอร์สและแบบทดสอบเอง"
+    },
+    {
+      "en": "Time limits and passing scores",
+      "th": "กำหนดเวลาและเกณฑ์ผ่าน"
+    },
+    {
+      "en": "Per-course owners and admins",
+      "th": "เจ้าของและแอดมินแยกรายคอร์ส"
+    },
+    {
+      "en": "Exam-history search with access control",
+      "th": "ค้นหาประวัติสอบพร้อมควบคุมสิทธิ์"
+    },
+    {
+      "en": "Automated email escalation",
+      "th": "อีเมล escalation อัตโนมัติ"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 23164,
+    "label": {
+      "en": "Company-wide training platform",
+      "th": "แพลตฟอร์มอบรมทั้งบริษัท"
+    }
+  },
+  "links": [],
+  "sourceItems": [12, 13]
+}

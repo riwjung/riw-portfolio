@@ -1,0 +1,57 @@
+{
+  "slug": "rfid-garment-tracking",
+  "title": {
+    "en": "UHF RFID Garment Tracking",
+    "th": "ระบบติดตามชุด ESD ด้วย UHF RFID"
+  },
+  "kind": "work",
+  "category": "iot",
+  "period": "2026-01/2026-05",
+  "teams": ["QM"],
+  "highlight": true,
+  "order": 3,
+  "summary": {
+    "en": "Connected UHF readers to the laundry-request web app over the Web Serial API, so staff scan a whole batch of ESD garments at once and track each garment's cycle.",
+    "th": "เชื่อมเครื่องอ่าน UHF RFID เข้ากับเว็บแอปส่งซักผ่าน Web Serial API ให้พนักงานสแกนชุด ESD ได้ทีละหลายตัวพร้อมกัน และติดตามรอบการใช้งานของแต่ละตัวได้"
+  },
+  "problem": {
+    "en": "The laundry room lost time finding and registering each ESD garment's number, and daily requests were sent one garment at a time.",
+    "th": "ห้องซักรีดเสียเวลาหาและลงทะเบียนหมายเลขชุด ESD ทีละตัว และคำขอประจำวันต้องส่งทีละชุด"
+  },
+  "solution": {
+    "en": "Phase 1 let line leaders send daily requests as a group. Phase 2 connected UHF RFID readers to the laundry-request web app straight from the browser, through the Web Serial API and the readers' serial commands, so many garments are read in one scan.",
+    "th": "เฟส 1 ให้หัวหน้าไลน์ส่งคำขอประจำวันเป็นกลุ่ม เฟส 2 เชื่อมเครื่องอ่าน UHF RFID เข้ากับเว็บแอปส่งซักจากเบราว์เซอร์โดยตรง ผ่าน Web Serial API และคำสั่ง serial ของเครื่องอ่าน ทำให้อ่านชุดได้หลายตัวในการสแกนครั้งเดียว"
+  },
+  "features": [
+    {
+      "en": "Batch scanning of garments",
+      "th": "สแกนชุดได้ทีละหลายตัว"
+    },
+    {
+      "en": "Group requests by line leaders",
+      "th": "หัวหน้าไลน์ส่งคำขอเป็นกลุ่ม"
+    },
+    {
+      "en": "Wash-cycle tracking per garment",
+      "th": "ติดตามรอบการซักของชุดแต่ละตัว"
+    },
+    {
+      "en": "Reader control from the browser",
+      "th": "ควบคุมเครื่องอ่านจากเบราว์เซอร์"
+    },
+    {
+      "en": "Fewer manual entries and errors",
+      "th": "ลดการกรอกด้วยมือและความผิดพลาด"
+    }
+  ],
+  "tech": ["Web Serial API", "UHF RFID"],
+  "impact": {
+    "costSavingThbPerYear": 748910,
+    "label": {
+      "en": "Batch scanning for ESD garments",
+      "th": "สแกนชุด ESD ได้ทีละหลายตัว"
+    }
+  },
+  "links": [],
+  "sourceItems": [1, 11]
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "document-creation",
+  "title": {
+    "en": "Document Creation Platform",
+    "th": "แพลตฟอร์มสร้างเอกสาร Process Flow"
+  },
+  "kind": "work",
+  "category": "web",
+  "period": "2026-09",
+  "teams": ["PE", "QE"],
+  "highlight": true,
+  "order": 1,
+  "summary": {
+    "en": "Moved controlled process flow authoring out of Excel into a web app with SAP routing import, revision control and publishing.",
+    "th": "ย้ายการเขียนเอกสาร Process Flow ที่ต้องควบคุมจาก Excel มาเป็นเว็บแอป พร้อมนำเข้า SAP routing ควบคุม revision และเผยแพร่เอกสาร"
+  },
+  "problem": {
+    "en": "Engineers built controlled process flow documents (PFDs) in Excel, where steps, rejection routes, revisions and releases were managed by hand.",
+    "th": "วิศวกรสร้างเอกสาร Process Flow (PFD) ที่ต้องควบคุมใน Excel ทำให้ต้องจัดการขั้นตอน เส้นทางตีกลับ revision และการปล่อยเอกสารเอง"
+  },
+  "solution": {
+    "en": "Phase 1 moves process flow creation into a web app. Engineers start from an imported SAP routing, then build, revise and publish a controlled process flow from start to finish. Each released revision is locked and records who released it and when, and a new revision never changes earlier ones.",
+    "th": "เฟส 1 ย้ายการสร้าง Process Flow มาไว้ในเว็บแอป วิศวกรเริ่มจาก SAP routing ที่นำเข้ามา แล้วสร้าง แก้ revision และเผยแพร่เอกสารได้ครบตั้งแต่ต้นจนจบ ทุก revision ที่ปล่อยแล้วถูกล็อกและบันทึกว่าใครปล่อยเมื่อไร และ revision ใหม่ไม่แก้ของเดิม"
+  },
+  "features": [
+    {
+      "en": "Import SAP routings as the starting point",
+      "th": "นำเข้า SAP routing เป็นจุดเริ่มต้น"
+    },
+    {
+      "en": "Steps, sub-processes, multiple rejection loops, renumbering and duplicating",
+      "th": "ขั้นตอน sub-process rejection loop หลายเส้นทาง การเรียงเลขใหม่ และการคัดลอก"
+    },
+    {
+      "en": "Revision control and publishing",
+      "th": "ควบคุม revision และเผยแพร่เอกสาร"
+    },
+    {
+      "en": "Locked releases that record who released them and when",
+      "th": "ล็อกเอกสารที่ปล่อยแล้วพร้อมบันทึกผู้ปล่อยและเวลา"
+    },
+    {
+      "en": "Concurrency protection",
+      "th": "ป้องกันการแก้ไขชนกัน"
+    },
+    {
+      "en": "Access scoped to each customer's admins",
+      "th": "จำกัดสิทธิ์ให้เฉพาะแอดมินของลูกค้าแต่ละราย"
+    }
+  ],
+  "tech": [],
+  "impact": {
+    "costSavingThbPerYear": 5600000,
+    "label": {
+      "en": "Process flows authored and released in one web app",
+      "th": "เขียนและปล่อยเอกสาร Process Flow ได้ในเว็บแอปเดียว"
+    }
+  },
+  "links": [],
+  "sourceItems": [19]
+}

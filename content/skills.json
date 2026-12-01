@@ -1,0 +1,55 @@
+[
+  {
+    "group": {
+      "en": "Development",
+      "th": "การพัฒนา"
+    },
+    "items": [
+      "C#",
+      "VB.NET",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "React / Next.js",
+      "Vue.js",
+      "Node.js / Express",
+      "PHP",
+      "Tailwind CSS",
+      "Visual FoxPro",
+      "Python (basic)"
+    ]
+  },
+  {
+    "group": {
+      "en": "Data and integration",
+      "th": "ข้อมูลและการเชื่อมต่อระบบ"
+    },
+    "items": [
+      "SQL Server",
+      "PostgreSQL",
+      "MySQL",
+      "Firebase",
+      "REST APIs",
+      "Web Serial API",
+      "Open WebUI",
+      "Telegram Bot",
+      "UiPath",
+      "Valor BI",
+      "Excel automation"
+    ]
+  },
+  {
+    "group": {
+      "en": "Infrastructure and design",
+      "th": "โครงสร้างระบบและงานออกแบบ"
+    },
+    "items": [
+      "Switches and access points",
+      "NAS / QNAP",
+      "TP-Link routers",
+      "Firewalls",
+      "Figma",
+      "Canva"
+    ]
+  }
+]

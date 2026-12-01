@@ -16,7 +16,7 @@ it("exports precisely the supported locale routes with localized headings and li
   for (const lang of ["en", "th"] as const) {
     const dict = getDictionary(lang);
     const headings = new Map([
-      ["", profile.name],
+      ["", `${profile.name} (${profile.nickname})`],
       ["about/", dict["page.about"]],
       ["projects/", dict["page.projects"]],
       ...projects.map((project): [string, string] => [
@@ -37,7 +37,7 @@ it("exports precisely the supported locale routes with localized headings and li
         `© ${new Date().getUTCFullYear()} ${profile.name}`,
       );
       if (path === "")
-        expect(doc.querySelector("main #contact h2")?.textContent).toBe(dict["nav.contact"]);
+        expect(doc.querySelector("main #contact h2")?.textContent).toBe(dict["contact.title"]);
       for (const link of doc.querySelectorAll("[href]")) {
         const href = link.getAttribute("href") ?? "";
         if (!href.startsWith("/") || href.startsWith("//")) continue;

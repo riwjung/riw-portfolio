@@ -9,7 +9,7 @@
 
 - **Project Status**: `IDLE` <!-- INITIALIZED | SPEC_DRAFTING | PLANNING | EXECUTING | VERIFYING | IDLE -->
 - **Last Updated**: 2026-12-01
-- **Active Session Agent**: Codex
+- **Active Session Agent**: Claude Code
 - **Progress Snapshot**: SPEC-001a was merged in PR #2. SPEC-001b passed all eight acceptance criteria and the OWASP review on the feature branch. Its draft pull request is open for owner review. [PR #3](https://github.com/riwjung/riw-portfolio/pull/3) · [CI run](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638)
 
 ### Milestone Checklist
@@ -22,7 +22,7 @@
 - [x] Vercel project imported; the placeholder is live at https://riw-portfolio.vercel.app with all five security headers (checked with `curl -I` on 2026-12-01)
 - [x] SPEC-001a: site foundation (i18n routing, layout, design tokens and fonts, content schemas, `/` redirect, wider public-safe guard) (verified 2026-12-01)
 - [x] SPEC-001b: per-page script CSP hashes (TODO-009), verified 2026-12-01
-- [ ] SPEC-002: pages and real content (home, about, projects, case studies)
+- [ ] SPEC-002: pages and real content (home, about, projects, case studies), built directly per [D29](docs/decisions/D29.md) on `feat/spec-002-pages`; waiting for the owner's copy review and the pull request
 - [ ] Deploy to Vercel (owner steps in `docs/deployment.md`)
 
 ---
@@ -69,7 +69,7 @@
 
 - **Active Spec**: None. SPEC-001b is complete on its feature branch.
 - **Active Plan**: None. [Verified SPEC-001b plan](docs/plan-records/SPEC-001b-p1-csp-hashes/00_OVERVIEW.md) · [Estimate](docs/plan-records/SPEC-001b-csp-hashes-ESTIMATE.md) · [Plan audit](docs/plan-records/SPEC-001b-csp-hashes-PLAN-AUDIT.md)
-- **Current Task In-Flight**: Owner review of draft PR #3.
+- **Current Task In-Flight**: Owner review of draft PR #3 (SPEC-001b), then the SPEC-002 pages on `feat/spec-002-pages` (branched from PR #3, D29).
 - **Active Battleground**: None
 
 ---
@@ -81,6 +81,7 @@
 2. [ ] Review the draft PR before merging. Both required SPEC-001b CI jobs passed on the implementation commit. [Draft PR #3](https://github.com/riwjung/riw-portfolio/pull/3)
 3. [ ] On the deployed Vercel preview or production URL, check that `/` and `/en` return HTTP 308 to `/en/` with all five headers (`curl -I`), run mobile Lighthouse on `/en/` and `/th/projects/maemorkratai-tarot/` verifying SEO at least 90, and run the owner phone/Safari/Firefox check in `docs/deployment.md`.
 4. [ ] Owner adds `e2e` to the required checks on `main-protection`, turns off the Vercel Toolbar for previews if needed, and resolves the SPEC-002 decisions in `docs/context/08-open-decisions.md`.
+5. [ ] Merge PR #3 first, then open the SPEC-002 pull request from `feat/spec-002-pages`. Before merging it, the owner reviews all EN and TH copy in `content/` on the Vercel preview, and supplies the tech stack of the work projects if wanted.
 
 ### Leftovers & Technical Nuances
 - **Leftover Tasks**: the open items in `docs/context/08-open-decisions.md`.
@@ -128,3 +129,4 @@
 | 2026-12-01 | Codex Executor | Completed SPEC-001b Task NN. All local commands passed and the plan moved to independent verification. AC8 awaits the implementation PR checks. |
 | 2026-12-01 | Codex Verifier | Independently verified SPEC-001b AC1–AC7 and completed the local OWASP Top 10 review. AC8 awaits both implementation PR checks. |
 | 2026-12-01 | Codex | Opened draft PR #3. Both GitHub Actions jobs passed for `0d75348`. Recorded AC8, archived the verified plan and marked SPEC-001b complete. |
+| 2026-12-01 | Owner + Claude Code | Owner chose to build SPEC-002 directly (D29). Home, About, Projects (filter) and case-study pages; 16 projects, profile page fields, experience, education, skills; portrait without metadata; collection-rule tests. Check, 151 unit tests, 14 build-output tests and 41 E2E tests passed. |

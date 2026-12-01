@@ -1,0 +1,52 @@
+{
+  "slug": "medication-dispensing-app",
+  "title": {
+    "en": "Medication Dispensing Assistant",
+    "th": "แอปช่วยจ่ายยาในหอผู้ป่วย"
+  },
+  "kind": "academic",
+  "category": "web",
+  "teams": [],
+  "highlight": false,
+  "order": 15,
+  "summary": {
+    "en": "Graduation project: a web app that helps ward nurses record medicine orders and check dispensing times, to cut handwriting and human errors.",
+    "th": "โปรเจกต์จบ: เว็บแอปที่ช่วยพยาบาลในหอผู้ป่วยบันทึกคำสั่งยาและดูเวลาจ่ายยา เพื่อลดความผิดพลาดจากลายมือและจากคน"
+  },
+  "problem": {
+    "en": "Nurses in a hospital ward in Chiang Mai wrote medicine orders by hand, which caused handwriting errors and made the work hard to recheck.",
+    "th": "พยาบาลในหอผู้ป่วยของโรงพยาบาลแห่งหนึ่งในเชียงใหม่เขียนคำสั่งยาด้วยมือ ทำให้เกิดความผิดพลาดจากลายมือและตรวจสอบงานซ้ำได้ยาก"
+  },
+  "solution": {
+    "en": "A web app that keeps the ward's existing process: after the doctor prescribes and the order goes to the pharmacist, the nurse types the order into the app, then filters by date and time to see which medicines to give. Same work process, better quality.",
+    "th": "เว็บแอปที่ใช้ขั้นตอนเดิมของหอผู้ป่วย หลังแพทย์สั่งยาและส่งคำสั่งไปเภสัชกรแล้ว พยาบาลพิมพ์คำสั่งยาลงในแอป จากนั้นกรองตามวันและเวลาเพื่อดูว่าต้องให้ยาอะไร ขั้นตอนเดิม แต่คุณภาพดีขึ้น"
+  },
+  "features": [
+    {
+      "en": "Typed medicine orders instead of handwriting",
+      "th": "พิมพ์คำสั่งยาแทนการเขียนมือ"
+    },
+    {
+      "en": "Filter by date and time to see what to give",
+      "th": "กรองตามวันและเวลาเพื่อดูยาที่ต้องให้"
+    },
+    {
+      "en": "Patient lists by ward",
+      "th": "รายชื่อผู้ป่วยแยกตามหอ"
+    },
+    {
+      "en": "Easier rechecking for nurses",
+      "th": "พยาบาลตรวจสอบงานซ้ำได้ง่ายขึ้น"
+    }
+  ],
+  "tech": ["Next.js", "React", "Firebase", "Tailwind CSS"],
+  "impact": {
+    "costSavingThbPerYear": null,
+    "label": {
+      "en": "Graduation project, 2023",
+      "th": "โปรเจกต์จบ ปี 2023"
+    }
+  },
+  "links": [],
+  "sourceItems": []
+}

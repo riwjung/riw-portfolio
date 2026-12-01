@@ -1,0 +1,53 @@
+{
+  "slug": "pdm-ai-chatbot",
+  "title": {
+    "en": "Private AI Chatbot for PDM",
+    "th": "แชตบอต AI ส่วนตัวสำหรับระบบ PDM"
+  },
+  "kind": "work",
+  "category": "ai",
+  "period": "2026-09",
+  "teams": ["IT", "QM"],
+  "highlight": true,
+  "order": 2,
+  "summary": {
+    "en": "Engineers handle routine PDM requests through a chatbot on a private AI server. An expert approves every change in Telegram before it reaches PDM.",
+    "th": "วิศวกรส่งคำของานประจำของ PDM ผ่านแชตบอตที่รันบน AI server ส่วนตัว และผู้เชี่ยวชาญอนุมัติทุกการเปลี่ยนแปลงใน Telegram ก่อนเข้าระบบ PDM"
+  },
+  "problem": {
+    "en": "PDM (Teamcenter) users waited for IT or document control to handle routine requests, such as creating accounts, by hand.",
+    "th": "ผู้ใช้ PDM (Teamcenter) ต้องรอ IT หรือฝ่ายควบคุมเอกสารจัดการคำขอประจำ เช่น การสร้างบัญชีผู้ใช้ ด้วยมือ"
+  },
+  "solution": {
+    "en": "A chatbot on the company's private AI server (Open WebUI) takes each request. An expert approves every change in Telegram before it reaches PDM through its API, and each step is logged in a database. Confidential PDM data stays in-house. Phase 4 added the end-to-end user-creation workflow.",
+    "th": "แชตบอตบน AI server ส่วนตัวของบริษัท (Open WebUI) รับคำขอแต่ละรายการ ผู้เชี่ยวชาญอนุมัติทุกการเปลี่ยนแปลงใน Telegram ก่อนส่งเข้า PDM ผ่าน API และทุกขั้นถูกบันทึกลงฐานข้อมูล ข้อมูล PDM ที่เป็นความลับอยู่ภายในบริษัททั้งหมด เฟส 4 เพิ่ม workflow สร้างผู้ใช้แบบครบวงจร"
+  },
+  "features": [
+    {
+      "en": "User-creation workflow through chat",
+      "th": "สร้างผู้ใช้ PDM ผ่านการแชต"
+    },
+    {
+      "en": "Expert approval in Telegram before any change",
+      "th": "ผู้เชี่ยวชาญอนุมัติใน Telegram ก่อนทุกการเปลี่ยนแปลง"
+    },
+    {
+      "en": "Database log of every request",
+      "th": "บันทึกทุกคำขอลงฐานข้อมูล"
+    },
+    {
+      "en": "PDM API integration with security validation",
+      "th": "เชื่อมต่อ PDM API พร้อมตรวจสอบความปลอดภัย"
+    }
+  ],
+  "tech": ["Open WebUI", "Telegram Bot", "PDM API"],
+  "impact": {
+    "costSavingThbPerYear": null,
+    "label": {
+      "en": "Proof of concept · phase 4",
+      "th": "Proof of concept · เฟส 4"
+    }
+  },
+  "links": [],
+  "sourceItems": [20]
+}

@@ -61,7 +61,7 @@ async function expectHydratedFooter(page: Page) {
 }
 
 const pages = [
-  { path: "/en/", heading: "Sawettachat Suthum" },
+  { path: "/en/", heading: "Sawettachat Suthum (Riw)" },
   { path: "/th/about/", heading: "เกี่ยวกับ" },
   { path: "/en/projects/maemorkratai-tarot/", heading: "MaeMorKratai Center" },
   { path: "/404/", heading: "Page not found" },

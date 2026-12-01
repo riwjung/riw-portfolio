@@ -14,6 +14,10 @@
   --color-on-orange: #141b4d;
   --color-indigo: #2d3ba8;
   --color-band: #141b4d;
+  --color-band-accent: #ffb27a;
+  --color-band-muted: #cdd2f2;
+  --color-dot: rgb(20 27 77 / 0.14);
+  --shadow-badge: 0 12px 32px rgb(10 15 46 / 0.18);
   --font-display: var(--font-bai-jamjuree), var(--font-bai-jamjuree-th), sans-serif;
   --font-sans: var(--font-plex-sans-thai), var(--font-plex-sans-thai-th), sans-serif;
   --font-mono: var(--font-plex-mono), var(--font-plex-sans-thai-th), monospace;
