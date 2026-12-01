@@ -1,7 +1,7 @@
 ---
 id: SPEC-001b
 title: "Strict script CSP through per-page hashes"
-status: IMPLEMENTING # DRAFT | SPECTRE_REVIEW | APPROVED | IMPLEMENTING | COMPLETED
+status: COMPLETED # DRAFT | SPECTRE_REVIEW | APPROVED | IMPLEMENTING | COMPLETED
 spectre_audit: PASSED # PENDING | PASSED
 complexity: standard # one small, well-researched step; confirmed by the owner on 2026-12-01
 created_at: "2026-12-01"
@@ -45,7 +45,7 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 - [x] **AC5**: GIVEN a fixture HTML file whose inline scripts are known WHEN the post-build step runs THEN the inserted hashes match hashes computed independently in the test.
 - [x] **AC6**: GIVEN `vercel.json` WHEN the unit test reads it THEN the header CSP is unchanged.
 - [x] **AC7**: GIVEN `package.json` WHEN the unit test reads it THEN `build` runs the post-build step after `next build`, and `e2e:local` uses `npm run build`.
-- [ ] **AC8**: GIVEN the finished change WHEN CI runs on the pull request THEN `check-and-test` and `e2e` pass.
+- [x] **AC8**: GIVEN the finished change WHEN CI runs on the pull request THEN `check-and-test` and `e2e` pass. [CI run on PR #3](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638)
 
 ## 6. Scope Boundaries
 - **In Scope**: the post-build step and its tests; the `build` and `e2e:local` scripts; E2E checks for AC2 and AC3; wording updates in `TODO.md` (TODO-009 becomes "enforce hashes through meta CSP"), `docs/decisions/D09.md` consequences, `docs/knowledges/code-standards.md`, `docs/architectures/tech-stack.md`; the documentation task.

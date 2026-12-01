@@ -3,7 +3,7 @@
 - **Date** 2026-12-01
 - **Branch** `feat/spec-001b-csp-hashes`
 - **Local verdict** PASS for AC1–AC7 and the OWASP Top 10 review
-- **Overall verification** Pending AC8. The implementation pull request needs successful GitHub Actions jobs `check-and-test` and `e2e`.
+- **Overall verification** PASS for AC1–AC8. GitHub Actions passed both Linux jobs on the implementation commit `0d75348`. [Pull request #3](https://github.com/riwjung/riw-portfolio/pull/3) · [CI run](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638)
 
 ## Independent command results
 
@@ -35,7 +35,7 @@ Removing the CSP meta temporarily from the generated `out/en/index.html` made th
 | AC5 | PASS | The fixture used Web Crypto on known text, including Unicode and normalized line endings, and compared the full output. Duplicate script text produced one hash. |
 | AC6 | PASS | Tests pinned the complete response CSP and confirmed that `toServeConfig` passes it to local serving. `vercel.json` matched the local `origin/main` reference. |
 | AC7 | PASS | A unit test pinned both npm commands, and their independent runs exercised the post-build step after `next build` and the hashed export in `e2e:local`. |
-| AC8 | PENDING | The implementation pull request needs successful `check-and-test` and `e2e` jobs. The unchanged workflow contains both jobs. |
+| AC8 | PASS | Both jobs completed successfully on the implementation pull request. [check-and-test](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638/job/142749091634) · [e2e](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638/job/142749092092) |
 
 The implementation follows D09, D17, D24 and D26. Vercel still supplies the response policy, while the export adds the script-only policy at the head. Inline styles remain allowed through the response policy. The meta policy keeps same-origin scripts and that page's hashes, without `strict-dynamic`. Pages without inline scripts get the approved self-only policy. Application routes, content and Next.js configuration stay within the SPEC-001b boundary.
 
