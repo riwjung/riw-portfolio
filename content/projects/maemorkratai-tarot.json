@@ -1,0 +1,52 @@
+{
+  "slug": "maemorkratai-tarot",
+  "title": {
+    "en": "MaeMorKratai Center",
+    "th": "แม่หมอกระต่าย"
+  },
+  "kind": "personal",
+  "category": "web",
+  "teams": [],
+  "highlight": true,
+  "order": 5,
+  "summary": {
+    "en": "A Thai tarot website for daily readings and past, present and future spreads.",
+    "th": "เว็บไซต์ดูไพ่ทาโรต์ภาษาไทยสำหรับเปิดไพ่รายวันหรือดูอดีต ปัจจุบัน และอนาคต"
+  },
+  "problem": {
+    "en": "Each reading needs to use the meanings supplied by the tarot reader.",
+    "th": "คำทำนายแต่ละครั้งใช้ความหมายไพ่ที่นักอ่านไพ่เป็นผู้เขียน"
+  },
+  "solution": {
+    "en": "A static Next.js client, an admin app and a Rust backend share a monorepo. OpenAPI defines the contracts between them.",
+    "th": "เว็บ Next.js แบบ static แอปแอดมิน และระบบหลังบ้านภาษา Rust อยู่ใน monorepo เดียวกัน โดยใช้ OpenAPI กำหนดรูปแบบข้อมูลที่แต่ละส่วนรับส่งกัน"
+  },
+  "features": [
+    {
+      "en": "Draw a card for a daily reading.",
+      "th": "เปิดไพ่เพื่ออ่านคำทำนายประจำวัน"
+    },
+    {
+      "en": "Draw cards for the past, present and future, then use a fourth card to explore the future in more detail.",
+      "th": "เปิดไพ่สำหรับอดีต ปัจจุบัน และอนาคต แล้วใช้ไพ่ใบที่สี่ขยายคำทำนายอนาคต"
+    }
+  ],
+  "tech": ["Next.js 16", "Cloudflare Workers", "Rust", "axum", "Cloudflare D1", "OpenAPI"],
+  "impact": {
+    "costSavingThbPerYear": null,
+    "label": {
+      "en": "Personal project",
+      "th": "โปรเจกต์ส่วนตัว"
+    }
+  },
+  "links": [
+    {
+      "label": {
+        "en": "Live site",
+        "th": "เว็บไซต์จริง"
+      },
+      "url": "https://mmk-frontend-client.maemorkratai.workers.dev/reading/"
+    }
+  ],
+  "sourceItems": []
+}

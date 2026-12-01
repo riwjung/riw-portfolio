@@ -11,14 +11,17 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "biome check . && next typegen && tsc --noEmit && node scripts/check-public-safe.ts",
     "test": "vitest run",
+    "test:build": "vitest run --config vitest.build.config.mts",
     "e2e:local": "next build && playwright test"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.4.2",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",

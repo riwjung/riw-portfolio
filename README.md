@@ -20,7 +20,7 @@ The personal portfolio website of Sawettachat Suthum (Riw): a static Next.js sit
 
 ## Commands
 
-Requires Node.js 26 (`.nvmrc`).
+Requires Node.js 26 (`.nvmrc`). Before running `npm run dev`, `npm run check`, `npm run build` or `npm run e2e:local`, copy `.env.example` to `.env.local` in the repository root. Next reads `NEXT_PUBLIC_SITE_URL` from this untracked file. Set it to the HTTPS origin used for canonical links, the sitemap and robots.txt. A single trailing slash is allowed.
 
 ```sh
 npm ci
