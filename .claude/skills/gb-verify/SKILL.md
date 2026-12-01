@@ -27,7 +27,7 @@ npm run e2e:local
 npm audit --audit-level=high
 ```
 
-**Project addition (2026-12-01):** the site is a static export, so `vercel.json` headers and redirects do not apply when `out/` is served locally. For a change to `vercel.json`, the unit test in `tests/vercel-config.test.ts` must cover it, and the owner checks the deployed preview with `curl -I <preview-url>/en/`. Record what was checked.
+**Project addition (2026-12-01):** the site is a static export. `npm run e2e:local` serves `out/` with the `vercel.json` headers (through `scripts/write-serve-config.ts`), so a CSP violation fails the smoke test. `vercel.json` redirects do not apply locally. For a change to `vercel.json`, the unit test in `tests/vercel-config.test.ts` must cover it, and the owner checks the deployed preview with `curl -I <preview-url>/en/`. Record what was checked.
 
 ## 2. Outcome
 

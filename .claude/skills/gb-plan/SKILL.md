@@ -1,6 +1,6 @@
 ---
 name: gb-plan
-description: Plan an APPROVED spec with the gb-sdlc factory (estimator, parallel planners with battlegrounds, plan auditor). Use when the owner says "gb-plan", "plan the spec", "plan docs/specs/SPEC-xxx", or wants SPEC-002 or a later spec broken into tasks. Not for writing or changing a spec (that is Spectre, workflow 01) and not for executing tasks (gb-execute).
+description: Plan an APPROVED spec with the gb-sdlc factory (estimator, parallel planners with battlegrounds, plan auditor). Use when the owner says "gb-plan", "plan the spec", "plan docs/specs/SPEC-xxx", or wants an approved spec (SPEC-001 or later) broken into tasks. Not for writing or changing a spec (that is Spectre, workflow 01) and not for executing tasks (gb-execute).
 ---
 
 # gb-plan

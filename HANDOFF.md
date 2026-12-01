@@ -52,12 +52,12 @@
 ## 4. Leftovers, Blockers & Next Steps
 
 ### Immediate Next Steps (For Next Agent / Developer)
-1. [ ] Spectre session with the owner for SPEC-001 site foundation (workflow 01).
+1. [ ] Spectre session with the owner for SPEC-001 site foundation (workflow 01). Include TODO-009 (CSP hashes) in its research step and consider TODO-010 (wider public-safe guard).
 2. [ ] Owner answers the open items in docs/context/08-open-decisions.md before SPEC-002.
 
 ### Leftovers & Technical Nuances
 - **Leftover Tasks**: the open items in `docs/context/08-open-decisions.md`.
-- **Known Blockers / Warnings**: The repo is public (D03): never copy files from PortfolioWeb\Resume\ except the CV PDF and the portrait. Local Node.js 26 comes from nvm-windows (`C:\nvm4w\nodejs`); a shell or editor opened before the install may still resolve Node.js 22, so check `node -v` first.
+- **Known Blockers / Warnings**: The repo is public (D03): never copy files from PortfolioWeb\Resume\ except the CV PDF and the portrait. Local Node.js 26 comes from nvm-windows (`C:\nvm4w\nodejs`); a shell or editor opened before the install may still resolve Node.js 22, so check `node -v` first. Commits use the repo-local `user.email` `sawettachatsuthum@gmail.com`; on any other machine, set it before the first commit. SPEC-002: strip metadata from the CV PDF and the portrait before committing them (TODO-010).
 
 ---
 
@@ -84,3 +84,4 @@
 |---|---|---|
 | 2026-12-01 | Owner + Claude Code | Bootstrap design approved. Phases 0–2 done. |
 | 2026-12-01 | Owner + Claude Code | Phase 3 done: Next.js scaffold, Vitest, Playwright, CI, vercel.json headers. |
+| 2026-12-01 | Owner + Claude Code | Final bootstrap review: commit emails rewritten to the public address before any push; `npm start` serves with the production headers; TODO-009 and TODO-010 added; doc fixes. |

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Node.js 26 LTS, Next.js 16.4.x, React 19, TypeScript strict, Tailwind CSS v4, Biome 2, Vitest 5 + React Testing Library + jsdom, Playwright, `serve`, GitHub Actions (`actions/checkout@v7`, `actions/setup-node@v7`), Vercel.
 
-**Source design:** `docs/superpowers/specs/2026-12-01-portfolio-bootstrap-design.md` (approved 2026-12-01).
+**Source design:** `docs/reference/2026-12-01-portfolio-bootstrap-design.md` (approved 2026-12-01; the owner's workspace keeps the original at `docs/superpowers/specs/`).
 
 ---
 

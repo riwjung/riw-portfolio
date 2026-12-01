@@ -28,7 +28,7 @@ npm run dev        # http://127.0.0.1:3010/
 npm run check      # Biome, tsc and the public-safe guard
 npm test           # Vitest
 npm run build      # static export to out/
-npm start          # serve out/ on http://127.0.0.1:3010/
+npm start          # serve out/ with the vercel.json headers on http://127.0.0.1:3010/
 npm run e2e:local  # build, then Playwright against out/ on port 4010
 ```
 

@@ -11,7 +11,7 @@ The toolchain already exists: bootstrap phase 3 installed it on 2026-12-01. Plan
 
 ## 2. Test Harness
 - Unit runner: Vitest with jsdom and React Testing Library; command: `npm test`. Setup file: `tests/setup.ts` (jest-dom matchers, cleanup after each test).
-- E2E runner: Playwright (Chromium) against the static build in `out/`, served by `serve` on 127.0.0.1:4010 with the production headers (`scripts/write-serve-config.ts` turns `vercel.json` into `out/serve.json`); the smoke test fails on page errors and console errors such as CSP violations. Command: `npm run e2e:local`.
+- E2E runner: Playwright (Chromium) against the static build in `out/`, served by `serve` on 127.0.0.1:4010 with the production headers (`scripts/write-serve-config.ts` turns `vercel.json` into `out/serve.json`); the smoke test fails on page errors and console errors such as CSP violations. Command: `npm run e2e:local`. Only the `/(.*)` header source can be translated; any other source makes `toServeConfig` throw. `npm start` applies the same headers. Redirects in `vercel.json` do not apply locally.
 - Shared fixtures / factories / fakes: none yet.
 - Layout: unit tests in `tests/**/*.test.ts(x)`; E2E specs in `e2e/*.spec.ts`; repo scripts in `scripts/`, tested from `tests/`.
 

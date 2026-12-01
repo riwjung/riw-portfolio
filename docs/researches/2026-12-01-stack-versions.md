@@ -33,19 +33,19 @@ Vercel: Node.js 26 LTS is generally available and is the default for new project
 
 ## 4. Static export limits
 
-- [Dynamic Routes](/docs/app/api-reference/file-conventions/dynamic-routes) with `dynamicParams: true`
-- [Dynamic Routes](/docs/app/api-reference/file-conventions/dynamic-routes) without `generateStaticParams()`
-- [Route Handlers](/docs/app/api-reference/file-conventions/route) that rely on Request
-- [Cookies](/docs/app/api-reference/functions/cookies)
-- [Rewrites](/docs/app/api-reference/config/next-config-js/rewrites)
-- [Redirects](/docs/app/api-reference/config/next-config-js/redirects)
-- [Headers](/docs/app/api-reference/config/next-config-js/headers)
-- [Proxy](/docs/app/api-reference/file-conventions/proxy)
-- [Incremental Static Regeneration](/docs/app/guides/incremental-static-regeneration)
-- [Image Optimization](/docs/app/api-reference/components/image) with the default `loader`
-- [Draft Mode](/docs/app/guides/draft-mode)
-- [Server Actions](/docs/app/getting-started/mutating-data)
-- [Intercepting Routes](/docs/app/api-reference/file-conventions/intercepting-routes)
+- [Dynamic Routes](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes) with `dynamicParams: true`
+- [Dynamic Routes](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes) without `generateStaticParams()`
+- [Route Handlers](https://nextjs.org/docs/app/api-reference/file-conventions/route) that rely on Request
+- [Cookies](https://nextjs.org/docs/app/api-reference/functions/cookies)
+- [Rewrites](https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites)
+- [Redirects](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects)
+- [Headers](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers)
+- [Proxy](https://nextjs.org/docs/app/api-reference/file-conventions/proxy)
+- [Incremental Static Regeneration](https://nextjs.org/docs/app/guides/incremental-static-regeneration)
+- [Image Optimization](https://nextjs.org/docs/app/api-reference/components/image) with the default `loader`
+- [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode)
+- [Server Actions](https://nextjs.org/docs/app/getting-started/mutating-data)
+- [Intercepting Routes](https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes)
 
 Source: `node_modules/next/dist/docs/01-app/02-guides/static-exports.md` (App Router "Unsupported Features" list).
 

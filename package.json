@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3010",
     "build": "next build",
-    "start": "serve out --listen tcp://127.0.0.1:3010",
+    "start": "node scripts/write-serve-config.ts && serve out --listen tcp://127.0.0.1:3010",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "next typegen && tsc --noEmit",

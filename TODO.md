@@ -7,7 +7,7 @@
 > Rather than letting these ideas get lost or polluting active tasks, capture them here as **Proto-Specs** (Candidate Specs).
 > When the project is ready for its next cycle, **Spectre** reviews this file and graduates high-value proto-specs into formal specifications (`docs/specs/<spec-name>.md`).
 
-Next free ID: `TODO-009`
+Next free ID: `TODO-011`
 
 ---
 
@@ -23,6 +23,8 @@ Next free ID: `TODO-009`
 | `TODO-006` | Custom domain | P3 | PROPOSED | Bootstrap design | - |
 | `TODO-007` | Blog | P3 | PROPOSED | Bootstrap design | - |
 | `TODO-008` | Video section | P3 | PROPOSED | Bootstrap design | - |
+| `TODO-009` | CSP without `'unsafe-inline'` scripts | P2 | PROPOSED | Final bootstrap review | - |
+| `TODO-010` | Wider public-safe guard | P2 | PROPOSED | Final bootstrap review | - |
 
 ---
 
@@ -124,6 +126,33 @@ Next free ID: `TODO-009`
   - Embedded videos need CSP `frame-src` for the host; prefer self-hosted MP4 in `public/` if files are small.
 - **Graduation / Promotion Criteria**:
   - The owner has public video links or files.
+
+### [TODO-009] CSP without `'unsafe-inline'` scripts
+- **Status**: `PROPOSED`
+- **Discovered On**: 2026-12-01
+- **Discovered By / During**: Final bootstrap review (design section 7)
+- **Priority**: `P2 (Medium)`
+- **Why Not Now?**: The scaffold has one placeholder page; the inline hydration scripts that need hashing only settle once SPEC-001 builds the real layout.
+- **Context & Problem Statement**: `vercel.json` allows `script-src 'self' 'unsafe-inline'` because a static App Router export inlines its hydration scripts. The design asks the research step to check whether build-time hashes are practical.
+- **Proto-Spec Sketch (Suggested Approach)**:
+  - In SPEC-001's research step, check whether the exported HTML's inline scripts are stable per build, and whether a post-build script can hash them into the CSP that `vercel.json` serves.
+  - If it works: drop `'unsafe-inline'` from `script-src`, then update `tests/vercel-config.test.ts`. The E2E smoke test already fails on CSP violations.
+  - If not: record why in `docs/researches/` and keep the current CSP.
+- **Graduation / Promotion Criteria**:
+  - Checked in SPEC-001's research step, whatever the result.
+
+### [TODO-010] Wider public-safe guard
+- **Status**: `PROPOSED`
+- **Discovered On**: 2026-12-01
+- **Discovered By / During**: Final bootstrap review
+- **Priority**: `P2 (Medium)`
+- **Why Not Now?**: There is no real content yet; the current rules match the design.
+- **Context & Problem Statement**: `scripts/check-public-safe.ts` flags only IPv4 addresses and `.aspx` URLs under `content/`, `src/` and `public/`. It would miss internal URLs that use host names, CSV rows quoted in specs or plans, and metadata inside binary files such as the CV PDF and the portrait.
+- **Proto-Spec Sketch (Suggested Approach)**:
+  - Also flag `http://` (non-https) URLs and internal domain strings; scan `docs/` except `docs/reference/`.
+  - Strip metadata from the CV PDF and the portrait before committing them in SPEC-002 (for example `exiftool -all=`), and check that it is gone.
+- **Graduation / Promotion Criteria**:
+  - SPEC-001 or SPEC-002, before any real content or binary file is committed.
 
 ---
 

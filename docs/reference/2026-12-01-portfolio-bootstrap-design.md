@@ -303,7 +303,7 @@ Playwright, against the static build served locally (`npx serve out`):
 | 1 | `docs/context/` (01, 02, 03, 05-content-model, 07, 08, glossary) and decision files for section 2 | yes |
 | 2 | Copy gb-sdlc to the root, write `GEMINI.md`/`CLAUDE.md`/`AGENTS.md` notes, `HANDOFF.md` (INITIALIZED), `TODO.md`, `docs/specs/OUT_OF_SCOPE.md`, `config.yaml` | yes |
 | 3 | `create-next-app` scaffold (TypeScript, App Router, `src/`, no ESLint), add Biome, Vitest, Playwright, `vercel.json`, scripts, `.nvmrc`, `.env.example`. `npm run check` and `npm run build` pass. Placeholder home page only | yes |
-| 4 | `SPEC-001` site foundation through gb-sdlc: i18n routing, layout, design tokens, content schemas and loader, headers, CI. This replaces the backend infra spec of the standard | after each of spec, plan, execute, verify |
+| 4 | `SPEC-001` site foundation through gb-sdlc: i18n routing, layout, design tokens, content schemas and loader. Headers and CI were already set up in bootstrap phase 3. This replaces the backend infra spec of the standard | after each of spec, plan, execute, verify |
 | 5 | `SPEC-002` pages and real content: home, about, projects, case studies. The owner reviews the EN and TH copy | same |
 | 6 | Deploy (owner steps, section 9) | yes |
 
