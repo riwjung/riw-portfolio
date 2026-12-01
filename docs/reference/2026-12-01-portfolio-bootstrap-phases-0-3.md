@@ -607,7 +607,7 @@ Last reviewed: 2026-12-01
 | Term | Meaning |
 |---|---|
 | Spectre | Spec co-author and auditor persona |
-| EARS | Requirement syntax: ubiquitous, event-driven, state-driven, unwanted behaviour |
+| EARS | Requirement syntax with patterns such as ubiquitous, event-driven, state-driven and unwanted behaviour |
 | Proto-spec | A deferred idea in `TODO.md`, with "Why not now?" and graduation criteria |
 ```
 
@@ -807,7 +807,7 @@ Vitest with React Testing Library and jsdom for unit tests. Playwright for E2E, 
 - **Speed (#3)**: Component tests are straightforward.
 
 ## 4. Consequences
-`npm test` runs Vitest. `npm run e2e:local` builds and runs Playwright on port 4010.
+`npm test` runs Vitest. `npm run e2e:local` builds and runs Playwright on port 4010 (the dev server and `npm start` stay on port 3010).
 ```
 
 - [ ] **Step 9: Write `D09.md`**
@@ -922,7 +922,7 @@ Which contact channels to show, given that the site is static (D01).
 Email, LinkedIn, GitHub (`github.com/riwjung`), LINE and phone, all public. No contact form.
 
 ## 3. Rationale
-- **Security (#1)**: No form endpoint to abuse. Email and phone are assembled in the browser from parts, so they never appear as plain text in the HTML.
+- **Security (#1)**: No form endpoint to abuse. Email and phone are assembled in the browser from parts, so they never appear as plain text in the rendered HTML. They are public in this repo's docs by the owner's choice.
 - **Technical Debt (#2)**: Links only.
 - **Speed (#3)**: Nothing to build server-side.
 

@@ -31,7 +31,7 @@ Each row becomes a decision file in Phase 1 (`docs/decisions/DNN.md`).
 | ID | Decision |
 |---|---|
 | `D-shape` | **Static site.** One Next.js app, content kept as files in the repo, no database and no API in v1. The gb-sdlc root is the repo root. |
-| `D-lang` | **Thai and English**, routes `/en/...` and `/th/...`. `/` always redirects to `/en`. No browser-language detection. |
+| `D-lang` | **Thai and English**, routes `/en/...` and `/th/...`. `/` always redirects to `/en/`. No browser-language detection. |
 | `D-test` | **Vitest** for unit tests, **Playwright** for E2E. |
 | `D-repo` | **Public** GitHub repository. |
 | `D-domain` | `*.vercel.app` for now. A custom domain later needs no code change. |
@@ -59,8 +59,9 @@ These follow from `D-shape` (confirmed by the owner on 2026-12-01, recorded as D
 
 - Next.js (latest stable, App Router), React, TypeScript `strict`, built with `output: "export"` into plain static files (`out/`). Nothing runs on a server at request time.
 - Hosted on Vercel as one project, Root Directory = repo root.
-- `vercel.json` holds the security headers and the `/` → `/en` redirect (permanent 308). Next.js `redirects()` and `headers()` do not apply to a static export.
-- `src/app/page.tsx` renders a fallback for `/`: a meta refresh to `/en` plus a visible link. It is used when the static build is served without Vercel, for example in local E2E runs.
+- `vercel.json` holds the security headers and the `/` → `/en/` redirect (permanent 308). Next.js `redirects()` and `headers()` do not apply to a static export.
+- `trailingSlash: true`: every route is a folder with an `index.html` (for example `/en/about/`), so any static server can serve `out/`. All internal links and redirects use the trailing slash.
+- `src/app/page.tsx` renders a fallback for `/`: a meta refresh to `/en/` plus a visible link. It is used when the static build is served without Vercel, for example in local E2E runs.
 - Fonts are self-hosted through `next/font`: Bai Jamjuree for display, IBM Plex Sans Thai for body text, IBM Plex Mono for labels. All three cover Thai and Latin, and no font request goes to Google at runtime.
 - Images are pre-sized files. `next/image` runs with `unoptimized: true`, because the export has no image optimizer.
 
@@ -125,7 +126,7 @@ riw-portfolio/                      # repo root = Next.js app = gb-sdlc root
 - UI strings live in `content/dictionaries/{en,th}.json`. The two files must have identical keys (a test enforces this).
 - Content strings are `{ "en": "...", "th": "..." }` objects inside the content files.
 - The language switch keeps the current path (`/en/projects/x` ↔ `/th/projects/x`).
-- `<html lang>` follows the route. Each page outputs `hreflang` alternates for `en`, `th` and `x-default` (→ `/en`).
+- `<html lang>` follows the route. Each page outputs `hreflang` alternates for `en`, `th` and `x-default` (→ `/en/`).
 - No i18n library. This uses the dictionary pattern from the Next.js docs, which means one dependency fewer.
 - The owner reviews all Thai copy before release. Riw's Thai name is not invented: it appears only if the owner provides it.
 
@@ -254,7 +255,8 @@ SEO: per-page `metadata` (title, description, Open Graph, `hreflang` alternates)
 ## 7. Security baseline (static)
 
 - Headers in `vercel.json`, on every path:
-  - CSP: `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'`
+  - CSP: `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'`
+  - `X-Frame-Options: DENY` (for older browsers that ignore `frame-ancestors`)
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
@@ -274,7 +276,7 @@ Vitest:
 - Render smoke tests for the main components (React Testing Library).
 
 Playwright, against the static build served locally (`npx serve out`):
-- `/` reaches `/en`.
+- `/` reaches `/en/`.
 - The nav and anchors work.
 - The language switch keeps the path.
 - The project filter shows the right cards.
@@ -285,7 +287,7 @@ Playwright, against the static build served locally (`npx serve out`):
 
 ## 9. CI and deployment
 
-- `.github/workflows/ci.yml`: `npm ci` → `npm run check` (Biome + `tsc --noEmit`) → `npm test` → `npm run build` → Playwright job. It uses `concurrency` and `permissions: contents: read`, and pins Node through `.nvmrc`. No path filters, because there is one deployable.
+- `.github/workflows/ci.yml`: `npm ci` → `npm run check` (Biome, `tsc --noEmit` and the public-safe guard `scripts/check-public-safe.ts`) → `npm test` → `npm run build` → Playwright job. It uses `concurrency` and `permissions: contents: read`, and pins Node through `.nvmrc`. No path filters, because there is one deployable.
 - Fixed dev port: **3010** (`next dev --hostname 127.0.0.1 --port 3010`).
 - Owner steps in Phase 6:
   1. Create the public GitHub repo.
