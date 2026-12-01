@@ -17,6 +17,7 @@ The toolchain already exists: bootstrap phase 3 installed it on 2026-12-01. Plan
 - Layout: unit tests in `tests/**/*.test.ts(x)`; E2E specs in `e2e/*.spec.ts`; repo scripts in `scripts/`, tested from `tests/`.
 - Public-safe guard tests construct synthetic text and metadata-bearing binaries in memory. The CLI test uses a temporary Git repository. The CV test scans the published PDF.
 - SPEC-001a accessibility: `e2e/a11y.spec.ts` runs axe against all five page types in each locale and rejects serious or critical violations. Lighthouse is external to the dependency tree; record scores in verification evidence.
+- SPEC-001b script CSP uses temporary export fixtures in `tests/add-csp-hashes.test.ts` and `tests/next-export-segments.test.ts`. The build suite compares each page's meta CSP with independently hashed DOM script text. The Playwright smoke suite checks console errors, CSP violations, footer hydration and document continuity.
 
 ## 3. Conventions
 - Naming: React components in PascalCase files under `src/components/`; routes follow the App Router (`page.tsx`, `layout.tsx`); test files are named after the unit they test.
@@ -31,3 +32,4 @@ The toolchain already exists: bootstrap phase 3 installed it on 2026-12-01. Plan
 - 2026-12-01 SPEC-001a: `npm run check` enforces the public-safe guard and Biome's `security/noDangerouslySetInnerHtml` error rule. Diagnostics from the guard contain the file, line and rule.
 - 2026-12-01 SPEC-001a p4: Keep checks that require a static export out of the ordinary unit suite. The two Vitest configurations enforce separate test discovery, and `vitest.config.mts` sets `test.env.__NEXT_TRAILING_SLASH` to `"true"` so `next/link` matches `next.config.ts`.
 - 2026-12-01 SPEC-001a: exported artifacts must contain no contiguous email or phone value, reference no foreign resource origin, preserve every Theme B token and ship only approved local woff2 fonts. Enforced by `npm run test:build`; schema and dictionary rules run in `npm test`, and axe runs in E2E.
+- 2026-12-01 SPEC-001b. Transform exported UTF-8 HTML using parsed script text and source locations. Keep test fixtures in the unit suite and assertions against real export files in `npm run test:build`. Verify browser enforcement in `npm run e2e:local`.

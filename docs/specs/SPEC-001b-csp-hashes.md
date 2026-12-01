@@ -1,7 +1,7 @@
 ---
 id: SPEC-001b
 title: "Strict script CSP through per-page hashes"
-status: APPROVED # DRAFT | SPECTRE_REVIEW | APPROVED | IMPLEMENTING | COMPLETED
+status: IMPLEMENTING # DRAFT | SPECTRE_REVIEW | APPROVED | IMPLEMENTING | COMPLETED
 spectre_audit: PASSED # PENDING | PASSED
 complexity: standard # one small, well-researched step; confirmed by the owner on 2026-12-01
 created_at: "2026-12-01"
@@ -38,13 +38,13 @@ Origin: SPEC-001 (roadmap), split by [D17](../decisions/D17.md). Graduates proto
 - **R8 (UBIQUITOUS)**: THE SYSTEM SHALL keep every existing check green: `npm run check`, `npm test`, `npm run build`, `npm run e2e:local`, `npm audit --audit-level=high`, and both CI jobs.
 
 ## 5. Acceptance Criteria
-- [ ] **AC1**: GIVEN `npm run build` WHEN it finishes THEN every `out/**/*.html` file has exactly one meta CSP as the first child of `<head>`, and the hashes in it are exactly the SHA-256 hashes of that file's inline scripts.
-- [ ] **AC2**: GIVEN the local E2E server WHEN the browser visits `/en/`, `/th/about/`, `/en/projects/maemorkratai-tarot/` and the 404 page THEN there is no console error or CSP violation, and following a nav link performs a client navigation.
-- [ ] **AC3**: GIVEN a loaded page WHEN the test injects a new inline `<script>` into the DOM THEN it does not run, and the browser reports a CSP violation for it.
-- [ ] **AC4**: GIVEN a fixture HTML file with `<script data-x="1">…</script>`, and one that already has a meta CSP WHEN the post-build step runs on each (unit test) THEN each run fails and names the file; AND GIVEN a fixture with no inline script THEN the step inserts `script-src 'self'` with no hashes and succeeds.
-- [ ] **AC5**: GIVEN a fixture HTML file whose inline scripts are known WHEN the post-build step runs THEN the inserted hashes match hashes computed independently in the test.
-- [ ] **AC6**: GIVEN `vercel.json` WHEN the unit test reads it THEN the header CSP is unchanged.
-- [ ] **AC7**: GIVEN `package.json` WHEN the unit test reads it THEN `build` runs the post-build step after `next build`, and `e2e:local` uses `npm run build`.
+- [x] **AC1**: GIVEN `npm run build` WHEN it finishes THEN every `out/**/*.html` file has exactly one meta CSP as the first child of `<head>`, and the hashes in it are exactly the SHA-256 hashes of that file's inline scripts.
+- [x] **AC2**: GIVEN the local E2E server WHEN the browser visits `/en/`, `/th/about/`, `/en/projects/maemorkratai-tarot/` and the 404 page THEN there is no console error or CSP violation, and following a nav link performs a client navigation.
+- [x] **AC3**: GIVEN a loaded page WHEN the test injects a new inline `<script>` into the DOM THEN it does not run, and the browser reports a CSP violation for it.
+- [x] **AC4**: GIVEN a fixture HTML file with `<script data-x="1">…</script>`, and one that already has a meta CSP WHEN the post-build step runs on each (unit test) THEN each run fails and names the file; AND GIVEN a fixture with no inline script THEN the step inserts `script-src 'self'` with no hashes and succeeds.
+- [x] **AC5**: GIVEN a fixture HTML file whose inline scripts are known WHEN the post-build step runs THEN the inserted hashes match hashes computed independently in the test.
+- [x] **AC6**: GIVEN `vercel.json` WHEN the unit test reads it THEN the header CSP is unchanged.
+- [x] **AC7**: GIVEN `package.json` WHEN the unit test reads it THEN `build` runs the post-build step after `next build`, and `e2e:local` uses `npm run build`.
 - [ ] **AC8**: GIVEN the finished change WHEN CI runs on the pull request THEN `check-and-test` and `e2e` pass.
 
 ## 6. Scope Boundaries

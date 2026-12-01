@@ -19,8 +19,16 @@ describe("toServeConfig", () => {
   });
 
   it("carries the real vercel.json CSP into the local server config", () => {
-    const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
-    const keys = toServeConfig(vercel).headers[0]?.headers.map((header) => header.key) ?? [];
-    expect(keys).toContain("Content-Security-Policy");
+    const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as Parameters<
+      typeof toServeConfig
+    >[0];
+    const responsePolicy = vercel.headers
+      ?.find(({ source }) => source === "/(.*)")
+      ?.headers.find(({ key }) => key === "Content-Security-Policy");
+    expect(responsePolicy).toBeDefined();
+    const localPolicy = toServeConfig(vercel)
+      .headers.find(({ source }) => source === "**")
+      ?.headers.find(({ key }) => key === "Content-Security-Policy");
+    expect(localPolicy).toEqual(responsePolicy);
   });
 });

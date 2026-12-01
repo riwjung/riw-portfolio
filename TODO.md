@@ -129,19 +129,13 @@ Next free ID: `TODO-013`
 - **Graduation / Promotion Criteria**:
   - The owner has public video links or files.
 
-### [TODO-009] CSP without `'unsafe-inline'` scripts
-- **Status**: `GRADUATED_TO_SPEC` → [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) (2026-12-01). Research showed the header must keep `'unsafe-inline'`; per-page meta hashes enforce the strict policy (D24).
-- **Discovered On**: 2026-12-01
-- **Discovered By / During**: Final bootstrap review (design section 7)
-- **Priority**: `P2 (Medium)`
-- **Why Not Now?**: The scaffold has one placeholder page; the inline hydration scripts that need hashing only settle once SPEC-001 builds the real layout.
-- **Context & Problem Statement**: `vercel.json` allows `script-src 'self' 'unsafe-inline'` because a static App Router export inlines its hydration scripts. The design asks the research step to check whether build-time hashes are practical.
-- **Proto-Spec Sketch (Suggested Approach)**:
-  - In SPEC-001's research step, check whether the exported HTML's inline scripts are stable per build, and whether a post-build script can hash them into the CSP that `vercel.json` serves.
-  - If it works: drop `'unsafe-inline'` from `script-src`, then update `tests/vercel-config.test.ts`. The E2E smoke test already fails on CSP violations.
-  - If not: record why in `docs/researches/` and keep the current CSP.
-- **Graduation / Promotion Criteria**:
-  - Checked in SPEC-001's research step, whatever the result.
+### [TODO-009] Enforce script hashes through meta CSP
+- **Status** `GRADUATED_TO_SPEC` → [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) (2026-12-01).
+- **Discovered On** 2026-12-01
+- **Discovered By / During** Final bootstrap review (design section 7)
+- **Priority** `P2 (Medium)`
+- **Context** The static App Router export inlines hydration scripts. The response CSP authorizes inline scripts so a per-page meta CSP can allow known scripts by their build-time hashes.
+- **Decision** Add the script-only meta CSP during `npm run build`. Keep the response policy in `vercel.json`. [D24](docs/decisions/D24.md)
 
 ### [TODO-010] Wider public-safe guard
 - **Status**: `GRADUATED_TO_SPEC` → [SPEC-001a](docs/specs/SPEC-001a-site-foundation.md) (2026-12-01), shaped by D23.
