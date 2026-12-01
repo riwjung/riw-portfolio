@@ -8,7 +8,8 @@ Last reviewed: 2026-12-01
 | Bootstrap 1 | Context and decisions | Done 2026-12-01 |
 | Bootstrap 2 | gb-sdlc framework | Done 2026-12-01 |
 | Bootstrap 3 | Next.js scaffold, toolchain, CI | Done 2026-12-01 |
-| SPEC-001 | Site foundation: i18n routing, layout, design tokens and fonts, content schemas and loader, `/` redirect | Next (Spectre session with the owner) |
+| SPEC-001a | Site foundation: i18n routing, layout, mobile menu, design tokens and fonts, content schemas and loader, SEO plumbing, 404, `/` redirect, wider public-safe guard | Approved 2026-12-01; planning next |
+| SPEC-001b | Strict script CSP through per-page meta hashes | Approved 2026-12-01; after SPEC-001a |
 | SPEC-002 | Pages and real content: home, about, projects, case studies; owner reviews the Thai copy | Planned |
 | Deploy | Owner steps in `docs/deployment.md` | Planned |
 

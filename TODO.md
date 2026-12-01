@@ -23,8 +23,8 @@ Next free ID: `TODO-011`
 | `TODO-006` | Custom domain | P3 | PROPOSED | Bootstrap design | - |
 | `TODO-007` | Blog | P3 | PROPOSED | Bootstrap design | - |
 | `TODO-008` | Video section | P3 | PROPOSED | Bootstrap design | - |
-| `TODO-009` | CSP without `'unsafe-inline'` scripts | P2 | PROPOSED | Final bootstrap review | - |
-| `TODO-010` | Wider public-safe guard | P2 | PROPOSED | Final bootstrap review | - |
+| `TODO-009` | Enforce script hashes through meta CSP | P2 | GRADUATED_TO_SPEC | Final bootstrap review | [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) |
+| `TODO-010` | Wider public-safe guard | P2 | GRADUATED_TO_SPEC | Final bootstrap review | [SPEC-001a](docs/specs/SPEC-001a-site-foundation.md) |
 
 ---
 
@@ -128,7 +128,7 @@ Next free ID: `TODO-011`
   - The owner has public video links or files.
 
 ### [TODO-009] CSP without `'unsafe-inline'` scripts
-- **Status**: `PROPOSED`
+- **Status**: `GRADUATED_TO_SPEC` → [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) (2026-12-01). Research showed the header must keep `'unsafe-inline'`; per-page meta hashes enforce the strict policy (D24).
 - **Discovered On**: 2026-12-01
 - **Discovered By / During**: Final bootstrap review (design section 7)
 - **Priority**: `P2 (Medium)`
@@ -142,7 +142,7 @@ Next free ID: `TODO-011`
   - Checked in SPEC-001's research step, whatever the result.
 
 ### [TODO-010] Wider public-safe guard
-- **Status**: `PROPOSED`
+- **Status**: `GRADUATED_TO_SPEC` → [SPEC-001a](docs/specs/SPEC-001a-site-foundation.md) (2026-12-01), shaped by D23.
 - **Discovered On**: 2026-12-01
 - **Discovered By / During**: Final bootstrap review
 - **Priority**: `P2 (Medium)`
@@ -158,4 +158,5 @@ Next free ID: `TODO-011`
 
 ## 3. Graduated & Archived Proto-Specs
 
-None yet.
+- `TODO-009` → [SPEC-001b](docs/specs/SPEC-001b-csp-hashes.md) (2026-12-01). The entry stays in section 2 for its history.
+- `TODO-010` → [SPEC-001a](docs/specs/SPEC-001a-site-foundation.md) (2026-12-01). The entry stays in section 2 for its history.
