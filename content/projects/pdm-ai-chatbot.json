@@ -19,28 +19,58 @@
     "th": "ผู้ใช้ PDM (Teamcenter) ต้องรอ IT หรือฝ่ายควบคุมเอกสารจัดการคำขอประจำ เช่น การสร้างบัญชีผู้ใช้ ด้วยมือ"
   },
   "solution": {
-    "en": "A chatbot on the company's private AI server (Open WebUI) takes each request. An expert approves every change in Telegram before it reaches PDM through its API, and each step is logged in a database. Confidential PDM data stays in-house. Phase 4 added the end-to-end user-creation workflow.",
-    "th": "แชตบอตบน AI server ส่วนตัวของบริษัท (Open WebUI) รับคำขอแต่ละรายการ ผู้เชี่ยวชาญอนุมัติทุกการเปลี่ยนแปลงใน Telegram ก่อนส่งเข้า PDM ผ่าน API และทุกขั้นถูกบันทึกลงฐานข้อมูล ข้อมูล PDM ที่เป็นความลับอยู่ภายในบริษัททั้งหมด เฟส 4 เพิ่ม workflow สร้างผู้ใช้แบบครบวงจร"
+    "en": "A chatbot tool integrated with the private AI server (Open WebUI) extracts and validates request fields before saving a pending request and sending an approval card in Telegram. An allowed approver accepts or rejects the change before the server invokes the PDM API, and each approval request and execution result is recorded in a database audit trail.",
+    "th": "เครื่องมือแชตบอตบน AI server ส่วนตัว (Open WebUI) ดึงและตรวจสอบข้อมูลคำขอ ก่อนบันทึกสถานะรออนุมัติและส่งการ์ดให้ผู้เชี่ยวชาญกดอนุมัติหรือปฏิเสธใน Telegram แล้วจึงเรียก PDM API พร้อมบันทึกคำขอและผลลัพธ์ลงฐานข้อมูลเพื่อตรวจสอบย้อนกลับ"
   },
   "features": [
     {
-      "en": "User-creation workflow through chat",
-      "th": "สร้างผู้ใช้ PDM ผ่านการแชต"
+      "en": "PDM access-request proof of concept through chat",
+      "th": "ต้นแบบคำขอสิทธิ์ผู้ใช้ PDM ผ่านการแชต"
     },
     {
       "en": "Expert approval in Telegram before any change",
       "th": "ผู้เชี่ยวชาญอนุมัติใน Telegram ก่อนทุกการเปลี่ยนแปลง"
     },
     {
-      "en": "Database log of every request",
-      "th": "บันทึกทุกคำขอลงฐานข้อมูล"
+      "en": "Request audit trail with dry-run protection",
+      "th": "บันทึกประวัติคำขอพร้อมโหมด dry-run ป้องกันการเขียนจริงโดยไม่ตั้งใจ"
     },
     {
-      "en": "PDM API integration with security validation",
-      "th": "เชื่อมต่อ PDM API พร้อมตรวจสอบความปลอดภัย"
+      "en": "PDM API payload and group validation",
+      "th": "เชื่อมต่อ PDM API พร้อมตรวจสอบรูปแบบข้อมูลและสิทธิ์กลุ่ม"
     }
   ],
-  "tech": ["Open WebUI", "Telegram Bot", "PDM API"],
+  "tech": [
+    "Open WebUI",
+    "Telegram Bot",
+    "PDM API",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "SQL Server"
+  ],
+  "captions": {
+    "01-overview.png": {
+      "en": "Overview of the PDM chatbot design, combining a knowledge pipeline with expert approval before changes.",
+      "th": "ภาพรวมแนวทางแชตบอต PDM ตั้งแต่เตรียมองค์ความรู้จนถึงให้ผู้เชี่ยวชาญอนุมัติก่อนเปลี่ยนแปลงข้อมูล"
+    },
+    "02-knowledge-pipeline.jpg": {
+      "en": "Four-phase architecture spanning video-to-Markdown conversion, lesson guides, second-brain chatbot and human-approved automation.",
+      "th": "โครงสร้าง 4 เฟส ตั้งแต่แปลงวิดีโอเป็น Markdown จัดคู่มือบทเรียน แชตบอตฐานความรู้ และการทำงานอัตโนมัติที่มีคนอนุมัติ"
+    },
+    "03-phase1-video-to-md.png": {
+      "en": "Phase 1 pipeline concept for transcribing and structuring expert tutorial videos into Markdown guides.",
+      "th": "เฟส 1 แนวทางการแปลงวิดีโอสอนงานโดยผู้เชี่ยวชาญให้เป็นเอกสาร Markdown"
+    },
+    "04-phase2-lesson-guides.png": {
+      "en": "Phase 2 notebook workflow for organizing dispersed Markdown notes into prioritized lesson guides.",
+      "th": "เฟส 2 เวิร์กโฟลว์จัดกลุ่มไฟล์ Markdown เป็นคู่มือบทเรียนตามลำดับความสำคัญ"
+    },
+    "05-phase3-second-brain.png": {
+      "en": "Phase 3 knowledge-base chatbot concept linking curated notes with citation-backed answers.",
+      "th": "เฟส 3 แนวคิดแชตบอตคลังความรู้ที่ค้นหาและตอบคำถามพร้อมแหล่งอ้างอิง"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": null,
     "label": {
@@ -49,5 +79,10 @@
     }
   },
   "links": [],
-  "sourceItems": [20]
+  "sourceItems": [20],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "thumbnailImage": "upload-0a21a6f0-6532-4c2a-b736-ce06a7f24174.png",
+  "heroImage": "upload-0a21a6f0-6532-4c2a-b736-ce06a7f24174.png"
 }

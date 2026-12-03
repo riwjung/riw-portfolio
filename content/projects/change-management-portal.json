@@ -41,6 +41,16 @@
     }
   ],
   "tech": [],
+  "captions": {
+    "01.jpg": {
+      "en": "Home menu of the change-management portal",
+      "th": "เมนูหลักของพอร์ทัลจัดการการเปลี่ยนแปลง"
+    },
+    "02.jpg": {
+      "en": "Two-factor sign-in step asking for the authenticator code",
+      "th": "ขั้นยืนยันตัวตนสองชั้นที่ให้กรอกรหัสจากแอป authenticator"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 24996,
     "label": {
@@ -49,5 +59,10 @@
     }
   },
   "links": [],
-  "sourceItems": [16]
+  "sourceItems": [16],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "thumbnailImage": "upload-0d52b7a3-8447-4cd6-8b73-b1b92fd53d03.jpg",
+  "heroImage": "upload-36a972d9-1445-493e-8368-9f77662bcc0b.png"
 }

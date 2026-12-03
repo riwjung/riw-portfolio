@@ -28,6 +28,6 @@ for (const path of ["/fr/", "/en/projects/nope/", "/th/projects/nope/"]) {
     await expect(page.locator('section[lang="th"] a')).toHaveAttribute("href", "/th/");
     expect(
       await page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor),
-    ).toBe("rgb(245, 246, 251)");
+    ).toBe("rgb(249, 245, 244)");
   });
 }

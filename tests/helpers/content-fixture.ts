@@ -1,4 +1,12 @@
-import { cpSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import profile from "../../content/profile.json";
@@ -21,6 +29,19 @@ export function createContentFixture() {
   }
   try {
     cpSync("content", contentDir, { recursive: true });
+    cpSync(join("public", "images", "projects"), join(publicDir, "images", "projects"), {
+      recursive: true,
+    });
+    if (existsSync(join("public", "images", "education"))) {
+      cpSync(join("public", "images", "education"), join(publicDir, "images", "education"), {
+        recursive: true,
+      });
+    }
+    if (existsSync(join("public", "videos", "projects"))) {
+      cpSync(join("public", "videos", "projects"), join(publicDir, "videos", "projects"), {
+        recursive: true,
+      });
+    }
     for (const file of [profile.cv, profile.photo]) {
       mkdirSync(dirname(join(publicDir, file.slice(1))), { recursive: true });
       writeFileSync(join(publicDir, file.slice(1)), "fixture");

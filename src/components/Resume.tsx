@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { SectionHead } from "@/components/SectionHead";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import type { Education, Experience, Skills } from "@/lib/schema";
+import { getSkillIconPath } from "@/lib/skills-icons";
 
 const dateClass = (current: boolean) =>
   `font-mono text-[13px] ${current ? "text-orange-text" : "text-muted"}`;
@@ -15,8 +17,30 @@ export function ExperienceList({ lang, items }: { lang: Locale; items: Experienc
             className={`absolute top-1 -left-[9px] size-4 rounded-full border-3 border-surface ${item.current ? "bg-orange" : "bg-indigo"}`}
           />
           <p className={dateClass(item.current)}>{item.date[lang]}</p>
-          <h4 className="mt-1 text-[19px] font-semibold">{item.role[lang]}</h4>
-          <p className="text-muted">{item.org[lang]}</p>
+          <h4 className="mt-1 flex flex-wrap items-center gap-2 text-[19px] font-semibold">
+            {item.role[lang]}
+            {item.id === "work-and-travel" && (
+              <Image
+                src="/images/experience/us-flag.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="size-7 shrink-0 rounded-full border border-line object-cover"
+              />
+            )}
+          </h4>
+          <p className="flex flex-wrap items-center gap-2 text-muted">
+            {item.org[lang]}
+            {(item.id === "senior-programmer" || item.id === "system-engineer-intern") && (
+              <Image
+                src="/images/experience/hana.webp"
+                alt=""
+                width={28}
+                height={28}
+                className="size-7 shrink-0 rounded-full border border-line bg-surface object-contain"
+              />
+            )}
+          </p>
           {item.highlights.map((line) => (
             <p key={line.en} className="mt-2 text-[15px] text-muted">
               {line[lang]}
@@ -41,10 +65,25 @@ export function EducationList({
   return (
     <ul className="flex flex-col gap-3.5">
       {items.map((item) => (
-        <li key={item.id} className="rounded-2xl border border-line bg-bg px-5 py-4.5">
-          <p className={dateClass(item.current)}>{item.date[lang]}</p>
-          <Heading className="mt-1 font-semibold">{item.degree[lang]}</Heading>
-          <p className="text-[15px] text-muted">{item.school[lang]}</p>
+        <li
+          key={item.id}
+          className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-bg px-5 py-4.5"
+        >
+          <div className="min-w-0 flex-1">
+            <p className={dateClass(item.current)}>{item.date[lang]}</p>
+            <Heading className="mt-1 font-semibold">{item.degree[lang]}</Heading>
+            <p className="text-[15px] text-muted">{item.school[lang]}</p>
+          </div>
+          <div className="flex h-13 min-w-13 shrink-0 items-center justify-center rounded-xl border border-line bg-surface p-1.5">
+            <Image
+              src={item.logo.src}
+              alt=""
+              width={item.logo.width}
+              height={item.logo.height}
+              sizes="120px"
+              className="h-full w-auto max-w-28 object-contain"
+            />
+          </div>
         </li>
       ))}
     </ul>
@@ -73,9 +112,16 @@ export function SkillGroups({
             {group.items.map((item) => (
               <li
                 key={item}
-                className="rounded-full bg-panel px-3 py-1 text-[13px] font-medium text-indigo"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-medium text-text"
               >
-                {item}
+                <Image
+                  src={getSkillIconPath(item)}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="size-4.5 shrink-0"
+                />
+                <span>{item}</span>
               </li>
             ))}
           </ul>
@@ -111,7 +157,7 @@ export function ResumeSection({
           <a
             href={cv}
             download
-            className="inline-flex min-h-12 items-center rounded-full border border-line-strong px-5.5 font-semibold"
+            className="inline-flex min-h-12 items-center rounded-full border border-line-strong px-5.5 font-semibold text-on-orange transition-colors hover:border-orange hover:bg-orange focus-visible:border-orange focus-visible:bg-orange motion-reduce:transition-none"
           >
             {dict["resume.cv"]}
           </a>

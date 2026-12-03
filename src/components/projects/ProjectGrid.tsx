@@ -33,9 +33,12 @@ export function ProjectGrid({ cards, filters, filterLabel, level }: GridProps) {
           ))}
         </fieldset>
       ) : null}
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-6">
-        {visible.map((card) => (
-          <li key={card.slug}>
+      <ul
+        key={active}
+        className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-6"
+      >
+        {visible.map((card, index) => (
+          <li key={card.slug} style={{ animationDelay: `${Math.min(index, 5) * 55}ms` }}>
             <ProjectCard card={card} level={level} />
           </li>
         ))}

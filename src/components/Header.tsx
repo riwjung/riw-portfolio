@@ -28,15 +28,14 @@ export function Header({ lang }: { lang: Locale }) {
     </nav>
   );
   return (
-    <header className="border-b border-line bg-surface">
+    <header className="border-b border-indigo bg-bg">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link
           href={home}
           aria-label={dict["nav.home"]}
-          className="inline-flex items-baseline gap-1 font-display text-2xl font-bold"
+          className="inline-flex items-baseline font-display text-2xl font-bold"
         >
-          Riw
-          <span aria-hidden="true" className="size-2 rounded-full bg-orange" />
+          Riw<span className="text-orange-text">.CV</span>
         </Link>
         <div className="hidden md:block">{links}</div>
         <MobileMenu label={dict["nav.menu"]}>{links}</MobileMenu>

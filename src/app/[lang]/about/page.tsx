@@ -37,7 +37,7 @@ export default async function About({ params }: LocalePageProps) {
             <a
               href={profile.cv}
               download
-              className="inline-flex min-h-12 items-center rounded-full bg-orange px-5.5 font-semibold text-on-orange"
+              className="inline-flex min-h-12 items-center rounded-full border border-line-strong bg-surface px-5.5 font-semibold text-on-orange transition-colors hover:border-orange hover:bg-orange focus-visible:border-orange focus-visible:bg-orange motion-reduce:transition-none"
             >
               {dict["resume.cv"]}
             </a>
@@ -45,12 +45,12 @@ export default async function About({ params }: LocalePageProps) {
         </div>
         <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-6">
           <Image
-            src={profile.photo}
+            src="/images/about-riw.webp"
             alt={dict["hero.photoAlt"]}
             width={365}
-            height={487}
+            height={365}
             sizes="(min-width: 768px) 340px, 100vw"
-            className="mx-auto aspect-[3/4] w-full max-w-[300px] rounded-[28px] object-cover"
+            className="mx-auto aspect-square w-36 about-portrait rounded-full object-cover object-[center_25%] md:w-60"
           />
           <Facts lang={lang} facts={profile.facts} />
         </div>

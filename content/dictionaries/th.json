@@ -3,7 +3,7 @@
   "nav.projects": "ผลงาน",
   "nav.contact": "ติดต่อ",
   "nav.menu": "เมนู",
-  "nav.home": "Riw หน้าแรก",
+  "nav.home": "Riw.CV หน้าแรก",
   "nav.language": "ภาษา",
   "nav.skip": "ข้ามไปที่เนื้อหา",
   "cta.cv": "ดาวน์โหลด CV",
@@ -16,7 +16,7 @@
   "footer.noscript": "เปิด JavaScript เพื่อดูข้อมูลนี้",
   "page.about": "เกี่ยวกับ",
   "page.projects": "ผลงาน",
-  "meta.titleSuffix": "Riw",
+  "meta.titleSuffix": "Riw.CV",
   "meta.description": "พอร์ตโฟลิโอของ Sawettachat Suthum (Riw) Senior Programmer งานเว็บแอป AI workflow และระบบอัตโนมัติ",
   "notFound.title": "ไม่พบหน้านี้",
   "notFound.body": "ไม่มีหน้าที่คุณกำลังหา",
@@ -68,5 +68,9 @@
   "case.next": "ผลงานถัดไป",
   "meta.aboutDescription": "เกี่ยวกับ Sawettachat Suthum (Riw) ประวัติ การศึกษา ทักษะ และภาษา",
   "meta.projectsDescription": "ผลงานของ Riw ทั้งเว็บแอปสำหรับงานผลิต AI workflow, RFID และงานส่วนตัว พร้อมผลลัพธ์ทางธุรกิจ",
-  "period.present": "ปัจจุบัน"
+  "period.present": "ปัจจุบัน",
+  "case.gallery": "ภาพตัวอย่าง",
+  "case.screenshot": "ภาพหน้าจอ",
+  "case.videos": "วิดีโอสาธิต",
+  "case.video": "วิดีโอ"
 }

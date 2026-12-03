@@ -7,7 +7,9 @@ import { describe, expect, it } from "vitest";
 const require = createRequire(import.meta.url);
 const source = readFileSync("src/app/globals.css", "utf8");
 const colors = {
-  bg: "#f5f6fb",
+  bg: "#f9f5f4",
+  "bg-mid": "#fcf9f8",
+  "bg-end": "#f5f6fb",
   surface: "#ffffff",
   panel: "#eceef8",
   line: "#dde0ee",
@@ -76,6 +78,7 @@ describe("Theme B", () => {
     );
     expect(source).toContain("--font-mono: var(--font-plex-mono), var(--font-plex-sans-thai-th)");
     expect(source).toContain("background-color: var(--color-bg)");
+    expect(source).toContain("background-image: linear-gradient(");
     expect(source).toContain("color: var(--color-text)");
   });
 

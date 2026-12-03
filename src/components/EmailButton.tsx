@@ -1,17 +1,19 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};
 const inBrowser = () => true;
 const onServer = () => false;
 
 export function EmailButton({
+  children,
   parts,
   label,
   note,
   className,
 }: {
+  children?: ReactNode;
   parts: string[];
   label: string;
   note: string;
@@ -26,8 +28,8 @@ export function EmailButton({
     );
   }
   return (
-    <a className={className} href={`mailto:${parts.join("@")}`}>
-      {label}
+    <a aria-label={label} title={label} className={className} href={`mailto:${parts.join("@")}`}>
+      {children ?? label}
     </a>
   );
 }

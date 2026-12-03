@@ -19,8 +19,8 @@
     "th": "อะไหล่แต่ละรายการต้องให้เจ้าของทบทวนทุกปี ข้อมูลอะไหล่ใหม่อยู่ในระบบสต็อกอีกระบบ และต้องตามคำขอที่เลยกำหนดด้วยมือ"
   },
   "solution": {
-    "en": "A web app for product owners and the review team. A scheduled SQL job imports newly created spare parts, an email job sends review requests one year before each due date, and waiting requests escalate to managers at 14 and 21 days. Owners keep part details and pictures up to date from the UI.",
-    "th": "เว็บแอปสำหรับเจ้าของผลิตภัณฑ์และทีมที่ทบทวน SQL job ตามเวลานำเข้าอะไหล่ที่สร้างใหม่ email job ส่งคำขอทบทวนก่อนครบกำหนด 1 ปี และคำขอที่ค้างจะแจ้งผู้จัดการเมื่อครบ 14 และ 21 วัน เจ้าของอัปเดตรายละเอียดและรูปอะไหล่ได้เองจากหน้าเว็บ"
+    "en": "A web app for product owners and the review team. A scheduled SQL job imports new spare-part and plant pairs, a yearly review job queues requests on Day 351 after each record's last review, and waiting requests escalate to managers at 14 and 21 days. Owners keep part details and pictures up to date from the UI.",
+    "th": "เว็บแอปสำหรับเจ้าของผลิตภัณฑ์และทีมทบทวน โดยมี SQL job นำเข้าข้อมูลอะไหล่ใหม่ตามรอบเวลา ส่งคำขอทบทวนประจำปีเมื่อครบ 351 วันหลังการทบทวนครั้งล่าสุด และแจ้งเตือนผู้จัดการเมื่อค้างครบ 14 และ 21 วัน พร้อมหน้าเว็บให้เจ้าของอัปเดตรายละเอียดและรูปอะไหล่ได้เอง"
   },
   "features": [
     {
@@ -28,8 +28,8 @@
       "th": "นำเข้าอะไหล่ใหม่ตามเวลา"
     },
     {
-      "en": "Review requests a year before the due date",
-      "th": "ส่งคำขอทบทวนก่อนครบกำหนด 1 ปี"
+      "en": "Yearly review requests triggered 351 days after last review",
+      "th": "ส่งคำขอทบทวนประจำปีเมื่อครบ 351 วันหลังการทบทวนล่าสุด"
     },
     {
       "en": "Escalation at 14 and 21 days",
@@ -40,7 +40,13 @@
       "th": "เจ้าของอัปเดตรายละเอียดและรูปเอง"
     }
   ],
-  "tech": ["SQL"],
+  "tech": ["Next.js", "React", "TypeScript", "SQL Server"],
+  "captions": {
+    "01-overview.png": {
+      "en": "Spare Part Online automates spare-part imports, yearly owner reviews and manager escalation at 14 and 21 days.",
+      "th": "ภาพรวมระบบนำเข้าข้อมูลอะไหล่ ทบทวนประจำปีโดยเจ้าของ และส่งต่อให้ผู้จัดการเมื่อรอครบ 14 และ 21 วัน"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 29150,
     "label": {

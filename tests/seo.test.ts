@@ -18,7 +18,7 @@ it("lists locale-less paths for the shipped inventory", () => {
 it("produces self-canonical Thai and path-specific English fallback", () => {
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", origin + "/");
   const meta = buildPageMetadata({ lang: "th", path: "/about/", title: "เกี่ยวกับ" });
-  expect(meta.title).toBe("เกี่ยวกับ | Riw");
+  expect(meta.title).toBe("เกี่ยวกับ | Riw.CV");
   expect(meta.description).toContain("พอร์ตโฟลิโอ");
   expect(meta.alternates).toEqual({
     canonical: origin + "/th/about/",
@@ -31,7 +31,7 @@ it("produces self-canonical Thai and path-specific English fallback", () => {
 });
 it("uses the suffix alone on the home page and fails on a missing origin", () => {
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", origin);
-  expect(buildPageMetadata({ lang: "en", path: "/" }).title).toBe("Riw");
+  expect(buildPageMetadata({ lang: "en", path: "/" }).title).toBe("Riw.CV");
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", undefined);
   expect(() => buildPageMetadata({ lang: "en", path: "/" })).toThrow("NEXT_PUBLIC_SITE_URL");
 });

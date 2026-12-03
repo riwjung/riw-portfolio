@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project editor · Riw</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f5f4;color:#141b4d;font:16px/1.6 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:48px 20px}h1{font-size:clamp(32px,5vw,48px);margin:0}h2{font-size:22px;margin:0 0 12px}section{background:white;border:1px solid #dde0ee;border-radius:18px;padding:22px;margin:20px 0}label{display:grid;gap:5px;font-weight:600;margin:12px 0}textarea,select{width:100%;border:1px solid #b9beda;border-radius:8px;padding:10px;color:inherit;font:inherit}textarea{min-height:96px;resize:vertical}button{background:#2d3ba8;color:white;border:0;border-radius:22px;padding:10px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.55}.pair{display:grid;gap:14px}@media(min-width:640px){.pair{grid-template-columns:1fr 1fr}}p{color:#4b527e}output{display:block;margin:14px 0}fieldset{border:0;padding:0;margin:0}
+input[type=text]{width:100%;font:inherit;padding:8px;border:1px solid #b9beda;border-radius:8px}.toggle{display:flex;align-items:center;gap:8px}.asset{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}.asset img{width:72px;max-height:64px;object-fit:contain}
+</style>
+<main><h1>จัดการโปรเจกต์</h1>
+<p>เลือกโฟลเดอร์ riw-portfolio เพื่อแก้ไขข้อความและรูปบนเครื่อง</p>
+<button id="open" type="button">เลือกโฟลเดอร์</button>
+<output id="status" aria-live="polite"></output>
+<form hidden id="editor"><fieldset id="fields">
+<label>โปรเจกต์<select id="project"></select></label>
+<section><h2>ชื่อโปรเจกต์</h2><div class="pair" data-field="title"></div></section>
+<section><h2>Overview</h2><div class="pair" data-field="summary"></div></section>
+<section><h2>Use Case Diagram</h2><div class="pair" data-field="diagramDescription"></div>
+<label>เพิ่มหรือเปลี่ยนแผนภาพ (PNG, JPEG)<input type="file" id="diagram" accept="image/png,image/jpeg"></label><small id="currentDiagram"></small><label class="toggle"><input type="checkbox" id="removeDiagram"> เอาแผนภาพออกจากหน้าโปรเจกต์</label></section>
+<section><h2>Application</h2><div class="pair" data-field="solution"></div>
+</section>
+<section><h2>ปัญหาที่แก้</h2><div class="pair" data-field="problem"></div></section>
+<section><h2>รูปที่แสดงในโปรเจกต์</h2>
+<p>ยกเลิกการเลือกเพื่อซ่อนรูปจากหน้าโปรเจกต์ ไฟล์ต้นฉบับยังอยู่</p><div id="images"></div>
+<label>เพิ่มรูปโปรเจกต์ (PNG, JPEG)<input type="file" id="screens" multiple accept="image/png,image/jpeg"></label>
+<div id="pendingImages"></div></section>
+<section><h2>รูปปกโปรเจกต์</h2>
+<p>เลือกรูปเดิมหรือรูปที่เพิ่งเพิ่มด้านบน แล้วบันทึกเพื่อใช้กับโปรเจกต์นี้</p>
+<div class="pair">
+<label>รูปปกการ์ด (Thumbnail)<select id="thumbnailImage"></select></label>
+<label>รูปพื้นหลังหน้าโปรเจกต์ (Hero)<select id="heroImage"></select></label>
+</div>
+</section>
+<section><h2>หัวข้อที่แสดง</h2><div id="visibility"></div></section>
+<div id="custom"></div><button type="button" id="add">เพิ่มหัวข้อ</button>
+<button type="submit">บันทึกโปรเจกต์</button> <a id="preview" target="_blank" rel="noreferrer">ดูหน้าโปรเจกต์</a>
+</fieldset></form></main><script type="module" src="./editor.js"></script></html>

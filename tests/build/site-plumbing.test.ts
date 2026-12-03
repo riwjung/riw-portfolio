@@ -145,7 +145,9 @@ describe("complete static export", () => {
       .map(readOutText)
       .join("\n");
     const colors = {
-      bg: "#F5F6FB",
+      bg: "#F9F5F4",
+      "bg-mid": "#FCF9F8",
+      "bg-end": "#F5F6FB",
       surface: "#FFFFFF",
       panel: "#ECEEF8",
       line: "#DDE0EE",

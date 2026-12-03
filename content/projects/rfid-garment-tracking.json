@@ -44,7 +44,25 @@
       "th": "ลดการกรอกด้วยมือและความผิดพลาด"
     }
   ],
-  "tech": ["Web Serial API", "UHF RFID"],
+  "tech": ["React", "Vite", "JavaScript", "Tailwind CSS", "Web Serial API", "UHF RFID"],
+  "captions": {
+    "01-overview.png": {
+      "en": "UHF RFID connects batch garment scanning, group laundry requests and garment wash-cycle tracking.",
+      "th": "ภาพรวมระบบ UHF RFID ที่เชื่อมการสแกนชุด ESD หลายตัวพร้อมกัน การส่งซักแบบกลุ่ม และการติดตามรอบการใช้งานของชุด"
+    },
+    "02-rfid-box-design.jpg": {
+      "en": "Design of the RFID box with an integrated UHF antenna",
+      "th": "แบบกล่อง RFID ที่ติดตั้งเสาอากาศ UHF ไว้ในตัว"
+    },
+    "03-uhf-reader.jpg": {
+      "en": "UHF RFID reader used for batch scanning",
+      "th": "เครื่องอ่าน UHF RFID ที่ใช้สแกนทีละหลายตัว"
+    },
+    "04-batch-scan-summary.jpg": {
+      "en": "Batch scan summary after scanning garments",
+      "th": "หน้าสรุปผลหลังสแกนชุดแบบกลุ่ม"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 748910,
     "label": {
@@ -53,5 +71,9 @@
     }
   },
   "links": [],
-  "sourceItems": [1, 11]
+  "sourceItems": [1, 11],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "thumbnailImage": "02-rfid-box-design.jpg"
 }

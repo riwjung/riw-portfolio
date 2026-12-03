@@ -48,7 +48,42 @@
       "th": "จำกัดสิทธิ์ให้เฉพาะแอดมินของลูกค้าแต่ละราย"
     }
   ],
-  "tech": [],
+  "tech": ["Next.js", "React", "TypeScript", "Ant Design", ".NET 8", "SQL Server"],
+  "captions": {
+    "01-overview.png": {
+      "en": "From SAP routing import to controlled process flow authoring and locked releases.",
+      "th": "ภาพรวมการนำเข้าเส้นทางผลิตจาก SAP เพื่อสร้าง Process Flow และควบคุมฉบับที่ประกาศใช้"
+    },
+    "02-projects.png": {
+      "en": "A synthetic project groups demo products and shows the status of their documents.",
+      "th": "จัดกลุ่มสินค้าตัวอย่างในโครงการ พร้อมดูสถานะเอกสารของแต่ละสินค้า"
+    },
+    "03-sap-routing.png": {
+      "en": "Select operations from a mock SAP routing to start a process flow.",
+      "th": "เลือกขั้นตอนจากเส้นทางผลิต SAP จำลองมาเป็นจุดเริ่มต้นของ Process Flow"
+    },
+    "04-process-editor.png": {
+      "en": "Author process steps and supporting sub-processes in one structured editor.",
+      "th": "สร้างและจัดลำดับขั้นตอนหลักกับขั้นตอนย่อย พร้อมคำอธิบายในหน้าจอเดียว"
+    },
+    "05-reject-routes.png": {
+      "en": "Model two rework rounds with re-inspection, pass paths and a scrap endpoint.",
+      "th": "ออกแบบเส้นทางแก้ไขงานสองรอบ พร้อมจุดตรวจซ้ำ ทางกลับเข้ากระบวนการ และจุดคัดทิ้ง"
+    },
+    "06-revision-history.png": {
+      "en": "Track released revisions with read-only content, release dates and a demo releaser.",
+      "th": "ดูประวัติฉบับที่ประกาศใช้ วันประกาศ และผู้ประกาศจำลอง โดยฉบับที่ Release แล้วจะถูกล็อก"
+    }
+  },
+  "videos": {
+    "01-platform-preview.mp4": {
+      "caption": {
+        "en": "Short walkthrough linking Process Flow authoring, PFMEA scoring and Control Plan inspection methods (silent preview using synthetic data).",
+        "th": "วิดีโอตัวอย่างแบบย่อ แสดงความเชื่อมโยงระหว่าง Process Flow, PFMEA และ Control Plan (ไม่มีเสียง ใช้ข้อมูลจำลอง)"
+      },
+      "muted": true
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 5600000,
     "label": {
@@ -57,5 +92,9 @@
     }
   },
   "links": [],
-  "sourceItems": [19]
+  "sourceItems": [19],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "heroImage": "upload-e6dd9d20-d4bd-4b21-b3d7-50a204bb84e1.jpg"
 }

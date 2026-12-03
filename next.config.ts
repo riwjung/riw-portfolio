@@ -5,6 +5,7 @@ getSiteUrl();
 
 const nextConfig: NextConfig = {
   output: "export",
+  compiler: { styledComponents: true },
   trailingSlash: true,
   images: { unoptimized: true },
   experimental: { globalNotFound: true },
