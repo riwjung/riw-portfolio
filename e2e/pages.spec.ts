@@ -43,10 +43,39 @@ for (const lang of ["en", "th"]) {
 }
 
 test("axe has no serious or critical violations on a work case study", async ({ page }) => {
-  await page.goto("/th/projects/document-creation/");
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  const result = await new AxeBuilder({ page }).analyze();
-  expect(
-    result.violations.filter((v) => v.impact === "serious" || v.impact === "critical"),
-  ).toEqual([]);
+  for (const url of [
+    "/th/projects/document-creation/",
+    "/en/projects/manufacturing-tools-improvements/",
+  ]) {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(
+      result.violations.filter((v) => v.impact === "serious" || v.impact === "critical"),
+      url,
+    ).toEqual([]);
+  }
+});
+
+test("video walkthroughs render cleanly with lightweight served assets", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/th/projects/manufacturing-tools-improvements/");
+  const video = page.locator("video");
+  await expect(video).toHaveCount(1);
+  await expect(video).toHaveAttribute("preload", "none");
+  const src = await video.locator("source").getAttribute("src");
+  expect(src).toMatch(/^\/videos\/projects\/manufacturing-tools-improvements\/.+\.mp4$/);
+  const mediaResponse = await request.get(src ?? "");
+  expect(mediaResponse.status()).toBe(200);
+  const trackSrc = await video.locator("track[kind='captions']").first().getAttribute("src");
+  expect(trackSrc).toMatch(/\.vtt$/);
+  const trackResponse = await request.get(trackSrc ?? "");
+  expect(trackResponse.status()).toBe(200);
+
+  await page.goto("/en/projects/document-creation/");
+  await expect(page.locator("video")).toHaveAttribute("preload", "none");
+  const previewSrc = await page.locator("video source").getAttribute("src");
+  expect((await request.get(previewSrc ?? "")).status()).toBe(200);
 });

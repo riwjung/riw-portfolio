@@ -37,6 +37,16 @@
     }
   ],
   "tech": [],
+  "captions": {
+    "01-rock-poster.jpg": {
+      "en": "Rock-themed poster for the 2026 company party e-coupon",
+      "th": "โปสเตอร์ธีมร็อกของ e-coupon งานปาร์ตี้บริษัทปี 2026"
+    },
+    "02-lanna-signin.jpg": {
+      "en": "Lanna-themed shop sign-in for the Songkran e-coupon",
+      "th": "หน้าเข้าสู่ระบบร้านค้าธีมล้านนาของ e-coupon งานสงกรานต์"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 60000,
     "label": {
@@ -45,5 +55,8 @@
     }
   },
   "links": [],
-  "sourceItems": [6, 18]
+  "sourceItems": [6, 18],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": []
 }

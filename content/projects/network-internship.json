@@ -49,5 +49,8 @@
     }
   },
   "links": [],
-  "sourceItems": []
+  "sourceItems": [],
+  "hiddenImages": [],
+  "hiddenSections": ["diagram"],
+  "customSections": []
 }

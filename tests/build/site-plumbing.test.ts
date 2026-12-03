@@ -14,6 +14,10 @@ const pages = LOCALES.flatMap((lang) =>
 );
 const profile = loadProfile();
 const footerLinks = new Set([profile.contacts.linkedin, profile.contacts.github]);
+const socialLinks = new Set([
+  ...footerLinks,
+  `https://line.me/ti/p/~${encodeURIComponent(profile.contacts.line)}`,
+]);
 const projectLinks = new Map(
   loadProjects().map(({ slug, links }) => [slug, new Set(links.map(({ url }) => url))]),
 );
@@ -76,11 +80,13 @@ describe("complete static export", () => {
           const url = new URL(raw, `${origin}/${file}`);
           if (url.origin === origin) continue;
           const slug = /^(?:en|th)\/projects\/([^/]+)\/index\.html$/.exec(file)?.[1];
-          const allowed = element.closest("footer, main #contact")
-            ? footerLinks.has(url.href)
-            : slug !== undefined &&
-              element.closest("main") !== null &&
-              projectLinks.get(slug)?.has(url.href);
+          const allowed = element.closest("nav.social-rail")
+            ? socialLinks.has(url.href)
+            : element.closest("footer, main #contact")
+              ? footerLinks.has(url.href)
+              : slug !== undefined &&
+                element.closest("main") !== null &&
+                projectLinks.get(slug)?.has(url.href);
           if (
             element.tagName !== "A" ||
             !allowed ||
@@ -145,7 +151,9 @@ describe("complete static export", () => {
       .map(readOutText)
       .join("\n");
     const colors = {
-      bg: "#F5F6FB",
+      bg: "#F9F5F4",
+      "bg-mid": "#FCF9F8",
+      "bg-end": "#F5F6FB",
       surface: "#FFFFFF",
       panel: "#ECEEF8",
       line: "#DDE0EE",

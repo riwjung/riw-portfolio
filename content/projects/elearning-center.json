@@ -45,6 +45,12 @@
     }
   ],
   "tech": [],
+  "captions": {
+    "01-welcome.jpg": {
+      "en": "Welcome page of the E-Learning Center",
+      "th": "หน้าต้อนรับของ E-Learning Center"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 23164,
     "label": {
@@ -53,5 +59,10 @@
     }
   },
   "links": [],
-  "sourceItems": [12, 13]
+  "sourceItems": [12, 13],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "thumbnailImage": "upload-89113805-be70-4bcd-9616-82608b4f4c45.png",
+  "heroImage": "upload-89113805-be70-4bcd-9616-82608b4f4c45.png"
 }

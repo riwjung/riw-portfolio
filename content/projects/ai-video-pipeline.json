@@ -10,24 +10,95 @@
   "highlight": true,
   "order": 6,
   "summary": {
-    "en": "Video generation driven by Claude through MCP servers, with Blender and Higgsfield. Full details are coming soon.",
-    "th": "ระบบสร้างวิดีโอที่ Claude สั่งงาน Blender และ Higgsfield ผ่าน MCP server รายละเอียดเต็มจะตามมาเร็ว ๆ นี้"
+    "en": "An AI-assisted short-video workflow that combines story planning, editable 3D scenes, reference-driven video generation, narration, Thai captions and compositing, with human review between production stages.",
+    "th": "กระบวนการผลิตวิดีโอสั้นด้วย AI ตั้งแต่วางเรื่องและช็อต สร้างฉากและตัวละคร 3D หรือสร้างคลิปจากภาพอ้างอิง ไปจนถึงเสียงพากย์ ซับไทย การขยับปาก และตัดต่อ โดยตรวจผลในแต่ละขั้นก่อนส่งออก"
   },
   "problem": {
-    "en": "Details coming soon.",
-    "th": "รายละเอียดจะตามมาเร็ว ๆ นี้"
+    "en": "Producing multi-shot short videos requires keeping characters, visuals, voiceover and pacing consistent across cuts while still allowing targeted edits at any stage.",
+    "th": "การทำวิดีโอหลายช็อตต้องรักษาความต่อเนื่องของตัวละคร ภาพ เสียง และจังหวะเรื่อง พร้อมแก้ไขงานเฉพาะส่วนได้"
   },
   "solution": {
-    "en": "Claude drives Blender and Higgsfield through MCP servers to produce video.",
-    "th": "Claude สั่งงาน Blender และ Higgsfield ผ่าน MCP server เพื่อสร้างวิดีโอ"
+    "en": "Claude and Codex assist with planning and reusable production tools. MCP connectors and local Python scripts drive Blender scenes and generative-video workflows (Higgsfield or Gemini / Veo), while HyperFrames / GSAP, Rhubarb and FFmpeg assemble overlays, mouth cues, Thai captions and final audio-balanced exports.",
+    "th": "ใช้ Claude และ Codex ช่วยวางแผนและพัฒนาเครื่องมือ เชื่อมงานผ่าน MCP และสคริปต์ในเครื่อง ใช้ Blender สำหรับฉาก กล้อง และแอนิเมชัน เลือก Higgsfield หรือเส้นทาง Gemini ตามลักษณะงาน แล้วประกอบเสียง ซับไทย และ overlay ด้วย HyperFrames / GSAP, Rhubarb และ FFmpeg"
   },
-  "features": [],
-  "tech": ["Claude", "MCP", "Blender", "Higgsfield"],
+  "features": [
+    {
+      "en": "Story planning and shot lists assisted by Claude and Codex",
+      "th": "วางแผนเรื่องและรายการช็อตด้วย Claude และ Codex"
+    },
+    {
+      "en": "Editable 3D scenes, camera moves and rigged characters in Blender",
+      "th": "ฉาก 3D การคุมกล้อง และตัวละครที่มี rig แก้ไขต่อได้ใน Blender"
+    },
+    {
+      "en": "Reference-driven generative video routes via Higgsfield and Gemini / Veo",
+      "th": "สร้างคลิปจากภาพอ้างอิงผ่าน Higgsfield และเส้นทาง Gemini / Veo"
+    },
+    {
+      "en": "Timed Thai captions, Rhubarb mouth cues and HyperFrames overlays",
+      "th": "ประกอบซับไทยตรงจังหวะ รูปปากจาก Rhubarb และกราฟิกซ้อนด้วย HyperFrames"
+    },
+    {
+      "en": "FFmpeg finishing checks with human review between stages",
+      "th": "ตรวจระดับเสียงและส่งออกด้วย FFmpeg พร้อมคนตรวจสอบทุกขั้นตอน"
+    }
+  ],
+  "tech": [
+    "Claude",
+    "Codex",
+    "MCP",
+    "Blender",
+    "Python",
+    "Higgsfield",
+    "Gemini",
+    "HyperFrames",
+    "GSAP",
+    "Rhubarb",
+    "FFmpeg"
+  ],
+  "captions": {
+    "01-overview.png": {
+      "en": "An AI-assisted workflow connects story planning, 3D and generated visuals, narration, captions and editing.",
+      "th": "ภาพรวมการทำวิดีโอ ตั้งแต่วางเรื่อง สร้างภาพและฉาก ไปจนถึงเสียง ซับ และตัดต่อ"
+    },
+    "02-planning-and-orchestration.png": {
+      "en": "The workflow uses both MCP-based tooling and local scripts, with a separate Gemini production route.",
+      "th": "วางเรื่องและเลือกเส้นทางผลิตตามงาน ทั้ง MCP สคริปต์ในเครื่อง และ Gemini"
+    },
+    "03-blender-scene-to-film.png": {
+      "en": "An editable Blender scene becomes a rendered and composited short-video shot.",
+      "th": "ฉาก Blender ที่แก้ไขต่อได้ เทียบกับเฟรมในวิดีโอที่เรนเดอร์และประกอบเสร็จแล้ว"
+    },
+    "04-character-rigging.png": {
+      "en": "Turnaround and motion proofs show the reusable character workflow in Blender.",
+      "th": "ตรวจโมเดลรอบตัวและทดสอบ rig ก่อนนำตัวละครกลับมาใช้ในฉากต่าง ๆ"
+    },
+    "05-reference-driven-generation.png": {
+      "en": "The custom Gemini workflow pairs shot references with reviewable video generation.",
+      "th": "ใช้ Video Studio จัดงานภาพตั้งต้นและคลิป Gemini พร้อมตรวจผลก่อนนำไปตัดต่อ"
+    },
+    "06-voice-captions-and-lipsync.png": {
+      "en": "Narration timing drives Thai captions and a mouth-shape overlay in the finished video.",
+      "th": "ใช้จังหวะเสียงพากย์จัดซับไทยและขยับปากตัวละคร แล้วประกอบเข้ากับภาพวิดีโอ"
+    },
+    "07-editing-and-quality-review.png": {
+      "en": "The saved timeline coordinates narration, shots and finishing checks before export.",
+      "th": "ใช้ timeline จริงจัดจังหวะช็อตและเสียง พร้อมตรวจซับ ระดับเสียง และไฟล์ส่งออก"
+    },
+    "08-finished-video-gallery.png": {
+      "en": "Completed edits demonstrate 3D animation, generative video and illustrated motion design.",
+      "th": "ตัวอย่างเฟรมผลงานสำเร็จ ทั้งแอนิเมชัน 3D วิดีโอจาก AI และงานภาพประกอบเคลื่อนไหว"
+    },
+    "09-hybrid-production-comparison.png": {
+      "en": "The archived comparison places Blender previs beside the finished hybrid sequence.",
+      "th": "ภาพเปรียบเทียบจากงานเดิมแสดงบทบาทของ Blender previs ในกระบวนการผลิตแบบผสม"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": null,
     "label": {
-      "en": "Personal project · details coming soon",
-      "th": "งานส่วนตัว · รายละเอียดตามมาเร็ว ๆ นี้"
+      "en": "Personal project · multi-route short-video workflow",
+      "th": "งานส่วนตัว · เวิร์กโฟลว์ผลิตวิดีโอสั้นหลายเส้นทาง"
     }
   },
   "links": [],

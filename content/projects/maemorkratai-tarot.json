@@ -27,11 +27,65 @@
       "th": "เปิดไพ่เพื่ออ่านคำทำนายประจำวัน"
     },
     {
-      "en": "Draw cards for the past, present and future, then use a fourth card to explore the future in more detail.",
-      "th": "เปิดไพ่สำหรับอดีต ปัจจุบัน และอนาคต แล้วใช้ไพ่ใบที่สี่ขยายคำทำนายอนาคต"
+      "en": "Draw cards for past, present and future readings and browse the 78-card tarot library.",
+      "th": "เปิดไพ่สำหรับอดีต ปัจจุบัน และอนาคต พร้อมเลือกชมคลังไพ่ทาโรต์ทั้ง 78 ใบ"
     }
   ],
   "tech": ["Next.js 16", "Cloudflare Workers", "Rust", "axum", "Cloudflare D1", "OpenAPI"],
+  "captions": {
+    "01-overview.png": {
+      "en": "Overview of the live tarot features and the architecture supplied in the project brief.",
+      "th": "ภาพรวมฟีเจอร์หน้าเว็บและสถาปัตยกรรมที่ระบุในบรีฟ"
+    },
+    "02-home.png": {
+      "en": "The moonlit landing page introduces the daily tarot experience.",
+      "th": "หน้าแรกต้อนรับผู้ใช้เข้าสู่ห้องไพ่ใต้แสงจันทร์"
+    },
+    "03-daily-reading.png": {
+      "en": "A daily card is revealed with a short reading.",
+      "th": "ผลเปิดไพ่รายวันพร้อมคำอ่านสั้น ๆ"
+    },
+    "04-daily-details.png": {
+      "en": "A daily reading presents an overview, work, finances and reflective guidance.",
+      "th": "คำอ่านรายวันแยกภาพรวม การงาน การเงิน และข้อความจากแม่หมอ"
+    },
+    "05-tarot-deck.png": {
+      "en": "The card library lets visitors browse the illustrated tarot deck.",
+      "th": "สำรับไพ่สำหรับเลือกชมภาพและอ่านความหมายแต่ละใบ"
+    },
+    "06-card-library-detail.png": {
+      "en": "A library card opens its detailed daily meanings.",
+      "th": "รายละเอียดไพ่จากสำรับพร้อมความหมายรายวัน"
+    },
+    "07-about.png": {
+      "en": "The about section explains the purpose and limitations of the readings.",
+      "th": "เรื่องราวของสำรับและขอบเขตการใช้คำอ่าน"
+    },
+    "08-reading-topics.png": {
+      "en": "Visitors choose a topic before starting a three-card reading.",
+      "th": "เลือกเรื่องที่อยากมองให้ชัดก่อนเปิดไพ่สามใบ"
+    },
+    "09-reading-question.png": {
+      "en": "The question step offers situation choices and suggested prompts.",
+      "th": "เลือกสถานการณ์และตั้งคำถามก่อนเริ่มสับไพ่"
+    },
+    "10-shuffling.png": {
+      "en": "An animated deck invites the visitor to stop shuffling.",
+      "th": "แอนิเมชันสับไพ่ให้ผู้ใช้หยุดเมื่อพร้อม"
+    },
+    "11-card-selection.png": {
+      "en": "Cards are selected for the past, present and future positions.",
+      "th": "เลือกไพ่ลงตำแหน่งอดีต ปัจจุบัน และอนาคต"
+    },
+    "12-three-cards.png": {
+      "en": "The three revealed cards lead to a demonstration reading.",
+      "th": "ไพ่สามใบที่เปิดแล้วพร้อมเข้าสู่คำอ่านแบบสาธิต"
+    },
+    "13-spread-reading.png": {
+      "en": "The demo combines individual card meanings with a reflective summary.",
+      "th": "คำอ่านทดลองแสดงความหมายรายใบและภาพรวมสามช่วงเวลา"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": null,
     "label": {
@@ -48,5 +102,10 @@
       "url": "https://mmk-frontend-client.maemorkratai.workers.dev/reading/"
     }
   ],
-  "sourceItems": []
+  "sourceItems": [],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "thumbnailImage": "upload-47e96c33-dfd0-4f47-84ab-52aabb3ae25f.jpg",
+  "heroImage": "05-tarot-deck.png"
 }

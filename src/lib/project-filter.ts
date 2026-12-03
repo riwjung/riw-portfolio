@@ -3,7 +3,10 @@ import type { Project } from "./schema";
 export type Category = Project["category"];
 export type Kind = Project["kind"];
 
+export type CardImage = { src: string; width: number; height: number };
+
 export type ProjectCardData = {
+  image: CardImage | null;
   slug: string;
   href: string;
   title: string;

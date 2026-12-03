@@ -19,8 +19,8 @@
     "th": "งาน X-Ray ของทีม FA ทั้งการอบรมต่ออายุ film badge แบบฟอร์มราชการ และข้อมูลเครื่อง กระจายอยู่หลายที่และต้องทำด้วยมือ"
   },
   "solution": {
-    "en": "One portal covers four systems: X-ray inspection re-certification e-learning, an OSL film badge system with request, acknowledgement and admin parts plus email reminders, auto-filled government forms for X-ray staff, and an X-ray machine database. The team edits its own landing page, article and activity cards, and knowledge and regulation PDFs.",
-    "th": "พอร์ทัลเดียวครอบคลุม 4 ระบบ ได้แก่ e-learning ต่ออายุการตรวจ X-Ray ระบบ OSL film badge ที่มีส่วนขอ ส่วนรับทราบผล และส่วนแอดมิน พร้อมอีเมลแจ้งเตือน แบบฟอร์มราชการที่กรอกให้อัตโนมัติ และฐานข้อมูลเครื่อง X-Ray ทีมแก้ไขหน้าแรก การ์ดบทความและกิจกรรม และไฟล์ PDF ความรู้และกฎหมายได้เอง"
+    "en": "One Next.js portal organized around four X-ray areas: re-certification e-learning links, OSL film badge draft modules, machine database management by site (photos, maintenance dates, inspection records and survey-meter files), and a self-service landing page for articles, activity cards and categorized regulation PDFs, with exam-result tables pulled from reporting APIs.",
+    "th": "พอร์ทัล Next.js เดียวที่รวมงาน X-Ray 4 ด้าน ได้แก่ การเชื่อมโยง e-learning ต่ออายุ ส่วนร่างระบบขอ OSL film badge ฐานข้อมูลเครื่อง X-Ray แยกตาม site (รูปถ่าย วันบำรุงรักษา/ตรวจรังสี และเอกสารมิเตอร์) พร้อมหน้าแรกที่ทีมแก้ไขการ์ดบทความและเอกสารกฎหมาย PDF ได้เอง รวมถึงตารางผลสอบจาก reporting API"
   },
   "features": [
     {
@@ -32,8 +32,8 @@
       "th": "รายการเครื่องแยกตาม site พร้อมรูป รายละเอียด และอัปโหลดไฟล์"
     },
     {
-      "en": "OSL film badge requests with email reminders",
-      "th": "ขอ OSL film badge พร้อมอีเมลแจ้งเตือน"
+      "en": "OSL film badge module and government-form portal structure",
+      "th": "โครงสร้างโมดูล OSL film badge และแบบฟอร์มราชการ"
     },
     {
       "en": "Training records pulled from exam results",
@@ -44,7 +44,17 @@
       "th": "เอกสารกฎหมายจัดกลุ่มตามหมวด"
     }
   ],
-  "tech": [],
+  "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Ant Design", "SQL Server"],
+  "captions": {
+    "01-overview.png": {
+      "en": "Overview of the X-Ray Centralization Portal, its four connected systems and estimated annual impact.",
+      "th": "ภาพรวมพอร์ทัลงาน X-Ray ที่เชื่อมสี่ระบบไว้ด้วยกัน พร้อมมูลค่าประโยชน์ต่อปีโดยประมาณ"
+    },
+    "02-portal-modules.jpg": {
+      "en": "The four parts of the X-Ray Centralization portal",
+      "th": "4 ส่วนของพอร์ทัลรวมงาน X-Ray"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 17975,
     "label": {
@@ -53,5 +63,9 @@
     }
   },
   "links": [],
-  "sourceItems": [7, 15, 17, 21]
+  "sourceItems": [7, 15, 17, 21],
+  "hiddenImages": [],
+  "hiddenSections": [],
+  "customSections": [],
+  "thumbnailImage": "02-portal-modules.jpg"
 }

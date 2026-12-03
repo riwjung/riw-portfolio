@@ -14,6 +14,11 @@
       "en": "Chiang Mai University",
       "th": "มหาวิทยาลัยเชียงใหม่"
     },
+    "logo": {
+      "src": "/images/education/cmu.png",
+      "width": 192,
+      "height": 192
+    },
     "featured": true
   },
   {
@@ -30,6 +35,11 @@
     "school": {
       "en": "Chiang Mai University · International Program",
       "th": "มหาวิทยาลัยเชียงใหม่ · หลักสูตรนานาชาติ"
+    },
+    "logo": {
+      "src": "/images/education/cmu.png",
+      "width": 192,
+      "height": 192
     },
     "featured": true
   },
@@ -48,6 +58,11 @@
       "en": "Spackenkill High School, New York, USA",
       "th": "Spackenkill High School นิวยอร์ก สหรัฐอเมริกา"
     },
+    "logo": {
+      "src": "/images/education/spackenkill.png",
+      "width": 208,
+      "height": 201
+    },
     "featured": true
   },
   {
@@ -65,6 +80,11 @@
       "en": "Wichai Wittaya",
       "th": "โรงเรียนวิชัยวิทยา"
     },
+    "logo": {
+      "src": "/images/education/wichai-wittaya.png",
+      "width": 505,
+      "height": 204
+    },
     "featured": false
   },
   {
@@ -81,6 +101,11 @@
     "school": {
       "en": "Ambassador Bilingual School (ABS)",
       "th": "Ambassador Bilingual School (ABS)"
+    },
+    "logo": {
+      "src": "/images/education/abs.png",
+      "width": 254,
+      "height": 254
     },
     "featured": false
   }

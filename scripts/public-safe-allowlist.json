@@ -1,5 +1,10 @@
-{
-  "hosts": ["www.linkedin.com", "github.com", "mmk-frontend-client.maemorkratai.workers.dev"],
+﻿{
+  "hosts": [
+    "line.me",
+    "www.linkedin.com",
+    "github.com",
+    "mmk-frontend-client.maemorkratai.workers.dev"
+  ],
   "emails": ["sawettachatsuthum@gmail.com"],
   "xmlNamespaceHosts": ["www.w3.org"]
 }

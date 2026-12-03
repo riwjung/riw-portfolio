@@ -21,7 +21,7 @@ export default async function Projects({ params }: LocalePageProps) {
   const dict = getDictionary(lang);
   const cards = loadProjects().map((project) => toCard(project, lang, dict));
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-14 md:py-20">
+    <div className="projects-page mx-auto flex max-w-6xl flex-col gap-10 px-5 py-14 md:py-20">
       <div className="flex max-w-3xl flex-col gap-4">
         <h1 className="font-display text-[clamp(40px,5vw,64px)] leading-[1.05] font-bold">
           {dict["page.projects"]}

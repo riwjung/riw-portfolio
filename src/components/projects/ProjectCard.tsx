@@ -1,18 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CategoryIcon } from "@/components/projects/CategoryIcon";
+import { ZoomImage } from "@/components/projects/ZoomImage";
 import type { ProjectCardData } from "@/lib/project-filter";
 
 export function ProjectCard({ card, level }: { card: ProjectCardData; level: 2 | 3 }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition hover:-translate-y-1 hover:border-orange motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <div className="relative grid h-40 place-items-center bg-panel bg-[radial-gradient(var(--color-dot)_1.2px,transparent_1.2px)] bg-size-[18px_18px]">
-        <CategoryIcon category={card.category} />
-        <span className="absolute top-3.5 left-3.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold">
+    <article className="group/media relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition hover:-translate-y-1 hover:border-orange motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <div className="project-media relative grid h-44 place-items-center overflow-hidden bg-panel bg-[radial-gradient(var(--color-dot)_1.2px,transparent_1.2px)] bg-size-[18px_18px]">
+        {card.image && level === 3 ? (
+          <Image
+            src={card.image.src}
+            alt=""
+            width={card.image.width}
+            height={card.image.height}
+            sizes="(min-width: 1152px) 360px, (min-width: 768px) 50vw, 100vw"
+            className="size-full object-cover object-top motion-safe:transition-transform motion-safe:duration-300 [@media(hover:hover)]:motion-safe:group-hover/media:scale-110"
+          />
+        ) : card.image ? (
+          <ZoomImage
+            lang={card.href.startsWith("/th/") ? "th" : "en"}
+            cover
+            src={card.image.src}
+            alt={card.title}
+            width={card.image.width}
+            height={card.image.height}
+            sizes="(min-width: 1152px) 360px, (min-width: 768px) 50vw, 100vw"
+            className="size-full object-cover object-top"
+          />
+        ) : (
+          <CategoryIcon category={card.category} />
+        )}
+        <span className="pointer-events-none absolute z-10 top-3.5 left-3.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold">
           {card.categoryLabel}
         </span>
         {card.kindLabel ? (
-          <span className="absolute top-3.5 right-3.5 rounded-full bg-band px-2.5 py-0.5 text-xs font-semibold text-surface">
+          <span className="pointer-events-none absolute z-10 top-3.5 right-3.5 rounded-full bg-band px-2.5 py-0.5 text-xs font-semibold text-surface">
             {card.kindLabel}
           </span>
         ) : null}

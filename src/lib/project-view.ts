@@ -1,6 +1,8 @@
+import { listProjectImages } from "./content";
 import type { Dictionary, Locale } from "./i18n";
 import { localePath } from "./i18n";
 import {
+  type CardImage,
   type Category,
   type Kind,
   matches,
@@ -46,6 +48,14 @@ export function kindLabel(kind: Kind, dict: Dictionary): string | null {
   return kind === "work" ? null : dict[`kind.${kind}`];
 }
 
+function cardImage(project: Project): CardImage | null {
+  const images = listProjectImages(project.slug).filter(
+    ({ file }) => !project.hiddenImages?.includes(file),
+  );
+  const first = images.find(({ file }) => file === project.thumbnailImage) ?? images[0];
+  return first ? { src: first.src, width: first.width, height: first.height } : null;
+}
+
 export function toCard(project: Project, lang: Locale, dict: Dictionary): ProjectCardData {
   const meta = [
     project.period ? periodText(project.period, lang, dict) : null,
@@ -53,6 +63,7 @@ export function toCard(project: Project, lang: Locale, dict: Dictionary): Projec
   ].filter(Boolean);
   return {
     slug: project.slug,
+    image: cardImage(project),
     href: localePath(lang, `/projects/${project.slug}/`),
     title: project.title[lang],
     summary: project.summary[lang],

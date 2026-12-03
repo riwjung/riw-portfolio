@@ -37,6 +37,12 @@
     }
   ],
   "tech": ["Valor BI", "SQL"],
+  "captions": {
+    "01.jpg": {
+      "en": "Sign-in page of the Q-Report system",
+      "th": "หน้าเข้าสู่ระบบของ Q-Report"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": 149278,
     "label": {
@@ -45,5 +51,8 @@
     }
   },
   "links": [],
-  "sourceItems": [10]
+  "sourceItems": [10],
+  "hiddenImages": ["01.jpg"],
+  "hiddenSections": [],
+  "customSections": []
 }

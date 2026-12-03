@@ -2,7 +2,9 @@
 
 @theme static {
   --color-*: initial;
-  --color-bg: #f5f6fb;
+  --color-bg: #f9f5f4;
+  --color-bg-mid: #fcf9f8;
+  --color-bg-end: #f5f6fb;
   --color-surface: #ffffff;
   --color-panel: #eceef8;
   --color-line: #dde0ee;
@@ -26,6 +28,218 @@
 @layer base {
   body {
     background-color: var(--color-bg);
+    background-image: linear-gradient(
+      180deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 35%,
+      var(--color-bg-mid) 65%,
+      var(--color-bg-end) 100%
+    );
     color: var(--color-text);
+  }
+}
+
+@media (max-width: 79.99rem) {
+  .social-rail {
+    top: auto;
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    flex-direction: row;
+    translate: none;
+  }
+  body:has(.social-rail) {
+    padding-bottom: 4rem;
+  }
+}
+
+.contact-glass {
+  isolation: isolate;
+  background: linear-gradient(
+    120deg,
+    var(--color-band) 8%,
+    var(--color-indigo) 74%,
+    var(--color-orange-text)
+  );
+  box-shadow: var(--shadow-badge);
+}
+.contact-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 32%, transparent);
+  border-radius: 24px 8rem 24px 24px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-surface) 14%, transparent),
+    transparent 65%
+  );
+}
+.contact-orbit {
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--color-surface);
+  background: var(--color-orange-text);
+  box-shadow:
+    0 0 0 12px color-mix(in srgb, var(--color-band-accent) 28%, transparent),
+    0 0 0 25px color-mix(in srgb, var(--color-band-accent) 17%, transparent),
+    0 0 0 41px color-mix(in srgb, var(--color-surface) 10%, transparent);
+}
+.contact-glass > div {
+  z-index: 1;
+}
+.contact-glass > div:first-of-type {
+  padding-right: 3.5rem;
+}
+.projects-page button {
+  position: relative;
+  overflow: hidden;
+}
+.projects-page .project-media:has(img) {
+  background: linear-gradient(
+    100deg,
+    var(--color-panel) 25%,
+    var(--color-bg-end) 45%,
+    var(--color-panel) 65%
+  );
+  background-size: 220% 100%;
+}
+@keyframes project-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+@keyframes project-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes project-depth {
+  from {
+    transform: scale(1.09) translateY(-3%);
+  }
+  to {
+    transform: scale(1.09) translateY(3%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projects-page li {
+    animation: project-enter 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .projects-page .project-media:has(img) {
+    animation: project-shimmer 1.3s linear 4;
+  }
+  .projects-page button::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: -80%;
+    background: radial-gradient(circle, currentColor 0 25%, transparent 26%);
+    opacity: 0;
+    transform: scale(1);
+    transition:
+      transform 0.42s ease-out,
+      opacity 0.42s;
+  }
+  .projects-page button:active::after {
+    transform: scale(0.05);
+    opacity: 0.28;
+    transition: none;
+  }
+  @supports (animation-timeline: view()) {
+    .projects-page .project-media .zoom-trigger img {
+      animation: project-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+  @media (hover: hover) {
+    .contact-glass,
+    .contact-orbit {
+      transition: transform 0.35s ease;
+    }
+    .contact-glass:hover {
+      transform: perspective(1200px) rotateX(2deg) rotateY(-1deg);
+    }
+    .contact-glass:hover .contact-orbit {
+      transform: translate(-3px, -3px);
+    }
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .about-teaser {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .about-teaser > div {
+    display: contents;
+  }
+  .about-teaser .about-heading > div {
+    grid-row: 1;
+    justify-content: center;
+    text-align: center;
+  }
+  .about-teaser img {
+    grid-row: 2;
+  }
+  .about-teaser dl {
+    grid-row: 3;
+  }
+}
+
+.image-viewer:modal {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 3.75rem 1rem 1rem;
+  background: var(--color-band);
+}
+body:has(.image-viewer:modal) {
+  overflow: hidden;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zoom-trigger img {
+    transition: scale 250ms ease;
+  }
+  .zoom-trigger:hover img {
+    scale: 1.06;
+  }
+}
+
+.about-portrait {
+  border: 2px solid var(--color-surface);
+  box-shadow:
+    0 0 0 1px var(--color-line-strong),
+    0 8px 0 var(--color-panel),
+    var(--shadow-badge);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-portrait {
+    transition:
+      transform 350ms ease,
+      box-shadow 350ms ease;
+  }
+  .about-portrait:hover {
+    transform: perspective(600px) rotateX(9deg) rotateY(-13deg) translateY(-4px) scale(1.06);
+    box-shadow:
+      0 0 0 2px var(--color-orange),
+      4px 9px 0 var(--color-panel),
+      var(--shadow-badge);
   }
 }

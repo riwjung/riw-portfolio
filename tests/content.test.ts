@@ -3,11 +3,13 @@ import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import en from "../content/dictionaries/en.json";
 import th from "../content/dictionaries/th.json";
+import education from "../content/education.json";
 import profile from "../content/profile.json";
 import project from "../content/projects/maemorkratai-tarot.json";
 import {
   ContentError,
   loadDictionary,
+  loadEducation,
   loadProfile,
   loadProject,
   loadProjects,
@@ -79,6 +81,15 @@ it.each([
   fixture.write("profile.json", { ...profile, cv });
   expect(() => loadProfile(fixture.opts)).toThrow("profile.json: profile.cv:");
 });
+it("rejects unavailable education logos", () => {
+  fixture.write("education.json", [
+    {
+      ...education[0],
+      logo: { ...education[0].logo, src: "/images/education/missing.png" },
+    },
+  ]);
+  expect(() => loadEducation(fixture.opts)).toThrow("education.json: education.0.logo.src:");
+});
 it("rejects a key missing from Thai and an unexpected English key", () => {
   const { "nav.menu": removed, ...missing } = th;
   expect(removed).toBe("เมนู");
@@ -89,6 +100,7 @@ it("rejects a key missing from Thai and an unexpected English key", () => {
 });
 it("loads the shipped data through the same API", () => {
   expect(loadProfile()).toEqual(profile);
+  expect(loadEducation()).toEqual(education);
   expect(loadProjects()).toContainEqual(project);
   expect(loadProjects()).toHaveLength(readdirSync("content/projects").length);
   expect(getDictionary("th")).toEqual(th);

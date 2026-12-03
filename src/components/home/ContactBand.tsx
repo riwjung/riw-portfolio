@@ -1,9 +1,10 @@
+import { FaEnvelope, FaGithub, FaLine, FaLinkedin } from "react-icons/fa6";
 import { EmailButton } from "@/components/EmailButton";
 import type { Dictionary } from "@/lib/i18n";
 import type { Profile } from "@/lib/schema";
 
 const ghost =
-  "inline-flex min-h-12 items-center rounded-full border border-surface/40 px-5.5 font-semibold text-surface";
+  "inline-flex min-h-12 items-center gap-2 rounded-full border border-surface/40 px-5.5 font-semibold text-surface";
 
 export function ContactBand({
   dict,
@@ -14,11 +15,10 @@ export function ContactBand({
 }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="px-5 pb-26">
-      <div className="relative mx-auto flex max-w-[1136px] flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[28px] bg-band px-6 py-10 text-surface sm:px-14 sm:py-16">
-        <div
-          aria-hidden="true"
-          className="absolute -top-[70px] -right-[70px] size-60 rounded-full border-[30px] border-orange"
-        />
+      <div className="contact-glass relative mx-auto flex max-w-[1136px] flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[28px] bg-band px-6 py-10 text-surface sm:px-14 sm:py-16">
+        <span aria-hidden="true" className="contact-orbit">
+          <FaEnvelope />
+        </span>
         <div className="relative flex min-w-0 flex-[1_1_480px] flex-col gap-3.5">
           <p className="font-mono text-[13px] tracking-[0.08em] text-band-accent uppercase">
             {dict["home.contactEyebrow"]}
@@ -36,15 +36,18 @@ export function ContactBand({
             parts={contacts.email.split("@")}
             label={dict["contact.email"]}
             note={dict["footer.noscript"]}
-            className="inline-flex min-h-12 items-center rounded-full bg-orange px-5.5 font-semibold text-on-orange"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-orange px-5.5 font-semibold text-on-orange"
           />
           <a className={ghost} href={contacts.linkedin} target="_blank" rel="noopener noreferrer">
+            <FaLinkedin aria-hidden="true" />
             {dict["footer.linkedin"]}
           </a>
           <a className={ghost} href={contacts.github} target="_blank" rel="noopener noreferrer">
+            <FaGithub aria-hidden="true" />
             {dict["footer.github"]}
           </a>
-          <p className="inline-flex min-h-12 items-center rounded-full border border-surface/40 px-5.5 font-semibold">
+          <p className="inline-flex min-h-12 items-center gap-2 rounded-full border border-surface/40 px-5.5 font-semibold">
+            <FaLine aria-hidden="true" />
             {dict["footer.line"]}: {contacts.line}
           </p>
         </div>

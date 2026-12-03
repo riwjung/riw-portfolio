@@ -54,6 +54,11 @@ export const educationSchema = z.array(
     current: z.boolean(),
     degree: localizedStringSchema,
     school: localizedStringSchema,
+    logo: z.strictObject({
+      src: publicPath,
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    }),
     featured: z.boolean(),
   }),
 );
@@ -75,6 +80,8 @@ const period = z.string().refine((value) => {
   );
 }, "expected a month or a chronological month range");
 
+const projectImageName = z.string().regex(/^[^/\\]+\.(?:jpe?g|png)$/i);
+
 export const projectSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: localizedStringSchema,
@@ -85,10 +92,58 @@ export const projectSchema = z.strictObject({
   highlight: z.boolean(),
   order: z.number(),
   summary: localizedStringSchema,
+  hiddenSections: z
+    .array(
+      z.enum([
+        "overview",
+        "impact",
+        "diagram",
+        "application",
+        "gallery",
+        "videos",
+        "problem",
+        "features",
+        "tech",
+        "links",
+      ]),
+    )
+    .optional(),
+  thumbnailImage: projectImageName.optional(),
+  heroImage: projectImageName.optional(),
+  hiddenImages: z.array(projectImageName).optional(),
+  customSections: z
+    .array(
+      z.strictObject({
+        id: z.uuid(),
+        heading: localizedStringSchema,
+        body: localizedStringSchema,
+      }),
+    )
+    .optional(),
+  diagramImage: z
+    .string()
+    .regex(/^[a-f0-9-]+\.png$/)
+    .optional(),
+  diagramDescription: localizedStringSchema.optional(),
   problem: localizedStringSchema,
   solution: localizedStringSchema,
   features: z.array(localizedStringSchema),
   tech: z.array(text),
+  captions: z
+    .record(
+      z.string().regex(/^[^/\\]+\.(?:jpe?g|png)$/i, "expected an image file name"),
+      localizedStringSchema,
+    )
+    .optional(),
+  videos: z
+    .record(
+      z.string().regex(/^[^/\\]+\.mp4$/i, "expected an MP4 video file name"),
+      z.strictObject({
+        caption: localizedStringSchema,
+        muted: z.boolean().optional(),
+      }),
+    )
+    .optional(),
   impact: z.strictObject({
     costSavingThbPerYear: z.number().nullable(),
     label: localizedStringSchema,
@@ -169,4 +224,8 @@ export const dictionarySchema = z.strictObject({
   "meta.aboutDescription": text,
   "meta.projectsDescription": text,
   "period.present": text,
+  "case.gallery": text,
+  "case.screenshot": text,
+  "case.videos": text,
+  "case.video": text,
 });

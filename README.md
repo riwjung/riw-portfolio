@@ -43,5 +43,18 @@ npm run e2e:local  # build, then Playwright against out/ on port 4010
 | `check` | `biome check .`, `next typegen`, `tsc --noEmit`, then `scripts/check-public-safe.ts` |
 | `test` | Vitest, once |
 | `e2e:local` | Build, then Playwright against the local static build |
+| `images` | Removes metadata from the images in `public/images/projects/` |
 
 No script changes cloud state. Deploying is an owner step (`docs/deployment.md`).
+
+## Project images
+
+Each project has a folder `public/images/projects/{slug}/`. Every PNG or JPEG in it appears on the site, sorted by file name (`01.jpg`, `02.jpg`, ...). The first one is the project card picture; the case-study page shows them all. A project without images keeps its category icon.
+
+1. Copy the pictures into the project's folder. Only use screens without real data (D11): no names, employee numbers, emails, internal addresses, customer names or real records.
+2. Run `npm run images` to remove metadata, then `npm run check`.
+3. Optional: add a caption in the project JSON under `captions`, keyed by file name, for example `"captions": { "01.jpg": { "en": "...", "th": "..." } }`. Without one, the alt text is the project title and the image number.
+
+## Project videos
+
+Projects may include lightweight self-hosted MP4 walkthroughs under `public/videos/projects/{slug}/` (`01-short-name.mp4`, 720p H.264, `faststart`, stripped of metadata via FFmpeg `-map_metadata -1`, kept <= 2 MB) along with WebVTT caption tracks (`01-short-name.{en,th}.vtt`) for narrated videos. Add bilingual captions and an optional `muted` flag under `videos` in `content/projects/{slug}.json`.
