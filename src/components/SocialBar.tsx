@@ -31,7 +31,15 @@ export function SocialBar({ lang }: { lang: Locale }) {
           [`https://line.me/ti/p/~${encodeURIComponent(contacts.line)}`, "LINE", FaLine],
         ] as const
       ).map(([href, label, Icon]) => (
-        <a key={label} className={tile} href={href} aria-label={label} title={label}>
+        <a
+          key={label}
+          className={tile}
+          href={href}
+          aria-label={label}
+          title={label}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Icon />
         </a>
       ))}
