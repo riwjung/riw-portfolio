@@ -58,9 +58,50 @@
       "en": "UHF RFID reader used for batch scanning",
       "th": "เครื่องอ่าน UHF RFID ที่ใช้สแกนทีละหลายตัว"
     },
-    "04-batch-scan-summary.jpg": {
-      "en": "Batch scan summary after scanning garments",
-      "th": "หน้าสรุปผลหลังสแกนชุดแบบกลุ่ม"
+    "04-laundry-room.jpg": {
+      "en": "The laundry room, where ESD garments are requested, washed and picked up.",
+      "th": "ห้องซักรีดที่รับคำขอ ซัก และให้พนักงานมารับชุด ESD"
+    },
+    "05-service-menu.png": {
+      "en": "Service menu: washing and ESD test, borrow, return and repair from one home screen (names redacted).",
+      "th": "เมนูบริการ: ส่งซักและวัดค่า ESD ยืม คืน และส่งซ่อม จากหน้าหลักเดียว (ปิดชื่อแล้ว)"
+    },
+    "06-washing-request.png": {
+      "en": "Washing and ESD test request: choose the services, then scan the master card (names redacted).",
+      "th": "หน้าส่งซักและวัดค่า ESD: เลือกบริการ แล้วสแกน master card (ปิดชื่อแล้ว)"
+    },
+    "07-uhf-batch-scan.png": {
+      "en": "UHF batch scan in the demo build: the browser reads every tag in range and lists each owner (synthetic data, simulated reader).",
+      "th": "สแกน UHF ทีละหลายตัวใน demo build: เบราว์เซอร์อ่านแท็กทุกตัวในระยะและแสดงเจ้าของแต่ละชุด (ข้อมูลสมมติ จำลองเครื่องอ่าน)"
+    },
+    "08-batch-scan-summary.png": {
+      "en": "Batch scan summary: requested, added, duplicate, not found and blocked (demo build, synthetic data).",
+      "th": "สรุปผลการสแกน: จำนวนที่ขอ เพิ่มแล้ว ซ้ำ ไม่พบ และถูกบล็อก (demo build ข้อมูลสมมติ)"
+    },
+    "09-dashboard.png": {
+      "en": "Laundry dashboard: every request as pending, on service or completed (IDs and names redacted).",
+      "th": "Dashboard ห้องซัก: ทุกคำขอแยกตามสถานะรอดำเนินการ กำลังให้บริการ และเสร็จแล้ว (ปิดรหัสและชื่อแล้ว)"
+    },
+    "10-sign-for-receive.png": {
+      "en": "Sign for receive: the receiver's EN is checked before the garments are handed over (IDs redacted).",
+      "th": "หน้าเซ็นรับชุด: ตรวจ EN ของผู้รับก่อนส่งมอบชุด (ปิดรหัสแล้ว)"
+    },
+    "11-report.png": {
+      "en": "Garment report by date, department and request type, with an Excel export (IDs and names redacted).",
+      "th": "รายงานชุดตามช่วงวันที่ แผนก และประเภทคำขอ พร้อม export เป็น Excel (ปิดรหัสและชื่อแล้ว)"
+    },
+    "12-service-flow.png": {
+      "en": "Service flow: every request from scan to signed receipt, with one open request per garment.",
+      "th": "ขั้นตอนบริการ: ทุกคำขอตั้งแต่สแกนจนถึงเซ็นรับ โดยชุดหนึ่งตัวมีคำขอที่เปิดอยู่ได้ครั้งละหนึ่งรายการ"
+    }
+  },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "75-second silent overview: the problem, the solution on work-instruction screens (names redacted) and a demo build with synthetic data, the architecture and how a batch scan works.",
+        "th": "วิดีโอสรุป 75 วินาทีแบบไม่มีเสียง: ปัญหา วิธีแก้บนหน้าจอจากคู่มือการใช้งาน (ปิดชื่อแล้ว) และ demo build ที่ใช้ข้อมูลสมมติ สถาปัตยกรรม และการทำงานของการสแกนทีละหลายตัว"
+      },
+      "muted": true
     }
   },
   "impact": {
@@ -75,5 +116,14 @@
   "hiddenImages": [],
   "hiddenSections": [],
   "customSections": [],
-  "thumbnailImage": "02-rfid-box-design.jpg"
+  "thumbnailImage": "02-rfid-box-design.jpg",
+  "diagramImage": "36df4154-cfba-4cfd-872f-318578d0e296.png",
+  "diagramTitle": {
+    "en": "System Architecture",
+    "th": "สถาปัตยกรรมระบบ"
+  },
+  "diagramDescription": {
+    "en": "Laundry staff and a UHF RFID reader work through the Laundry Request web app (React, Vite and Tailwind). The browser drives the reader itself over the Web Serial API: it splits the serial frames, checks the CRC, parses each EPC and looks the whole batch up. The app signs staff in through the company login center, shows each owner's photo from the employee photo service, and calls the Laundry API over HTTP with JSON. The API keeps requests, garments and cards in SQL Server. No desktop software runs on the station.",
+    "th": "พนักงานห้องซักและเครื่องอ่าน UHF RFID ทำงานผ่านเว็บแอป Laundry Request (React, Vite และ Tailwind) เบราว์เซอร์ควบคุมเครื่องอ่านเองผ่าน Web Serial API โดยแยก serial frame ตรวจ CRC อ่าน EPC แต่ละตัว และค้นหาข้อมูลทั้งชุดในครั้งเดียว แอปยืนยันตัวตนพนักงานผ่านระบบ login กลางของบริษัท แสดงรูปเจ้าของชุดจากระบบรูปพนักงาน และเรียก Laundry API ผ่าน HTTP แบบ JSON โดย API เก็บคำขอ ชุด และบัตรไว้ใน SQL Server ไม่ต้องติดตั้งโปรแกรมใดบนเครื่องที่จุดสแกน"
+  }
 }

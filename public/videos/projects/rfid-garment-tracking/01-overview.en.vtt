@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+UHF RFID Garment Tracking: ESD garment laundry requests, scanned in batches straight from the browser.
+
+00:06.000 --> 00:13.200
+The problem: daily laundry requests came in through a Google Form, one garment per request.
+
+00:13.200 --> 00:18.000
+Every garment number was found and recorded by hand, then matched again at pickup.
+
+00:18.000 --> 00:22.500
+Every garment service, one menu: washing and ESD test, borrow, return and repair start from one home screen.
+
+00:22.500 --> 00:27.000
+Pick the service, scan the card: choose washing, ESD test or both, then scan the master card.
+
+00:27.000 --> 00:31.500
+One scan, many garments: the browser reads every tag in range and lists each owner. Demo build with synthetic data and a simulated reader.
+
+00:31.500 --> 00:36.000
+Every tag accounted for: added, duplicate, not found or blocked.
+
+00:36.000 --> 00:40.500
+Every request, live: the laundry room sees what is pending, on service and complete.
+
+00:40.500 --> 00:45.000
+Every hand-over signed: the receiver's EN is checked and their name is saved with the request.
+
+00:45.000 --> 00:55.000
+Architecture: scan in the browser, store on the server. The browser drives the reader itself, with no desktop software on the station.
+
+00:55.000 --> 01:02.000
+How a batch scan works: frames are checked, each EPC is read, repeats are dropped and owners are found for the whole batch.
+
+01:02.000 --> 01:08.000
+Summary: 8 requested, 7 added, 1 not found. One open request per garment: a garment already in the laundry is blocked.
+
+01:08.000 --> 01:15.000
+Outcome: about 749K THB a year in estimated cost savings, with ESD garments scanned in batches straight from the browser.
