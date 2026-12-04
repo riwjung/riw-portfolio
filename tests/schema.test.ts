@@ -33,3 +33,13 @@ it("validates nested project fields", () => {
   ).toBe(false);
   expect(projectSchema.safeParse({ ...project, slug: "Bad_slug" }).success).toBe(false);
 });
+it("accepts an optional localized diagram title", () => {
+  const diagramTitle = { en: "System Architecture", th: "สถาปัตยกรรมระบบ" };
+  expect(projectSchema.parse({ ...project, diagramTitle }).diagramTitle).toEqual(diagramTitle);
+  expect(
+    projectSchema.safeParse({ ...project, diagramTitle: { ...diagramTitle, th: " " } }).success,
+  ).toBe(false);
+  expect(projectSchema.safeParse({ ...project, diagramTitle: "System Architecture" }).success).toBe(
+    false,
+  );
+});

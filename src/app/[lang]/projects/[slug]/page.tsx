@@ -55,6 +55,7 @@ export default async function ProjectPage(props: ProjectProps) {
   const visible = (section: NonNullable<typeof project.hiddenSections>[number]) =>
     !project.hiddenSections?.includes(section);
   const videos = listProjectVideos(project.slug);
+  const diagramTitle = project.diagramTitle?.[lang] ?? "Use Case Diagram";
   const cover = images.find(({ file }) => file === project.heroImage) ?? images[0];
   const [primaryLink, ...otherLinks] = visible("links") ? project.links : [];
   const meta = [
@@ -154,7 +155,7 @@ export default async function ProjectPage(props: ProjectProps) {
         {visible("diagram") && (project.diagramDescription || project.diagramImage) ? (
           <section className="grid gap-4" aria-labelledby="diagram-title">
             <h2 id="diagram-title" className={sectionTitle}>
-              Use Case Diagram
+              {diagramTitle}
             </h2>
             {project.diagramDescription && (
               <p className="whitespace-pre-line text-muted">{project.diagramDescription[lang]}</p>
@@ -168,7 +169,7 @@ export default async function ProjectPage(props: ProjectProps) {
                 sizes="(min-width: 896px) 856px, 100vw"
                 className="h-auto w-full rounded-2xl border border-line"
                 alt={
-                  project.diagramDescription?.[lang] ?? `Use Case Diagram ? ${project.title[lang]}`
+                  project.diagramDescription?.[lang] ?? `${diagramTitle}: ${project.title[lang]}`
                 }
               />
             )}

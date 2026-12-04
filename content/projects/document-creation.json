@@ -54,32 +54,40 @@
       "en": "From SAP routing import to controlled process flow authoring and locked releases.",
       "th": "ภาพรวมการนำเข้าเส้นทางผลิตจาก SAP เพื่อสร้าง Process Flow และควบคุมฉบับที่ประกาศใช้"
     },
-    "02-projects.png": {
-      "en": "A synthetic project groups demo products and shows the status of their documents.",
-      "th": "จัดกลุ่มสินค้าตัวอย่างในโครงการ พร้อมดูสถานะเอกสารของแต่ละสินค้า"
+    "02-project-hub.png": {
+      "en": "Project hub: each product's Process Flow, PFMEA and Control Plan with their status (real production screen, customer data redacted).",
+      "th": "หน้ารวมโครงการ แสดง Process Flow, PFMEA และ Control Plan ของแต่ละสินค้าพร้อมสถานะ (หน้าจอจริงจากระบบที่ใช้งาน ปิดข้อมูลลูกค้าแล้ว)"
     },
-    "03-sap-routing.png": {
-      "en": "Select operations from a mock SAP routing to start a process flow.",
-      "th": "เลือกขั้นตอนจากเส้นทางผลิต SAP จำลองมาเป็นจุดเริ่มต้นของ Process Flow"
+    "03-process-flow.png": {
+      "en": "Process flow editor: steps, sub-processes and return loops, renumbered by the app.",
+      "th": "หน้าแก้ไข Process Flow: ขั้นตอนหลัก ขั้นตอนย่อย และเส้นทางวนกลับ โดยระบบเรียงเลขขั้นตอนให้"
     },
-    "04-process-editor.png": {
-      "en": "Author process steps and supporting sub-processes in one structured editor.",
-      "th": "สร้างและจัดลำดับขั้นตอนหลักกับขั้นตอนย่อย พร้อมคำอธิบายในหน้าจอเดียว"
+    "04-reject-routes.png": {
+      "en": "Reject routes model rework, re-inspection and scrap as real steps in the flow.",
+      "th": "เส้นทางตีกลับ (reject route) กำหนดการแก้งาน การตรวจซ้ำ และการคัดทิ้งเป็นขั้นตอนจริงใน Process Flow"
     },
-    "05-reject-routes.png": {
-      "en": "Model two rework rounds with re-inspection, pass paths and a scrap endpoint.",
-      "th": "ออกแบบเส้นทางแก้ไขงานสองรอบ พร้อมจุดตรวจซ้ำ ทางกลับเข้ากระบวนการ และจุดคัดทิ้ง"
+    "05-pfmea.png": {
+      "en": "Each PFMEA row links to the process flow step it analyzes.",
+      "th": "แต่ละแถวของ PFMEA ผูกกับขั้นตอนใน Process Flow ที่วิเคราะห์"
     },
-    "06-revision-history.png": {
-      "en": "Track released revisions with read-only content, release dates and a demo releaser.",
-      "th": "ดูประวัติฉบับที่ประกาศใช้ วันประกาศ และผู้ประกาศจำลอง โดยฉบับที่ Release แล้วจะถูกล็อก"
+    "06-control-plan.png": {
+      "en": "The Control Plan starts from the process flow and stays in sync with it.",
+      "th": "Control Plan สร้างต่อจาก Process Flow และอัปเดตตามกันเสมอ"
+    },
+    "07-revision-history.png": {
+      "en": "Revision history: each release is read-only and records who released it and when.",
+      "th": "ประวัติ revision: ทุกฉบับที่ปล่อยแล้วแก้ไขไม่ได้ และบันทึกว่าใครปล่อยเมื่อไร"
+    },
+    "08-ai-workflow.png": {
+      "en": "How it was built: AI agents plan, build and verify each feature from a shared project vault, and the owner approves every irreversible step.",
+      "th": "วิธีพัฒนา: AI agent วางแผน สร้าง และตรวจสอบแต่ละฟีเจอร์จาก vault ข้อมูลโครงการ โดยเจ้าของโปรเจกต์อนุมัติทุกขั้นตอนที่ย้อนกลับไม่ได้"
     }
   },
   "videos": {
-    "01-platform-preview.mp4": {
+    "01-overview.mp4": {
       "caption": {
-        "en": "Short walkthrough linking Process Flow authoring, PFMEA scoring and Control Plan inspection methods (silent preview using synthetic data).",
-        "th": "วิดีโอตัวอย่างแบบย่อ แสดงความเชื่อมโยงระหว่าง Process Flow, PFMEA และ Control Plan (ไม่มีเสียง ใช้ข้อมูลจำลอง)"
+        "en": "75-second silent overview: the problem, the solution on real production screens (customer data redacted), the architecture and the AI-assisted workflow.",
+        "th": "วิดีโอสรุป 75 วินาทีแบบไม่มีเสียง: ปัญหา วิธีแก้บนหน้าจอจริงจากระบบที่ใช้งาน (ปิดข้อมูลลูกค้าแล้ว) สถาปัตยกรรม และวิธีพัฒนาร่วมกับ AI"
       },
       "muted": true
     }
@@ -96,5 +104,14 @@
   "hiddenImages": [],
   "hiddenSections": [],
   "customSections": [],
-  "heroImage": "upload-e6dd9d20-d4bd-4b21-b3d7-50a204bb84e1.jpg"
+  "heroImage": "upload-e6dd9d20-d4bd-4b21-b3d7-50a204bb84e1.jpg",
+  "diagramImage": "4a78df6a-0388-475d-8dff-01d908156cd7.png",
+  "diagramTitle": {
+    "en": "System Architecture",
+    "th": "สถาปัตยกรรมระบบ"
+  },
+  "diagramDescription": {
+    "en": "PE and QE engineers use a Next.js web app, served as static files, that calls one ASP.NET Core 8 API over REST with a JWT. The API stores every revision in SQL Server through stored procedures, signs staff in through the company login center, and reads a read-only SAP routing mirror to seed a first draft. A released revision is read-only, and a new revision never edits the old one.",
+    "th": "วิศวกร PE และ QE ใช้งานผ่านเว็บแอป Next.js ที่ให้บริการเป็นไฟล์ static และเรียก ASP.NET Core 8 API ตัวเดียวผ่าน REST พร้อม JWT ตัว API เก็บทุก revision ใน SQL Server ผ่าน stored procedure ยืนยันตัวตนพนักงานผ่านระบบ login กลางของบริษัท และอ่านข้อมูล SAP routing แบบอ่านอย่างเดียวเพื่อสร้างร่างแรก revision ที่ปล่อยแล้วแก้ไขไม่ได้ และ revision ใหม่ไม่แก้ของเดิม"
+  }
 }

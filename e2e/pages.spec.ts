@@ -79,3 +79,19 @@ test("video walkthroughs render cleanly with lightweight served assets", async (
   const previewSrc = await page.locator("video source").getAttribute("src");
   expect((await request.get(previewSrc ?? "")).status()).toBe(200);
 });
+
+test("the diagram section uses the project's localized diagram title", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/document-creation/");
+  await expect(page.locator("#diagram-title")).toHaveText("System Architecture");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(/^\/images\/diagrams\/document-creation\/[a-f0-9-]+\.png$/);
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+
+  await page.goto("/th/projects/document-creation/");
+  await expect(page.locator("#diagram-title")).toHaveText("สถาปัตยกรรมระบบ");
+});

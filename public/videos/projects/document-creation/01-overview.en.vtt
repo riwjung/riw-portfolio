@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Document Creation Platform: Process Flow, PFMEA and Control Plan, authored and released in one web app.
+
+00:06.000 --> 00:13.200
+The problem: three documents lived in three Excel files, each kept by hand.
+
+00:13.200 --> 00:18.000
+One change put the files out of step. Steps, rework loops and revisions had to be fixed in every file, every time.
+
+00:18.000 --> 00:22.500
+Every document in one hub: each product's Process Flow, PFMEA and Control Plan, with their status.
+
+00:22.500 --> 00:27.000
+Build the flow, not a drawing: steps, sub-processes and return loops, renumbered for you.
+
+00:27.000 --> 00:31.500
+Rework is a real route: rework, re-inspection and scrap, modelled step by step.
+
+00:31.500 --> 00:36.000
+Risk on the same steps: each PFMEA row links to a step in the process flow.
+
+00:36.000 --> 00:40.500
+Control Plan follows the flow: it starts from the process flow and stays in sync.
+
+00:40.500 --> 00:45.000
+Released means locked: each release is read-only and records who released it and when.
+
+00:45.000 --> 00:55.000
+Architecture: one web app, one API, one source of truth. A released revision is read-only, and a new revision never edits the old one.
+
+00:55.000 --> 01:03.400
+How it was built: AI agents build, and the owner gates every irreversible step.
+
+01:03.400 --> 01:08.000
+22 feature plans, 74 web test files and 13 browser QA runs.
+
+01:08.000 --> 01:15.000
+Outcome: about 5.6M THB a year in estimated cost savings, with process flows authored and released in one web app.

@@ -124,6 +124,8 @@ export const projectSchema = z.strictObject({
     .string()
     .regex(/^[a-f0-9-]+\.png$/)
     .optional(),
+  /** Heading of the diagram section; the page falls back to "Use Case Diagram". */
+  diagramTitle: localizedStringSchema.optional(),
   diagramDescription: localizedStringSchema.optional(),
   problem: localizedStringSchema,
   solution: localizedStringSchema,
