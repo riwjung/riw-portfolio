@@ -41,8 +41,8 @@ it("lists folder videos with their real size and caption tracks", () => {
   const docVideos = listProjectVideos("document-creation");
   expect(docVideos).toHaveLength(1);
   expect(docVideos[0]).toMatchObject({
-    file: "01-platform-preview.mp4",
-    src: "/videos/projects/document-creation/01-platform-preview.mp4",
+    file: "01-overview.mp4",
+    src: "/videos/projects/document-creation/01-overview.mp4",
     width: 1280,
     height: 720,
   });

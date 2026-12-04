@@ -8,7 +8,7 @@
 ## 1. Executive Summary & Progress
 
 - **Project Status**: `IDLE` <!-- INITIALIZED | SPEC_DRAFTING | PLANNING | EXECUTING | VERIFYING | IDLE -->
-- **Last Updated**: 2026-12-01
+- **Last Updated**: 2026-12-04
 - **Active Session Agent**: Claude Code
 - **Progress Snapshot**: SPEC-001a was merged in PR #2. SPEC-001b passed all eight acceptance criteria and the OWASP review on the feature branch. Its draft pull request is open for owner review. [PR #3](https://github.com/riwjung/riw-portfolio/pull/3) · [CI run](https://github.com/riwjung/riw-portfolio/actions/runs/46677435638)
 
@@ -130,3 +130,4 @@
 | 2026-12-01 | Codex Verifier | Independently verified SPEC-001b AC1–AC7 and completed the local OWASP Top 10 review. AC8 awaits both implementation PR checks. |
 | 2026-12-01 | Codex | Opened draft PR #3. Both GitHub Actions jobs passed for `0d75348`. Recorded AC8, archived the verified plan and marked SPEC-001b complete. |
 | 2026-12-01 | Owner + Claude Code | Owner chose to build SPEC-002 directly (D29). Home, About, Projects (filter) and case-study pages; 16 projects, profile page fields, experience, education, skills; portrait without metadata; collection-rule tests. Check, 151 unit tests, 14 build-output tests and 41 E2E tests passed. |
+| 2026-12-04 | Owner + Claude Code | Document Creation media on `feat/document-creation-media` (from `main` at `cec8f0f`): six redacted real production screenshots replace the synthetic `02`-`06` set; the architecture diagram fills the diagram slot under a new optional localized `diagramTitle` (default "Use Case Diagram"); the AI workflow diagram joins the gallery; a 75 s silent 720p overview (1.8 MB, EN/TH VTT) replaces `01-platform-preview.mp4`. Capture, diagram and video sources stay private in `../media-kit/`. Check, 165 unit, 14 build-output and 43 E2E tests passed. Committed, not pushed. |
