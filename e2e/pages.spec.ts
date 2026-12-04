@@ -197,3 +197,22 @@ test.describe("project gallery", () => {
     });
   });
 });
+
+test("the PDM chatbot project shows its approval-flow diagram and overview video", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/pdm-ai-chatbot/");
+  await expect(page.locator("#diagram-title")).toHaveText("Approval Flow");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(/^\/images\/diagrams\/pdm-ai-chatbot\/[a-f0-9-]+\.png$/);
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/pdm-ai-chatbot/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+
+  await page.goto("/th/projects/pdm-ai-chatbot/");
+  await expect(page.locator("#diagram-title")).toHaveText("ลำดับการอนุมัติ");
+});
