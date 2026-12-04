@@ -44,15 +44,15 @@ The two files in `content/dictionaries/` contain exactly the 23 flat keys in SPE
 
 SPEC-001a ships `maemorkratai-tarot` with no development dates. SPEC-002 adds the remaining projects, the portrait, the role, location, tagline, biography, facts and stats, and the aggregate rules. The full planned inventory follows.
 
-## Projects (16)
+## Projects (13)
 
-The full table, with the CSV item mapping and cost savings, is in section 5.2 of `docs/reference/2026-12-01-portfolio-bootstrap-design.md`. Summary:
+The full table, with the CSV item mapping and cost savings, is in section 5.2 of `docs/reference/2026-12-01-portfolio-bootstrap-design.md`. The owner removed `quality-bi-reports`, `ai-inspection-sheet-update` and `pdm-workflow-improvements` from the site (D30). Summary:
 
-- **Work (12):** document-creation, pdm-ai-chatbot, rfid-garment-tracking, change-management-portal, xray-centralization-portal, elearning-center, quality-bi-reports, ai-inspection-sheet-update, event-e-coupon, manufacturing-tools-improvements, spare-part-online, pdm-workflow-improvements.
+- **Work (9):** document-creation, pdm-ai-chatbot, rfid-garment-tracking, change-management-portal, xray-centralization-portal, elearning-center, event-e-coupon, manufacturing-tools-improvements, spare-part-online.
 - **Personal (2):** maemorkratai-tarot, ai-video-pipeline (D14).
 - **Academic and early career (2):** medication-dispensing-app, network-internship.
 - **Home highlights (6):** document-creation, pdm-ai-chatbot, rfid-garment-tracking, change-management-portal, maemorkratai-tarot, ai-video-pipeline.
-- **Cost savings:** shown per project and in total (D12). The 12 work projects sum to 6,739,610.44 THB per year, shown as "~6.7M".
+- **Cost savings:** shown per project and in total (D12). All 12 delivered work projects sum to 6,739,610.44 THB per year, shown as "~6.7M". The stats strip keeps that total and the 21 delivered items, including the three projects the site no longer lists (D30); the 9 listed work projects sum to 6,541,788 THB.
 
 ## Public-safe rules (D11)
 
