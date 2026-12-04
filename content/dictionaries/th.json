@@ -71,6 +71,13 @@
   "period.present": "ปัจจุบัน",
   "case.gallery": "ภาพตัวอย่าง",
   "case.screenshot": "ภาพหน้าจอ",
+  "case.galleryCarousel": "ภาพสไลด์",
+  "case.gallerySlide": "สไลด์",
+  "case.galleryPrevious": "รูปก่อนหน้า",
+  "case.galleryNext": "รูปถัดไป",
+  "case.galleryPause": "หยุดเลื่อนอัตโนมัติ",
+  "case.galleryPlay": "เลื่อนอัตโนมัติ",
+  "case.galleryShow": "แสดงรูปที่",
   "case.videos": "วิดีโอสาธิต",
   "case.video": "วิดีโอ"
 }

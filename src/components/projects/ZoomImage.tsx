@@ -8,8 +8,9 @@ import type { Locale } from "@/lib/i18n";
 export function ZoomImage({
   lang,
   cover,
+  triggerClassName,
   ...image
-}: ImageProps & { src: string; lang: Locale; cover?: boolean }) {
+}: ImageProps & { src: string; lang: Locale; cover?: boolean; triggerClassName?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const label = lang === "th" ? "ขยายรูป" : "Enlarge image";
@@ -17,7 +18,7 @@ export function ZoomImage({
     <>
       <a
         href={image.src}
-        className={`zoom-trigger relative z-[1] block w-full cursor-zoom-in overflow-hidden ${cover ? "h-full" : ""}`}
+        className={`zoom-trigger relative z-[1] block w-full cursor-zoom-in overflow-hidden ${cover ? "h-full" : ""} ${triggerClassName ?? ""}`}
         aria-label={`${label}: ${image.alt}`}
         aria-haspopup="dialog"
         onClick={(event) => {

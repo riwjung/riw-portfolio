@@ -228,6 +228,13 @@ export const dictionarySchema = z.strictObject({
   "period.present": text,
   "case.gallery": text,
   "case.screenshot": text,
+  "case.galleryCarousel": text,
+  "case.gallerySlide": text,
+  "case.galleryPrevious": text,
+  "case.galleryNext": text,
+  "case.galleryPause": text,
+  "case.galleryPlay": text,
+  "case.galleryShow": text,
   "case.videos": text,
   "case.video": text,
 });
