@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Private AI Chatbot for PDM: routine PDM access requests through chat, approved by an expert before anything changes. Proof of concept; interfaces drawn with sample data.
+
+00:06.000 --> 00:15.000
+Problem: PDM (Teamcenter) users waited for IT or document control to handle routine requests, such as new accounts, by hand.
+
+00:15.000 --> 00:21.000
+The idea: the AI reads, code checks and a person approves. The AI never decides and never sees the PDM admin credential.
+
+00:21.000 --> 00:25.000
+Step 1: a user types the request in plain words in the company's private AI chat, Open WebUI.
+
+00:25.000 --> 00:29.000
+Step 2: the AI only pulls out four fields: employee ID, user name, department and group.
+
+00:29.000 --> 00:33.000
+Step 3: rules in code decide. If a rule fails, the reason goes back to the chat and no card is sent.
+
+00:33.000 --> 00:37.000
+Step 4: the server builds the request with a fixed role-name pattern and saves it as pending. The admin credential stays on the server.
+
+00:37.000 --> 00:41.000
+Step 5: an allowed expert approves in Telegram. One tap decides, and the card shows who and when.
+
+00:41.000 --> 00:45.000
+Step 6: only after approval does the server call the PDM API. The result is recorded, and dry-run is the default.
+
+00:45.000 --> 00:54.000
+The whole flow: a failed rule or a rejection stops the request before PDM is touched. Each request keeps one SQL Server record.
+
+00:54.000 --> 01:04.000
+Tested guards: missing fields are sent back; delete requests, several users and values not in the message are refused; non-approvers cannot approve; a second tap has no effect.
+
+01:04.000 --> 01:09.600
+Proof-of-concept tests: 13 of 13 sample requests extracted correctly in about 4 s; 1-2 s from chat to card; 4 of 4 roles created on the PDM test server on 17 Sep 2026.
+
+01:09.600 --> 01:15.000
+Where it fits: phase 4, approved automation, in a four-phase plan after videos to Markdown, lesson guides and a knowledge chatbot.

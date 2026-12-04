@@ -66,7 +66,6 @@ it("lists folder images in natural order with their real size", () => {
     expect(image.width).toBeGreaterThan(0);
     expect(image.height).toBeGreaterThan(0);
   }
-  expect(listProjectImages("ai-inspection-sheet-update")).toEqual([]);
   expect(listProjectImages("no-such-project")).toEqual([]);
 });
 

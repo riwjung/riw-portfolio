@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CategoryIcon } from "@/components/projects/CategoryIcon";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { TechIcon } from "@/components/projects/TechIcon";
 import { ZoomImage } from "@/components/projects/ZoomImage";
 import { listProjectImages, listProjectVideos, loadProjects } from "@/lib/content";
@@ -187,38 +188,29 @@ export default async function ProjectPage(props: ProjectProps) {
           </>
         )}
         {visible("gallery") && images.length ? (
-          <section aria-label={dict["case.gallery"]} className="grid gap-4 sm:grid-cols-2">
-            {images.map((image, index) => {
+          <ProjectGallery
+            lang={lang}
+            labels={{
+              region: dict["case.gallery"],
+              carousel: dict["case.galleryCarousel"],
+              slide: dict["case.gallerySlide"],
+              previous: dict["case.galleryPrevious"],
+              next: dict["case.galleryNext"],
+              pause: dict["case.galleryPause"],
+              play: dict["case.galleryPlay"],
+              show: dict["case.galleryShow"],
+            }}
+            images={images.map((image, index) => {
               const caption = project.captions?.[image.file]?.[lang];
-              return (
-                <figure
-                  key={image.src}
-                  className={`overflow-hidden rounded-[20px] border border-line bg-surface ${index === 0 ? "sm:col-span-2" : ""}`}
-                >
-                  <ZoomImage
-                    lang={lang}
-                    src={image.src}
-                    alt={
-                      caption ?? `${project.title[lang]}: ${dict["case.screenshot"]} ${index + 1}`
-                    }
-                    width={image.width}
-                    height={image.height}
-                    sizes={
-                      index === 0
-                        ? "(min-width: 896px) 856px, 100vw"
-                        : "(min-width: 896px) 420px, 100vw"
-                    }
-                    className="h-auto w-full"
-                  />
-                  {caption ? (
-                    <figcaption className="border-t border-line px-4 py-2.5 text-sm text-muted">
-                      {caption}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              );
+              return {
+                src: image.src,
+                width: image.width,
+                height: image.height,
+                caption,
+                alt: caption ?? `${project.title[lang]}: ${dict["case.screenshot"]} ${index + 1}`,
+              };
             })}
-          </section>
+          />
         ) : null}
 
         {visible("videos") && videos.length ? (

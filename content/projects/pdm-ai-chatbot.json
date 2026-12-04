@@ -71,6 +71,15 @@
       "th": "เฟส 3 แนวคิดแชตบอตคลังความรู้ที่ค้นหาและตอบคำถามพร้อมแหล่งอ้างอิง"
     }
   },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "75-second silent overview: the six-step approval flow drawn with sample data, the flow diagram, the tested guards and the proof-of-concept results on the PDM test server.",
+        "th": "คลิปสรุป 75 วินาทีแบบไม่มีเสียง: flow อนุมัติ 6 ขั้นที่วาดด้วยข้อมูลตัวอย่าง diagram ทั้ง flow ด่านป้องกันที่ทดสอบแล้ว และผลทดสอบ proof of concept บน PDM test server"
+      },
+      "muted": true
+    }
+  },
   "impact": {
     "costSavingThbPerYear": null,
     "label": {
@@ -84,5 +93,14 @@
   "hiddenSections": [],
   "customSections": [],
   "thumbnailImage": "upload-0a21a6f0-6532-4c2a-b736-ce06a7f24174.png",
-  "heroImage": "upload-0a21a6f0-6532-4c2a-b736-ce06a7f24174.png"
+  "heroImage": "upload-0a21a6f0-6532-4c2a-b736-ce06a7f24174.png",
+  "diagramImage": "76316eaa-4033-462a-aa40-44eccfe04f55.png",
+  "diagramTitle": {
+    "en": "Approval Flow",
+    "th": "ลำดับการอนุมัติ"
+  },
+  "diagramDescription": {
+    "en": "A user types an access request in the private AI chat (Open WebUI). The AI only extracts the employee ID, user name, department and group. Rules in code check the request; if one fails, the reason goes back to the chat and no card is sent. A valid request is saved as pending in SQL Server and sent to an allowed expert as a Telegram card. A rejection creates nothing and PDM is not called. After approval the server calls the PDM API to create the role, and the request, decision and result stay in one SQL Server record. The PDM admin credential stays on the server, and dry-run is the default.",
+    "th": "ผู้ใช้พิมพ์คำขอสิทธิ์ในแชต AI ส่วนตัว (Open WebUI) AI ทำหน้าที่แค่ดึงรหัสพนักงาน ชื่อผู้ใช้ แผนก และกลุ่ม แล้วกฎในโค้ดตรวจคำขอ ถ้าไม่ผ่านกฎข้อใด ระบบตอบเหตุผลกลับในแชตและไม่ส่งการ์ด คำขอที่ถูกต้องจะถูกบันทึกเป็นสถานะรออนุมัติใน SQL Server และส่งเป็นการ์ด Telegram ให้ผู้เชี่ยวชาญที่มีสิทธิ์ ถ้าถูกปฏิเสธจะไม่มีการสร้างสิทธิ์และไม่เรียก PDM เมื่ออนุมัติแล้ว server จึงเรียก PDM API เพื่อสร้างสิทธิ์ โดยคำขอ การตัดสิน และผลลัพธ์อยู่ในบันทึกเดียวใน SQL Server รหัสผ่านผู้ดูแลระบบ PDM อยู่ฝั่ง server เท่านั้น และค่าเริ่มต้นเป็นโหมด dry-run"
+  }
 }
