@@ -56,6 +56,15 @@ it("lists folder videos with their real size and caption tracks", () => {
     height: 720,
   });
   expect(lcrVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
+  const rfidVideos = listProjectVideos("rfid-garment-tracking");
+  expect(rfidVideos).toHaveLength(1);
+  expect(rfidVideos[0]).toMatchObject({
+    file: "01-overview.mp4",
+    src: "/videos/projects/rfid-garment-tracking/01-overview.mp4",
+    width: 1280,
+    height: 720,
+  });
+  expect(rfidVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
   expect(listProjectVideos("no-such-project")).toEqual([]);
 });
 
