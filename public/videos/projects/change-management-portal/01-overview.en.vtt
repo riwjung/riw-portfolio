@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Customer Change-Management Portal: automotive customers review and approve engineering changes online, with a two-step sign-in and every step on record. Interfaces shown from a demo build with sample data.
+
+00:06.000 --> 00:15.000
+Problem: customer sign-off on SREA, PCN and PPAP changes was tracked in an Excel file kept up to date by hand, with approvals coming back by email.
+
+00:15.000 --> 00:19.000
+Step 1: the engineer creates the request in one form, picking the customer, the part and the type: SREA, PCN or PPAP.
+
+00:19.000 --> 00:23.000
+Step 2: one click sends it. The request moves to Waiting Customer, with a sign-in link for the customer.
+
+00:23.000 --> 00:27.000
+Step 3: the customer signs in with the company account HANA issued. Each company sees only its own requests.
+
+00:27.000 --> 00:31.000
+Step 4: then a six-digit code from an authenticator app, new every 30 seconds.
+
+00:31.000 --> 00:35.000
+Step 5: the customer approves with the signed file. Approve stays locked until the signed approval is attached.
+
+00:35.000 --> 00:39.000
+Step 6: every step is on record. Each request keeps its own history, from draft to archive.
+
+00:39.000 --> 00:43.000
+Step 7: one register shows every request and where it stands, in place of the spreadsheet.
+
+00:43.000 --> 00:52.000
+The approval flow: draft, waiting customer, two-step sign-in, the customer's decision, Form.15 and archive in PDM. A revision request goes back to the engineer, and every status is kept in the history.
+
+00:52.000 --> 01:03.000
+Only the right person can approve: two-step sign-in, own company only, Approve locked until the signed file, each code works once, internal notes stay internal, and a new setup QR cancels the old one. The secret is encrypted on the server and sign-in attempts are rate-limited.
+
+01:03.000 --> 01:09.000
+In use with automotive customers: six statuses on one record per request, two sign-in steps for every customer account, CSV report export by status, type and customer, and about 25K THB a year estimated saving.
+
+01:09.000 --> 01:15.000
+One record from draft to archive. Built with Next.js, React, TypeScript, Ant Design, ASP.NET Core 8, SQL Server, JWT and TOTP.

@@ -65,6 +65,15 @@ it("lists folder videos with their real size and caption tracks", () => {
     height: 720,
   });
   expect(rfidVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
+  const cmVideos = listProjectVideos("change-management-portal");
+  expect(cmVideos).toHaveLength(1);
+  expect(cmVideos[0]).toMatchObject({
+    file: "01-overview.mp4",
+    src: "/videos/projects/change-management-portal/01-overview.mp4",
+    width: 1280,
+    height: 720,
+  });
+  expect(cmVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
   expect(listProjectVideos("no-such-project")).toEqual([]);
 });
 

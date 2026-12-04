@@ -40,15 +40,56 @@
       "th": "บันทึก audit trail ครบทุกขั้น"
     }
   ],
-  "tech": [],
+  "tech": ["Next.js", "React", "TypeScript", "Ant Design", "ASP.NET Core", "SQL Server"],
   "captions": {
-    "01.jpg": {
-      "en": "Home menu of the change-management portal",
-      "th": "เมนูหลักของพอร์ทัลจัดการการเปลี่ยนแปลง"
+    "01-home-menu.jpg": {
+      "en": "Staff home menu: tracking, new request, customer review, report and account setup",
+      "th": "เมนูหลักฝั่งพนักงาน: ติดตามสถานะ สร้างคำขอ ตรวจของลูกค้า รายงาน และตั้งค่าบัญชี"
     },
-    "02.jpg": {
-      "en": "Two-factor sign-in step asking for the authenticator code",
-      "th": "ขั้นยืนยันตัวตนสองชั้นที่ให้กรอกรหัสจากแอป authenticator"
+    "02-tracking-register.jpg": {
+      "en": "Tracking register: every change request and its current status in one list",
+      "th": "ทะเบียนติดตาม: ทุกคำขอเปลี่ยนแปลงและสถานะปัจจุบันในรายการเดียว"
+    },
+    "03-new-change-request.jpg": {
+      "en": "New change request: customer, part, change type (SREA, PCN or PPAP) and period",
+      "th": "สร้างคำขอใหม่: ลูกค้า ชิ้นส่วน ประเภทการเปลี่ยนแปลง (SREA, PCN หรือ PPAP) และระยะเวลา"
+    },
+    "04-send-sign-in-link.jpg": {
+      "en": "Sending a request moves it to Waiting Customer and gives a sign-in link for the customer",
+      "th": "เมื่อส่งคำขอ สถานะเปลี่ยนเป็น Waiting Customer และได้ลิงก์เข้าสู่ระบบสำหรับลูกค้า"
+    },
+    "05-customer-sign-in.jpg": {
+      "en": "Customer sign-in with the company account; each company sees only its own requests",
+      "th": "ลูกค้าเข้าสู่ระบบด้วยบัญชีบริษัท แต่ละบริษัทเห็นเฉพาะคำขอของตัวเอง"
+    },
+    "06-authenticator-code.jpg": {
+      "en": "Second step: a six-digit code from the customer's authenticator app",
+      "th": "ขั้นที่สอง: รหัส 6 หลักจากแอป authenticator ของลูกค้า"
+    },
+    "07-customer-approval.jpg": {
+      "en": "Customer approval: Approve stays locked until the signed document is attached",
+      "th": "ลูกค้าอนุมัติ: ปุ่ม Approve ล็อกไว้จนกว่าจะแนบเอกสารที่ลงนามแล้ว"
+    },
+    "08-document-journey.jpg": {
+      "en": "Document journey: the status history kept for each request",
+      "th": "Document journey: ประวัติสถานะที่เก็บไว้ของแต่ละคำขอ"
+    },
+    "09-authenticator-qr.jpg": {
+      "en": "Customer account setup: the authenticator QR is shown once, and a new one cancels the old",
+      "th": "ตั้งค่าบัญชีลูกค้า: QR สำหรับแอป authenticator แสดงครั้งเดียว และ QR ใหม่จะยกเลิกอันเดิม"
+    },
+    "10-report-export.jpg": {
+      "en": "Report page with CSV export of the change register",
+      "th": "หน้ารายงานพร้อมส่งออกทะเบียนการเปลี่ยนแปลงเป็น CSV"
+    }
+  },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "75-second silent overview: seven screens from a demo build with sample data, the approval-flow diagram, how customer access is protected and where the portal stands today.",
+        "th": "คลิปสรุป 75 วินาทีแบบไม่มีเสียง: หน้าจอ 7 หน้าจาก demo build ที่ใช้ข้อมูลตัวอย่าง diagram ลำดับการอนุมัติ วิธีป้องกันการเข้าถึงของลูกค้า และสถานะการใช้งานปัจจุบัน"
+      },
+      "muted": true
     }
   },
   "impact": {
@@ -64,5 +105,14 @@
   "hiddenSections": [],
   "customSections": [],
   "thumbnailImage": "upload-0d52b7a3-8447-4cd6-8b73-b1b92fd53d03.jpg",
-  "heroImage": "upload-36a972d9-1445-493e-8368-9f77662bcc0b.png"
+  "heroImage": "upload-36a972d9-1445-493e-8368-9f77662bcc0b.png",
+  "diagramImage": "93816453-1183-4d90-be6f-21516137ed26.png",
+  "diagramTitle": {
+    "en": "Customer Approval Flow",
+    "th": "ลำดับการอนุมัติของลูกค้า"
+  },
+  "diagramDescription": {
+    "en": "A process engineer creates a change request (Draft) and sends it, which moves it to Waiting Customer and gives the customer a sign-in link. The customer signs in with the company account and a one-time code from an authenticator app, and sees only their own company's requests. Approve stays locked until the signed approval is attached; a revision request sends it back to the engineer, who edits and sends it again. An approved request moves on to Form.15 and is archived in PDM with a reference. Every decision, file and status change is kept in the request's history, and internal notes stay hidden from customers.",
+    "th": "วิศวกร PE สร้างคำขอเปลี่ยนแปลง (Draft) แล้วส่ง สถานะจะเปลี่ยนเป็น Waiting Customer และลูกค้าได้ลิงก์เข้าสู่ระบบ ลูกค้าเข้าสู่ระบบด้วยบัญชีบริษัทและรหัสใช้ครั้งเดียวจากแอป authenticator และเห็นเฉพาะคำขอของบริษัทตัวเอง ปุ่ม Approve ล็อกไว้จนกว่าจะแนบเอกสารอนุมัติที่ลงนามแล้ว ถ้าลูกค้าขอแก้ไข คำขอจะกลับไปให้วิศวกรแก้แล้วส่งใหม่ คำขอที่อนุมัติแล้วจะไปทำ Form.15 และจัดเก็บใน PDM พร้อมเลขอ้างอิง ทุกการตัดสิน ไฟล์ และการเปลี่ยนสถานะถูกเก็บไว้ในประวัติของคำขอ และบันทึกภายในไม่แสดงต่อลูกค้า"
+  }
 }
