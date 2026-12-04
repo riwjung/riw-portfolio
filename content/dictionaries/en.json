@@ -71,6 +71,13 @@
   "period.present": "Present",
   "case.gallery": "Screenshots",
   "case.screenshot": "Screenshot",
+  "case.galleryCarousel": "carousel",
+  "case.gallerySlide": "slide",
+  "case.galleryPrevious": "Previous image",
+  "case.galleryNext": "Next image",
+  "case.galleryPause": "Pause slideshow",
+  "case.galleryPlay": "Play slideshow",
+  "case.galleryShow": "Show image",
   "case.videos": "Video walkthrough",
   "case.video": "Video"
 }
