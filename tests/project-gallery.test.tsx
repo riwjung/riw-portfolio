@@ -156,6 +156,30 @@ it("moves with the arrows, the thumbnails and the arrow keys", () => {
   expect(activeIndex(container)).toBe(1);
 });
 
+it("previews a thumbnail on mouse hover and holds still while the strip is hovered", () => {
+  mockMedia({ desktop: true });
+  const { container } = renderGallery();
+  const thumb = screen.getByRole("button", { name: "Show image 3" });
+  const strip = thumb.parentElement as HTMLElement;
+  fireEvent.pointerEnter(strip, { pointerType: "mouse" });
+  fireEvent.pointerEnter(thumb, { pointerType: "mouse" });
+  expect(activeIndex(container)).toBe(2);
+  act(() => vi.advanceTimersByTime(SLIDE_INTERVAL_MS * 2));
+  expect(activeIndex(container)).toBe(2);
+  fireEvent.pointerLeave(strip, { pointerType: "mouse" });
+  act(() => vi.advanceTimersByTime(SLIDE_INTERVAL_MS));
+  expect(activeIndex(container)).toBe(0);
+});
+
+it("does not treat a touch on a thumbnail as a hover preview", () => {
+  mockMedia({ desktop: true });
+  const { container } = renderGallery();
+  fireEvent.pointerEnter(screen.getByRole("button", { name: "Show image 3" }), {
+    pointerType: "touch",
+  });
+  expect(activeIndex(container)).toBe(0);
+});
+
 it("shows no slideshow controls for a single image", () => {
   mockMedia({ desktop: true });
   renderGallery(images.slice(0, 1));

@@ -32,9 +32,10 @@ export const SLIDE_INTERVAL_MS = 7000;
 
 /**
  * Project screenshots. Below `lg` they stack as a grid. From `lg` up the same figures become a
- * slideshow with a thumbnail strip that advances every 7 s. Rotation waits while the slide is
- * hovered, while focus is inside the gallery (except on the rotation button) and while the gallery
- * is off screen. It starts paused for readers who prefer reduced motion.
+ * slideshow with a thumbnail strip that advances every 7 s. Pointing at a thumbnail with a mouse
+ * shows that slide. Rotation waits while the slide or the strip is hovered, while focus is inside
+ * the gallery (except on the rotation button) and while the gallery is off screen. It starts
+ * paused for readers who prefer reduced motion.
  */
 export function ProjectGallery({
   lang,
@@ -52,6 +53,7 @@ export function ProjectGallery({
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const [stripHovered, setStripHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [inView, setInView] = useState(true);
   const [desktop, setDesktop] = useState(false);
@@ -59,7 +61,7 @@ export function ProjectGallery({
   // With one image there is nothing to rotate, so it keeps the stacked layout at every width.
   const slideshow = count > 1;
   const carousel = desktop && slideshow;
-  const auto = carousel && playing && !hovered && !focused && inView;
+  const auto = carousel && playing && !hovered && !stripHovered && !focused && inView;
 
   useEffect(() => {
     const wide = window.matchMedia(DESKTOP_QUERY);
@@ -114,12 +116,12 @@ export function ProjectGallery({
   useEffect(() => {
     const row = strip.current;
     const thumb = row?.children[active] as HTMLElement | undefined;
-    if (!carousel || !row || !thumb || typeof row.scrollTo !== "function") return;
+    if (!carousel || stripHovered || !row || !thumb || typeof row.scrollTo !== "function") return;
     row.scrollTo({
       left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2,
       behavior: reduced ? "auto" : "smooth",
     });
-  }, [active, carousel, reduced]);
+  }, [active, carousel, reduced, stripHovered]);
 
   const go = (index: number) => setActive((index + count) % count);
 
@@ -208,6 +210,10 @@ export function ProjectGallery({
           </button>
           <div
             ref={strip}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setStripHovered(true);
+            }}
+            onPointerLeave={() => setStripHovered(false)}
             className="relative flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 py-1.5"
           >
             {images.map((image, index) => (
@@ -217,6 +223,9 @@ export function ProjectGallery({
                 data-active={index === active}
                 aria-label={`${labels.show} ${index + 1}`}
                 aria-current={index === active ? "true" : undefined}
+                onPointerEnter={(event) => {
+                  if (carousel && event.pointerType === "mouse") go(index);
+                }}
                 onClick={() => go(index)}
                 className="relative h-14 w-20 flex-none overflow-hidden rounded-lg border border-line bg-panel opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo data-[active=true]:border-orange data-[active=true]:opacity-100 data-[active=true]:ring-2 data-[active=true]:ring-orange"
               >
