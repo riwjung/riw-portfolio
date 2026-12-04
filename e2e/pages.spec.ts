@@ -115,6 +115,89 @@ test("the RFID project shows its architecture diagram and overview video", async
   await expect(page.locator("#diagram-title")).toHaveText("สถาปัตยกรรมระบบ");
 });
 
+test.describe("project gallery", () => {
+  const url = "/en/projects/rfid-garment-tracking/";
+
+  test("on desktop it shows one slide at a time with working controls", async ({ page }) => {
+    await page.clock.install();
+    await page.goto(url);
+    const gallery = page.getByRole("region", { name: "Screenshots" });
+    await gallery.scrollIntoViewIfNeeded();
+    await expect(gallery).toHaveAttribute("aria-roledescription", "carousel");
+    const figures = gallery.locator("figure");
+    const count = await figures.count();
+    expect(count).toBeGreaterThan(1);
+    await expect(gallery.getByRole("button", { name: /^Show image \d+$/ })).toHaveCount(count);
+    await expect(figures.locator("visible=true")).toHaveCount(1);
+    await expect(figures.first()).toBeVisible();
+    // A long thumbnail strip scrolls inside the column instead of widening the gallery.
+    const fit = await gallery.evaluate((node) => ({
+      gallery: node.getBoundingClientRect().width,
+      column: (node.parentElement as HTMLElement).clientWidth,
+    }));
+    expect(fit.gallery).toBeLessThanOrEqual(fit.column);
+    await expect(gallery.getByRole("button", { name: "Pause slideshow" })).toBeInViewport();
+
+    // Rotation: one interval moves to the next slide on its own.
+    await page.clock.runFor(7000);
+    await expect(gallery.getByText(`2 / ${count}`)).toBeVisible();
+    await expect(figures.nth(1)).toBeVisible();
+
+    await gallery.getByRole("button", { name: "Pause slideshow" }).click();
+    await page.clock.runFor(14000);
+    await expect(gallery.getByText(`2 / ${count}`)).toBeVisible();
+    await expect(gallery.getByRole("button", { name: "Play slideshow" })).toBeVisible();
+
+    await gallery.getByRole("button", { name: "Next image" }).click();
+    await expect(gallery.getByText(`3 / ${count}`)).toBeVisible();
+    await gallery.getByRole("button", { name: `Show image ${count}` }).click();
+    await expect(gallery.getByText(`${count} / ${count}`)).toBeVisible();
+    await expect(figures.last()).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(gallery.getByText(`1 / ${count}`)).toBeVisible();
+    await expect(figures.locator("visible=true")).toHaveCount(1);
+  });
+
+  test("on desktop it starts paused for reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install();
+    await page.goto(url);
+    const gallery = page.getByRole("region", { name: "Screenshots" });
+    await gallery.scrollIntoViewIfNeeded();
+    await expect(gallery.getByRole("button", { name: "Play slideshow" })).toBeVisible();
+    await page.clock.runFor(14000);
+    await expect(gallery.getByText(/^1 \/ \d+$/)).toBeVisible();
+  });
+
+  test("a single image keeps its natural layout on desktop", async ({ page }) => {
+    await page.goto("/en/projects/medication-dispensing-app/");
+    const gallery = page.getByRole("region", { name: "Screenshots" });
+    await expect(gallery.locator("figure")).toHaveCount(1);
+    await expect(gallery).not.toHaveAttribute("aria-roledescription", /./);
+    await expect(gallery.locator("figure")).toHaveCSS("position", "static");
+    await expect(gallery.getByRole("button", { name: "Next image" })).toHaveCount(0);
+  });
+
+  test.describe("on a phone", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test("it stacks every image and hides the slideshow controls", async ({ page }) => {
+      await page.goto(url);
+      const gallery = page.getByRole("region", { name: "Screenshots" });
+      await expect(gallery).not.toHaveAttribute("aria-roledescription", /./);
+      const figures = gallery.locator("figure");
+      const count = await figures.count();
+      expect(count).toBeGreaterThan(1);
+      for (let index = 0; index < count; index += 1) {
+        await figures.nth(index).scrollIntoViewIfNeeded();
+        await expect(figures.nth(index)).toBeVisible();
+      }
+      await expect(gallery.getByRole("button", { name: "Next image" })).toBeHidden();
+      await expect(gallery.getByRole("button", { name: "Pause slideshow" })).toBeHidden();
+    });
+  });
+});
+
 test("the PDM chatbot project shows its approval-flow diagram and overview video", async ({
   page,
   request,
