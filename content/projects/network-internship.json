@@ -41,6 +41,32 @@
     }
   ],
   "tech": ["TP-Link Omada", "Cisco Catalyst 2960L"],
+  "captions": {
+    "upload-2f8f4d21-adcb-4808-946f-6cb8dc79ab9e.png": {
+      "en": "Outdoor access point with external antennas for the store area",
+      "th": "access point แบบ outdoor พร้อมเสาอากาศภายนอกสำหรับพื้นที่คลังสินค้า"
+    },
+    "upload-3dca0abf-7ae4-4341-9a55-21f115141ca7.png": {
+      "en": "Cisco Catalyst 2960L, the switch for the redundant wireless controller link",
+      "th": "Cisco Catalyst 2960L สวิตช์สำหรับเชื่อม wireless controller สำรอง"
+    },
+    "upload-3f312194-6f2e-4cd3-8162-0f19a10c2933.png": {
+      "en": "Mounting an access point during the store wireless installation",
+      "th": "ติดตั้ง access point ระหว่างวางระบบ wireless ของคลังสินค้า"
+    },
+    "upload-6485a6f2-b52b-4d6a-9596-5d83f9533ce2.png": {
+      "en": "Access points prepared for configuration",
+      "th": "access point ที่เตรียมไว้สำหรับตั้งค่า"
+    },
+    "upload-d992a3cf-d1db-4a34-bac0-fe5e290daa46.png": {
+      "en": "Testing the wireless connection on site with a laptop and a USB Wi-Fi adapter",
+      "th": "ทดสอบการเชื่อมต่อ wireless หน้างานด้วยแล็ปท็อปและ USB Wi-Fi adapter"
+    },
+    "upload-ec62ac63-5bef-45d8-bde8-da397a444b7d.png": {
+      "en": "TP-Link Omada, the controller platform for the store wireless network",
+      "th": "TP-Link Omada แพลตฟอร์ม controller ของระบบ wireless คลังสินค้า"
+    }
+  },
   "impact": {
     "costSavingThbPerYear": null,
     "label": {
@@ -52,5 +78,7 @@
   "sourceItems": [],
   "hiddenImages": [],
   "hiddenSections": ["diagram"],
-  "customSections": []
+  "customSections": [],
+  "thumbnailImage": "upload-3f312194-6f2e-4cd3-8162-0f19a10c2933.png",
+  "heroImage": "upload-d992a3cf-d1db-4a34-bac0-fe5e290daa46.png"
 }
