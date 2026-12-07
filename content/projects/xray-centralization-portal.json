@@ -53,6 +53,18 @@
     "02-portal-modules.jpg": {
       "en": "The four parts of the X-Ray Centralization portal",
       "th": "4 ส่วนของพอร์ทัลรวมงาน X-Ray"
+    },
+    "1796285895681.jpg": {
+      "en": "Before and after: paper records, badge transport and manual requests give way to e-learning and online OSL film badge requests",
+      "th": "ก่อนและหลัง: จากเอกสารกระดาษ การขนส่ง badge และการขอด้วยมือ เป็น e-learning และการขอ OSL film badge ออนไลน์"
+    },
+    "Picture9.png": {
+      "en": "Portal home: equipment, maintenance and calibration records, legal documents, OSL requests and e-learning",
+      "th": "หน้าแรกพอร์ทัล: เครื่อง X-Ray บันทึกบำรุงรักษาและสอบเทียบ เอกสารกฎหมาย คำขอ OSL และ e-learning"
+    },
+    "Picture10.png": {
+      "en": "OSL film badge flow: from the badge service request to online results that each user acknowledges within five days",
+      "th": "ลำดับงาน OSL film badge: ตั้งแต่ขอใช้บริการ badge จนถึงผลตรวจออนไลน์ที่ผู้ใช้ต้องกดรับทราบภายใน 5 วัน"
     }
   },
   "impact": {
@@ -64,8 +76,17 @@
   },
   "links": [],
   "sourceItems": [7, 15, 17, 21],
-  "hiddenImages": [],
+  "hiddenImages": ["upload-476809d8-c19e-4f3a-90be-dcc9e1ddb4b1.png"],
   "hiddenSections": [],
   "customSections": [],
-  "thumbnailImage": "02-portal-modules.jpg"
+  "thumbnailImage": "02-portal-modules.jpg",
+  "diagramImage": "50ea5605-40ca-47fe-ab22-44ad4555118a.png",
+  "diagramTitle": {
+    "en": "Re-certification E-learning Flow",
+    "th": "ลำดับการอบรม e-learning ต่ออายุ"
+  },
+  "diagramDescription": {
+    "en": "New users and the yearly re-certification follow the same path. Re-certification is scheduled once a year and emails each employee automatically, with alerts to their leader or supervisor from the name list. The employee works through the self-learning link, registers with their employee number and takes a test drawn from three test series. A pass is recorded automatically; a fail gets one re-test, and a second fail sends the employee back to the material. After passing, the employee picks an on-the-job training session from the four dates the QM lab sets each year, confirms it, and receives a reminder email three days before the session.",
+    "th": "ผู้ใช้ใหม่และการต่ออายุประจำปีใช้เส้นทางเดียวกัน การต่ออายุตั้งเวลาไว้ปีละครั้งและส่งอีเมลถึงพนักงานอัตโนมัติ พร้อมแจ้งหัวหน้างานตามรายชื่อ พนักงานเรียนผ่านลิงก์ self-learning จนจบ ลงทะเบียนด้วยรหัสพนักงาน แล้วทำแบบทดสอบที่สุ่มจาก 3 ชุด ถ้าผ่าน ระบบบันทึกผลให้อัตโนมัติ ถ้าไม่ผ่านจะได้สอบซ่อมหนึ่งครั้ง และถ้ายังไม่ผ่านต้องกลับไปเรียนใหม่ เมื่อผ่านแล้ว พนักงานเลือกรอบอบรม OJT จาก 4 วันที่แล็บ QM กำหนดในแต่ละปี กดยืนยัน และได้อีเมลแจ้งเตือนล่วงหน้า 3 วันก่อนอบรม"
+  }
 }
