@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Medication Dispensing Assistant: a graduation project, a tablet web app that helps ward nurses at Sansai Hospital, Chiang Mai, type medicine orders and sign for every dose. Screens use test data.
+
+00:06.000 --> 00:15.000
+Problem: ward nurses copied every order onto a paper sheet. Handwriting can be hard to read, and a busy round leaves little time to check twice. Transcription is one of four kinds of medication error.
+
+00:15.000 --> 00:19.000
+Step 1: nurses sign in with their ward's account; the whole ward shares it.
+
+00:19.000 --> 00:23.000
+Step 2: every patient on the ward, with bed, ward, admission time and HN, and date and time filters for the round.
+
+00:23.000 --> 00:27.000
+Step 3: the medicine sheet, typed: each medicine with its route, dose times and the nurse who gave it.
+
+00:27.000 --> 00:31.000
+Step 4: orders are typed into a form, with name, dose, route and frequency, instead of a handwritten line.
+
+00:31.000 --> 00:35.000
+Step 5: each medicine carries up to five dose times a day, so the round shows what is due.
+
+00:35.000 --> 00:39.000
+Step 6: the nurse signs on screen, so the sheet shows who gave each dose and when.
+
+00:39.000 --> 00:43.000
+Step 7: a summary with every signature, printed for the patient's medical record.
+
+00:43.000 --> 00:52.000
+The ward round stays the same. Only three steps move into the app: typing the order, signing each dose and keeping the record, in place of the handwritten sheet and the nurse note.
+
+00:52.000 --> 01:02.000
+Usability test with ten nurses in the inpatient surgical ward: 10 of 10 rated it accurate and quick, 9 found it easy to use, 9 said it covers their workflow, 7 saw no stability problems. Next step from their feedback: an admin view that tracks each user's work.
+
+01:02.000 --> 01:07.000
+A team of two, June 2022 to March 2023: Sawettachat Suthum built the app code and the Firebase database; Praecheen Nonsee led research, documentation and design.
+
+01:07.000 --> 01:12.000
+From ward survey to prototype, build, testing with nurses and the final report. Built with Next.js, React, Firebase and Tailwind CSS as a tablet web app.

@@ -170,7 +170,7 @@ test.describe("project gallery", () => {
   });
 
   test("a single image keeps its natural layout on desktop", async ({ page }) => {
-    await page.goto("/en/projects/medication-dispensing-app/");
+    await page.goto("/en/projects/spare-part-online/");
     const gallery = page.getByRole("region", { name: "Screenshots" });
     await expect(gallery.locator("figure")).toHaveCount(1);
     await expect(gallery).not.toHaveAttribute("aria-roledescription", /./);
@@ -236,4 +236,26 @@ test("the change-management project shows its approval-flow diagram, video and g
 
   await page.goto("/th/projects/change-management-portal/");
   await expect(page.locator("#diagram-title")).toHaveText("ลำดับการอนุมัติของลูกค้า");
+});
+
+test("the medication project shows its ward-round diagram, video, gallery and sections", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/medication-dispensing-app/");
+  await expect(page.locator("#diagram-title")).toHaveText("Ward Medication Round");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(/^\/images\/diagrams\/medication-dispensing-app\/[a-f0-9-]+\.png$/);
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/medication-dispensing-app/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+  await expect(page.locator("figure img[src$='/04-sign-to-confirm.jpg']").first()).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Usability test" })).toBeVisible();
+  await expect(page.getByText("Praecheen Nonsee")).toBeVisible();
+
+  await page.goto("/th/projects/medication-dispensing-app/");
+  await expect(page.locator("#diagram-title")).toHaveText("รอบการให้ยาในหอผู้ป่วย");
 });
