@@ -6,20 +6,21 @@
   },
   "kind": "academic",
   "category": "web",
+  "period": "2022-06/2023-03",
   "teams": [],
   "highlight": false,
   "order": 15,
   "summary": {
-    "en": "Graduation project: a web app that helps ward nurses record medicine orders and check dispensing times, to cut handwriting and human errors.",
-    "th": "โปรเจกต์จบ: เว็บแอปที่ช่วยพยาบาลในหอผู้ป่วยบันทึกคำสั่งยาและดูเวลาจ่ายยา เพื่อลดความผิดพลาดจากลายมือและจากคน"
+    "en": "Graduation project: a tablet web app for ward nurses at Sansai Hospital, Chiang Mai. Nurses type medicine orders, see which doses are due and sign for each one, to cut handwriting and human errors.",
+    "th": "โปรเจกต์จบ: เว็บแอปบนแท็บเล็ตสำหรับพยาบาลในหอผู้ป่วยของโรงพยาบาลสันทราย เชียงใหม่ พยาบาลพิมพ์คำสั่งยา ดูว่ายาไหนถึงเวลาให้ และเซ็นยืนยันทุกครั้งที่ให้ยา เพื่อลดความผิดพลาดจากลายมือและจากคน"
   },
   "problem": {
-    "en": "Nurses in a hospital ward in Chiang Mai wrote medicine orders by hand, which caused handwriting errors and made the work hard to recheck.",
-    "th": "พยาบาลในหอผู้ป่วยของโรงพยาบาลแห่งหนึ่งในเชียงใหม่เขียนคำสั่งยาด้วยมือ ทำให้เกิดความผิดพลาดจากลายมือและตรวจสอบงานซ้ำได้ยาก"
+    "en": "Nurses in the inpatient surgical ward at Sansai Hospital, Chiang Mai, copied every medicine order onto a paper sheet by hand. Handwriting can be hard to read, and a busy round leaves little time to check twice, so transcription and administration errors could slip through.",
+    "th": "พยาบาลในหอผู้ป่วยศัลยกรรมของโรงพยาบาลสันทราย เชียงใหม่ ต้องคัดลอกคำสั่งยาทุกรายการลงแผ่นกระดาษด้วยมือ ลายมืออาจอ่านยาก และรอบการให้ยาที่งานยุ่งทำให้ตรวจซ้ำได้น้อย ความผิดพลาดตอนคัดลอกและตอนให้ยาจึงหลุดรอดได้"
   },
   "solution": {
-    "en": "A web app that keeps the ward's existing process: after the doctor prescribes and the order goes to the pharmacist, the nurse types the order into the app, then filters by date and time to see which medicines to give. Same work process, better quality.",
-    "th": "เว็บแอปที่ใช้ขั้นตอนเดิมของหอผู้ป่วย หลังแพทย์สั่งยาและส่งคำสั่งไปเภสัชกรแล้ว พยาบาลพิมพ์คำสั่งยาลงในแอป จากนั้นกรองตามวันและเวลาเพื่อดูว่าต้องให้ยาอะไร ขั้นตอนเดิม แต่คุณภาพดีขึ้น"
+    "en": "A web app that keeps the ward's existing round. After the doctor prescribes and the order goes to the pharmacist, the nurse types it into the app instead of the paper sheet, filters by date and time to see which doses are due, and signs on screen for each dose. A summary of every dose and signature prints for the medical record.",
+    "th": "เว็บแอปที่ใช้รอบการให้ยาแบบเดิมของหอผู้ป่วย หลังแพทย์สั่งยาและส่งคำสั่งไปเภสัชกรแล้ว พยาบาลพิมพ์คำสั่งลงในแอปแทนแผ่นกระดาษ กรองตามวันและเวลาเพื่อดูว่ายาไหนถึงเวลาให้ และเซ็นยืนยันบนหน้าจอทุกครั้งที่ให้ยา สรุปการให้ยาพร้อมลายเซ็นทั้งหมดพิมพ์เก็บเป็นเวชระเบียนได้"
   },
   "features": [
     {
@@ -27,29 +28,126 @@
       "th": "พิมพ์คำสั่งยาแทนการเขียนมือ"
     },
     {
-      "en": "Filter by date and time to see what to give",
-      "th": "กรองตามวันและเวลาเพื่อดูยาที่ต้องให้"
+      "en": "Up to five dose times a day for each medicine",
+      "th": "กำหนดเวลาให้ยาได้สูงสุด 5 ครั้งต่อวันต่อรายการ"
     },
     {
-      "en": "Patient lists by ward",
-      "th": "รายชื่อผู้ป่วยแยกตามหอ"
+      "en": "Date and time filters show which doses are due",
+      "th": "กรองตามวันและเวลาเพื่อดูยาที่ถึงเวลาให้"
     },
     {
-      "en": "Easier rechecking for nurses",
-      "th": "พยาบาลตรวจสอบงานซ้ำได้ง่ายขึ้น"
+      "en": "On-screen signature for every dose given",
+      "th": "เซ็นยืนยันบนหน้าจอทุกครั้งที่ให้ยา"
+    },
+    {
+      "en": "Printable summary for the medical record",
+      "th": "สรุปการให้ยาที่พิมพ์เก็บเป็นเวชระเบียนได้"
+    },
+    {
+      "en": "Patient lists by ward, searchable by HN",
+      "th": "รายชื่อผู้ป่วยแยกตามหอ ค้นหาด้วย HN ได้"
     }
   ],
   "tech": ["Next.js", "React", "Firebase", "Tailwind CSS"],
+  "captions": {
+    "01-sign-in.jpg": {
+      "en": "Ward sign-in: nurses on the same ward share one ward account",
+      "th": "เข้าสู่ระบบด้วยบัญชีของหอผู้ป่วย พยาบาลในหอเดียวกันใช้บัญชีร่วมกัน"
+    },
+    "02-ward-patient-list.jpg": {
+      "en": "Female surgical ward patient list with bed, ward, admission time and HN (test data)",
+      "th": "รายชื่อผู้ป่วยแผนกศัลยกรรมหญิง พร้อมเตียง หอ เวลารับเข้า และ HN (ข้อมูลทดสอบ)"
+    },
+    "03-medicine-sheet.jpg": {
+      "en": "Patient record and medicine sheet: each dose time with the nurse who gave it",
+      "th": "ประวัติผู้ป่วยและตารางยา: ทุกเวลาให้ยาพร้อมผู้ให้ยา"
+    },
+    "04-sign-to-confirm.jpg": {
+      "en": "The nurse signs on screen to confirm a dose was given",
+      "th": "พยาบาลเซ็นชื่อบนหน้าจอเพื่อยืนยันว่าให้ยาแล้ว"
+    },
+    "05-edit-patient.jpg": {
+      "en": "Editing patient details in a form that fills in the current values",
+      "th": "แก้ไขข้อมูลผู้ป่วยในฟอร์มที่กรอกค่าปัจจุบันไว้ให้"
+    },
+    "06-add-medicine.jpg": {
+      "en": "Adding a medicine: generic name, dose, route and frequency",
+      "th": "เพิ่มรายการยา: ชื่อสามัญ ขนาดยา route และความถี่"
+    },
+    "07-dose-times.jpg": {
+      "en": "Up to five dose times a day for each medicine",
+      "th": "กำหนดเวลาให้ยาได้สูงสุด 5 ครั้งต่อวันต่อรายการ"
+    },
+    "08-summary.jpg": {
+      "en": "Summary of the doses given and the nurses' signatures before printing",
+      "th": "สรุปการให้ยาและลายเซ็นพยาบาลก่อนพิมพ์"
+    },
+    "09-print.jpg": {
+      "en": "Printing the medicine sheet for the medical record",
+      "th": "พิมพ์ตารางยาเก็บเป็นเวชระเบียน"
+    },
+    "upload-6dddbf84-b73d-4010-b173-1a761b99a6d5.png": {
+      "en": "From the doctor's order to the nurse's medicine round",
+      "th": "จากคำสั่งแพทย์ถึงรอบการให้ยาของพยาบาล"
+    },
+    "upload-87680ff0-6356-4ee5-9437-5156ac533b4e.png": {
+      "en": "The project team with nurses at Sansai Hospital",
+      "th": "ทีมโปรเจกต์กับพยาบาลที่โรงพยาบาลสันทราย"
+    }
+  },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "72-second silent overview: the handwriting problem, seven app screens with test data, the ward round as a diagram, results from ten nurses and the team.",
+        "th": "คลิปสรุป 72 วินาทีแบบไม่มีเสียง: ปัญหาจากลายมือ หน้าจอแอป 7 หน้าที่ใช้ข้อมูลทดสอบ diagram รอบการให้ยาในหอผู้ป่วย ผลทดสอบจากพยาบาล 10 คน และทีมผู้พัฒนา"
+      },
+      "muted": true
+    }
+  },
   "impact": {
     "costSavingThbPerYear": null,
     "label": {
-      "en": "Graduation project, 2023",
-      "th": "โปรเจกต์จบ ปี 2023"
+      "en": "Tested with 10 ward nurses",
+      "th": "ทดสอบกับพยาบาลในหอผู้ป่วย 10 คน"
     }
   },
   "links": [],
   "sourceItems": [],
   "hiddenImages": [],
   "hiddenSections": [],
-  "customSections": []
+  "customSections": [
+    {
+      "id": "aad5602b-c8b1-4717-8091-55bcafa83d31",
+      "heading": {
+        "en": "Usability test",
+        "th": "ผลทดสอบการใช้งาน"
+      },
+      "body": {
+        "en": "Ten nurses in the inpatient surgical ward at Sansai Hospital tried the app and answered a survey. All ten rated it accurate and quick to respond, nine found it easy to use, nine said it covers their current workflow and seven ran into no stability problems. Their main feedback was that a wrong entry is hard to trace back, so the suggested next step is an admin view that tracks each user's work.",
+        "th": "พยาบาล 10 คนในหอผู้ป่วยศัลยกรรมของโรงพยาบาลสันทรายทดลองใช้แอปและตอบแบบสอบถาม ทั้ง 10 คนให้คะแนนว่าแอปทำงานถูกต้องและตอบสนองเร็ว 9 คนว่าใช้งานง่าย 9 คนว่าครอบคลุมขั้นตอนการทำงานเดิม และ 7 คนไม่พบปัญหาความเสถียร ข้อเสนอแนะหลักคือถ้าบันทึกผิดจะย้อนตรวจได้ยาก ขั้นต่อไปที่เสนอจึงเป็นหน้าผู้ดูแลที่ติดตามการทำงานของผู้ใช้แต่ละคน"
+      }
+    },
+    {
+      "id": "f1d9c109-3857-4d03-af5a-2717dd35c01c",
+      "heading": {
+        "en": "Team",
+        "th": "ทีม"
+      },
+      "body": {
+        "en": "A two-person team, June 2022 to March 2023. I handled research, the app code and the Firebase database; Praecheen Nonsee handled research, documentation and design.",
+        "th": "ทีม 2 คน ระหว่างมิถุนายน 2022 ถึงมีนาคม 2023 ผมรับผิดชอบงานวิจัย โค้ดของแอป และฐานข้อมูล Firebase ส่วน Praecheen Nonsee รับผิดชอบงานวิจัย เอกสาร และการออกแบบ"
+      }
+    }
+  ],
+  "thumbnailImage": "upload-87680ff0-6356-4ee5-9437-5156ac533b4e.png",
+  "heroImage": "03-medicine-sheet.jpg",
+  "diagramImage": "ffca2ff0-2949-47fe-9a67-1b6ff55a3b30.png",
+  "diagramTitle": {
+    "en": "Ward Medication Round",
+    "th": "รอบการให้ยาในหอผู้ป่วย"
+  },
+  "diagramDescription": {
+    "en": "The app keeps the ward's medication round and changes only how it is recorded. A nurse checks the doctor's order and asks the prescribing doctor if it is not clear. The order is scanned to the pharmacy and typed into the app instead of the paper medical sheet. The pharmacist checks it and prepares the medicine, and the nurse checks the medicine and sends it back if it is wrong. The nurse prepares each patient's medicine by bed, double-checks the order and gives it, signs on screen for each dose, and the round is kept in the app as a printable summary instead of the nurse note.",
+    "th": "แอปใช้รอบการให้ยาแบบเดิมของหอผู้ป่วย เปลี่ยนเฉพาะวิธีบันทึก พยาบาลตรวจคำสั่งแพทย์ และถามแพทย์ผู้สั่งถ้าไม่ชัดเจน คำสั่งยาถูกสแกนส่งเภสัชกรและพิมพ์ลงในแอปแทนแผ่นกระดาษ เภสัชกรตรวจและจัดยา พยาบาลตรวจยาและส่งคืนถ้าไม่ถูกต้อง จากนั้นพยาบาลจัดยาตามเตียงผู้ป่วย ตรวจคำสั่งซ้ำก่อนให้ยา เซ็นยืนยันบนหน้าจอทุกครั้งที่ให้ยา และรอบการให้ยาถูกเก็บในแอปเป็นสรุปที่พิมพ์ได้แทนบันทึกทางการพยาบาล"
+  }
 }

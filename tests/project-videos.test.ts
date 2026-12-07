@@ -83,6 +83,15 @@ it("lists folder videos with their real size and caption tracks", () => {
     height: 720,
   });
   expect(cmVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
+  const medVideos = listProjectVideos("medication-dispensing-app");
+  expect(medVideos).toHaveLength(1);
+  expect(medVideos[0]).toMatchObject({
+    file: "01-overview.mp4",
+    src: "/videos/projects/medication-dispensing-app/01-overview.mp4",
+    width: 1280,
+    height: 720,
+  });
+  expect(medVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
   expect(listProjectVideos("no-such-project")).toEqual([]);
 });
 
