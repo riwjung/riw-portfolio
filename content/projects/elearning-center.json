@@ -44,11 +44,72 @@
       "th": "อีเมล escalation อัตโนมัติ"
     }
   ],
-  "tech": [],
+  "tech": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Ant Design",
+    "Tailwind CSS",
+    "ASP.NET Core",
+    "SQL Server"
+  ],
   "captions": {
+    "01-overview.png": {
+      "en": "Overview of course creation, timed assessments, recorded results, and automated training follow-up.",
+      "th": "ภาพรวมระบบสร้างคอร์ส ทำแบบทดสอบแบบจับเวลา บันทึกผลสอบ และติดตามผู้ที่ยังเรียนไม่ครบผ่านอีเมล"
+    },
     "01-welcome.jpg": {
       "en": "Welcome page of the E-Learning Center",
       "th": "หน้าต้อนรับของ E-Learning Center"
+    },
+    "02-course-catalogue.jpg": {
+      "en": "Course catalogue: search by name or filter by category (demo copy, fictional data)",
+      "th": "หน้ารวมคอร์ส ค้นหาด้วยชื่อหรือกรองตามหมวดหมู่ (ระบบฉบับเดโม ข้อมูลสมมติ)"
+    },
+    "03-course-detail.jpg": {
+      "en": "Course page with its lessons and time limit",
+      "th": "หน้ารายละเอียดคอร์ส พร้อมจำนวนบทเรียนและเวลาเรียน"
+    },
+    "04-lesson-pdf.jpg": {
+      "en": "A lesson opens its PDF slides right in the browser",
+      "th": "บทเรียนเปิดสไลด์ PDF ได้ในเบราว์เซอร์ทันที"
+    },
+    "05-exam-question.jpg": {
+      "en": "Timed exam: one question at a time with a countdown",
+      "th": "ข้อสอบแบบจับเวลา ทำทีละข้อพร้อมนับถอยหลัง"
+    },
+    "06-exam-result.jpg": {
+      "en": "Result: the score is checked against the pass mark",
+      "th": "ผลสอบ: เทียบคะแนนกับเกณฑ์ผ่าน"
+    },
+    "07-admin-dashboard.jpg": {
+      "en": "Admin control center: courses, assignment rules, the default policy and recent passers",
+      "th": "หน้าควบคุมของแอดมิน: คอร์ส กฎการมอบหมาย นโยบายเริ่มต้น และผู้สอบผ่านล่าสุด"
+    },
+    "08-course-editor.jpg": {
+      "en": "Course editor: course card, summary, category and lessons",
+      "th": "หน้าแก้ไขคอร์ส: การ์ดคอร์ส คำอธิบาย หมวดหมู่ และบทเรียน"
+    },
+    "09-lesson-builder.jpg": {
+      "en": "Lesson builder with the lesson's own exam settings",
+      "th": "หน้าสร้างบทเรียน พร้อมตั้งค่าการสอบเฉพาะบทเรียนนั้น"
+    },
+    "10-policy-manager.jpg": {
+      "en": "Exam policy: pass score, question count, attempts, lockout days and time limit",
+      "th": "นโยบายการสอบ: เกณฑ์ผ่าน จำนวนข้อ จำนวนครั้งที่สอบได้ จำนวนวันล็อก และเวลาทำข้อสอบ"
+    },
+    "11-assignment-manager.jpg": {
+      "en": "Assignment rules send a course to a department or a named employee",
+      "th": "กฎการมอบหมายส่งคอร์สให้ทั้งแผนกหรือพนักงานรายคน"
+    }
+  },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "76-second silent overview: the old ESD system, eight screens from a demo copy with fictional data, the learner exam flow as a diagram, what phase 2 delivered and the estimated saving.",
+        "th": "คลิปสรุป 76 วินาทีแบบไม่มีเสียง: ระบบ ESD เดิม หน้าจอ 8 หน้าจากระบบฉบับเดโมที่ใช้ข้อมูลสมมติ diagram ขั้นตอนการสอบของผู้เรียน งานที่ส่งมอบในเฟส 2 และการประหยัดโดยประมาณ"
+      },
+      "muted": true
     }
   },
   "impact": {
@@ -60,9 +121,18 @@
   },
   "links": [],
   "sourceItems": [12, 13],
-  "hiddenImages": [],
+  "hiddenImages": ["upload-5e6412f0-98b8-401a-844f-9d168564504a.png"],
   "hiddenSections": [],
   "customSections": [],
   "thumbnailImage": "upload-89113805-be70-4bcd-9616-82608b4f4c45.png",
-  "heroImage": "upload-89113805-be70-4bcd-9616-82608b4f4c45.png"
+  "heroImage": "02-course-catalogue.jpg",
+  "diagramImage": "1f3f05fd-d2ef-423f-9deb-b9c53d8413cc.png",
+  "diagramTitle": {
+    "en": "Learner Exam Flow",
+    "th": "ขั้นตอนการสอบของผู้เรียน"
+  },
+  "diagramDescription": {
+    "en": "A course is assigned by department, position or name. The learner studies the lessons, passes an eligibility check and sits a timed exam. A score at or above the lesson's pass mark saves the training record. A fail can be retried while attempts remain; otherwise the lesson locks for a set number of days until the lockout ends or an admin unlocks it.",
+    "th": "คอร์สถูกมอบหมายตามแผนก ตำแหน่ง หรือรายชื่อ ผู้เรียนศึกษาบทเรียน ผ่านการตรวจสิทธิ์ แล้วทำข้อสอบแบบจับเวลา ถ้าคะแนนถึงเกณฑ์ผ่านของบทเรียน ระบบจะบันทึกประวัติการอบรม ถ้าไม่ผ่านและยังเหลือสิทธิ์ก็สอบใหม่ได้ ถ้าสิทธิ์หมด บทเรียนจะถูกล็อกตามจำนวนวันที่กำหนด จนครบกำหนดหรือแอดมินปลดล็อก"
+  }
 }

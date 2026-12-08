@@ -271,3 +271,24 @@ test("the spare-part project shows its review-cycle diagram, video and demo scre
   await page.goto("/th/projects/spare-part-online/");
   await expect(page.locator("#diagram-title")).toHaveText("รอบการทบทวนอะไหล่ประจำปี");
 });
+
+test("the e-learning project shows its exam-flow diagram, video and demo screens", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/elearning-center/");
+  await expect(page.locator("#diagram-title")).toHaveText("Learner Exam Flow");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(/^\/images\/diagrams\/elearning-center\/[a-f0-9-]+\.png$/);
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/elearning-center/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+  await expect(page.locator("figure img[src$='/05-exam-question.jpg']").first()).toBeAttached();
+  await expect(page.locator("img[src*='upload-5e6412f0']")).toHaveCount(0);
+
+  await page.goto("/th/projects/elearning-center/");
+  await expect(page.locator("#diagram-title")).toHaveText("ขั้นตอนการสอบของผู้เรียน");
+});
