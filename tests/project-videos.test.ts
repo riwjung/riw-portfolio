@@ -50,8 +50,8 @@ it("lists folder videos with their real size and caption tracks", () => {
   const lcrVideos = listProjectVideos("manufacturing-tools-improvements");
   expect(lcrVideos).toHaveLength(1);
   expect(lcrVideos[0]).toMatchObject({
-    file: "01-lcr-workflow.mp4",
-    src: "/videos/projects/manufacturing-tools-improvements/01-lcr-workflow.mp4",
+    file: "01-overview.mp4",
+    src: "/videos/projects/manufacturing-tools-improvements/01-overview.mp4",
     width: 1280,
     height: 720,
   });

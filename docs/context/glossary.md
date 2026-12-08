@@ -17,7 +17,7 @@ Last reviewed: 2026-12-01
 | PFD | Process Flow Diagram |
 | SAP routing | The sequence of manufacturing operations defined in SAP |
 | BOM | Bill of Materials |
-| LCR | The component-placement program creation system that reads BOM files |
+| LCR | LCR Program File Generate: the system that turns a BOM file into LCR test programs, one CSV per board side and zone (case study slug `manufacturing-tools-improvements`) |
 | ESD | Electrostatic discharge; ESD garments are anti-static work clothes |
 | UHF RFID | Ultra-high-frequency radio tags, read in batches by a reader |
 | OQA, IQA | Outgoing and Incoming Quality Assurance |

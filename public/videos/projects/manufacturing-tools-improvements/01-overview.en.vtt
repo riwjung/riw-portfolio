@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+LCR Program File Generate: turns a BOM file into LCR test programs, one CSV per side and zone, with each part's test settings taken from six setup tables. Screens come from a demo copy with fictional data.
+
+00:06.000 --> 00:14.000
+Problem: engineers re-entered BOM data for each revision and checked quantities, sides, zones and skip positions by hand. The team needed to upload the BOM, order the positions, take settings from rules and check the count.
+
+00:14.000 --> 00:17.400
+Step 1, upload the BOM: pick the board, document and rev, then the Excel file; columns are checked and parts counted.
+
+00:17.400 --> 00:20.800
+Step 2: set the measuring order for each side and zone; drag rows to reorder and flag a skip.
+
+00:20.800 --> 00:24.200
+Step 3: when adding a position, the list offers only references not yet placed, and a counter shows what is pending.
+
+00:24.200 --> 00:27.600
+Step 4: save rev A as rev B. The BOM rows and references carry over, then the positions are placed.
+
+00:27.600 --> 00:31.000
+Step 5: in the program preview, type, method, value, prefix, unit and tolerance come from the setup tables.
+
+00:31.000 --> 00:34.400
+Step 6: the program total sits beside the BOM count, and the export writes one CSV per side and zone into a ZIP.
+
+00:34.400 --> 00:37.800
+Step 7, master setup: a lookup word in the description or reference sets the material type.
+
+00:37.800 --> 00:41.200
+Step 8: each material type is measured on the LCR or checked visually.
+
+00:41.200 --> 00:44.600
+Step 9: a size rule can send very small parts to a visual check instead of the LCR.
+
+00:44.600 --> 00:48.000
+Step 10: an additional condition lets a matching description set its own value and tolerance.
+
+00:48.000 --> 00:57.000
+Program flow: upload the BOM, split and count, place the positions, apply the master rules, check the total against the BOM quantity, then export one ZIP of CSV files for the LCR tester.
+
+00:57.000 --> 01:06.000
+How one part gets its settings: R1, RES 10K OHM 1% 0603, passes through the six setup tables and becomes one CSV row. A new part type needs a rule, not a code change.
+
+01:06.000 --> 01:16.000
+Estimated impact: about 38,000 THB a year. From BOM file to LCR tester: upload, place, apply rules, check the total, export. Built with Next.js, React, TypeScript, Ant Design, Tailwind CSS, ASP.NET Core and SQL Server.
