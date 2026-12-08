@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Hana E-Learning Center: a company-wide course platform where admins build courses, timed exams and passing scores, and every pass lands in the training record. Screens come from a demo copy with fictional data.
+
+00:06.000 --> 00:15.000
+Problem: training ran on an old VB.NET system made for ESD courses. Every other department needed one place to build its own courses, run the exams and keep the results.
+
+00:15.000 --> 00:19.000
+Step 1, learner: find a course by name or category; each card shows its lessons, PDFs and time limit.
+
+00:19.000 --> 00:23.000
+Step 2: each lesson opens its PDF slides and articles right in the browser.
+
+00:23.000 --> 00:27.000
+Step 3: a timed exam, one question at a time, with a countdown set by the lesson's policy.
+
+00:27.000 --> 00:31.000
+Step 4: the score is checked against the pass mark and the attempt is saved.
+
+00:31.000 --> 00:35.000
+Step 5, admin: one control center for courses, lessons, assignment rules, the default policy and quarterly reminders.
+
+00:35.000 --> 00:39.000
+Step 6: admins build the course card, summary and category, then lessons with their PDFs and questions.
+
+00:39.000 --> 00:43.000
+Step 7: pass score, question count, attempts, lockout days and time limit, with overrides per lesson.
+
+00:43.000 --> 00:47.000
+Step 8: assignment rules send a course to a department or a named employee, with start and end dates.
+
+00:47.000 --> 00:56.000
+Exam flow: course assigned, study the lessons, eligibility check, timed exam, then the score against the pass mark. A pass saves the training record; a fail retries while attempts remain, otherwise the lesson locks until the lockout ends or an admin unlocks it.
+
+00:56.000 --> 01:06.000
+Phase 2 delivered five more courses with their own business logic, owners and admins per course, a secured exam-history search and automated email escalation. Passed attempts are validated before they reach the training records.
+
+01:06.000 --> 01:16.000
+Estimated impact: about 23,000 THB a year from one company-wide training platform that replaces the old VB.NET system. Built with Next.js, React, TypeScript, Ant Design, ASP.NET Core and SQL Server.
