@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+X-Ray Centralization Portal: one portal for the X-ray team, with machines, regulations and training records, linked to a new app for film badge requests and quarterly dose results. Screens come from demo copies with fictional data.
+
+00:06.000 --> 00:14.000
+Problem: machine data, regulation files, training results and film badge requests sat apart, with paper records and manual requests in between. The team needed one portal, self-service updates, online badge requests and tracked dose results.
+
+00:14.000 --> 00:17.400
+Step 1, portal: each center is a card on the home page; the film badge and e-learning cards open the linked apps.
+
+00:17.400 --> 00:20.800
+Step 2: in edit mode, admins change each card's title, text and picture in place, without a developer.
+
+00:20.800 --> 00:24.200
+Step 3: every machine by site, with photos, serial number and limits, and each machine's inspection and maintenance PDFs.
+
+00:24.200 --> 00:27.600
+Step 4: LPN1 and LPN2 totals by machine type, above the full table of machine records.
+
+00:27.600 --> 00:31.000
+Step 5: a regulation library of acts, ministerial regulations, notifications and forms, grouped and opened as PDFs.
+
+00:31.000 --> 00:34.400
+Step 6: the training record reads pass results and scores from the e-learning exam.
+
+00:34.400 --> 00:37.800
+Step 7, film badge app: type an employee number and the name, department and position fill in from the HR master.
+
+00:37.800 --> 00:41.200
+Step 8: admins review every request in one queue, with its type, status and last update.
+
+00:41.200 --> 00:44.600
+Step 9: each employee sees their dose for this quarter, this year and five years, then acknowledges it.
+
+00:44.600 --> 00:48.000
+Step 10: the dosimeter registry per site, imported from Excel or added by an admin.
+
+00:48.000 --> 00:57.000
+Connected systems: the portal opens the e-learning course and reads its exam results, and its dosimeter card opens the film badge app. Both sign in through the central login; the film badge app looks up employees in the HR master and queues mail through the central mail queue.
+
+00:57.000 --> 01:06.000
+Quarterly dose report: the admin uploads the vendor's Excel and PDF, rows are matched to people, and employees acknowledge their results. Late acknowledgements escalate to supervisors one day and three days after the due date, through a SQL Server Agent job.
+
+01:06.000 --> 01:16.000
+Four centers in one portal: machines, documents, film badges and training. Film badge app Phase 1 and the dose report are in user acceptance testing, November 2026. Built with Next.js, React, TypeScript, Tailwind CSS, Ant Design, ASP.NET Core and SQL Server.

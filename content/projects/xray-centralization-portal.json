@@ -6,53 +6,137 @@
   },
   "kind": "work",
   "category": "web",
-  "period": "2026-04/2026-09",
+  "period": "2026-04/2026-11",
   "teams": ["QM"],
   "highlight": false,
   "order": 7,
   "summary": {
-    "en": "One portal for the X-ray inspection team: a landing page they edit themselves, a machine database, film badge requests with reminders, and training records.",
-    "th": "พอร์ทัลเดียวสำหรับทีมตรวจ X-Ray มีหน้าแรกที่ทีมแก้เองได้ ฐานข้อมูลเครื่อง ระบบขอ film badge พร้อมแจ้งเตือน และประวัติการอบรม"
+    "en": "One portal for the X-ray team: machine records by site, regulation documents and training records on a home page the team edits itself, linked to the re-certification e-learning and a new OSL film badge app for badge requests and quarterly dose results.",
+    "th": "พอร์ทัลเดียวสำหรับทีม X-Ray รวมข้อมูลเครื่องแยกตาม site เอกสารกฎหมาย และประวัติการอบรม บนหน้าแรกที่ทีมแก้ไขเองได้ เชื่อมกับ e-learning ต่ออายุ และแอป OSL film badge ใหม่สำหรับขอ badge และรับผลปริมาณรังสีรายไตรมาส"
   },
   "problem": {
-    "en": "The failure analysis team's X-ray work (re-certification training, film badges, government forms and machine data) was spread across separate places and manual steps.",
-    "th": "งาน X-Ray ของทีม FA ทั้งการอบรมต่ออายุ film badge แบบฟอร์มราชการ และข้อมูลเครื่อง กระจายอยู่หลายที่และต้องทำด้วยมือ"
+    "en": "The X-ray team's work (machine data, regulation files, re-certification results and OSL film badge requests) sat in separate places, with paper records, badge transport and manual requests in between.",
+    "th": "งานของทีม X-Ray ทั้งข้อมูลเครื่อง ไฟล์เอกสารกฎหมาย ผลการอบรมต่ออายุ และคำขอ OSL film badge กระจายอยู่หลายที่ โดยมีเอกสารกระดาษ การขนส่ง badge และการขอด้วยมือคั่นอยู่ระหว่างกัน"
   },
   "solution": {
-    "en": "One Next.js portal organized around four X-ray areas: re-certification e-learning links, OSL film badge draft modules, machine database management by site (photos, maintenance dates, inspection records and survey-meter files), and a self-service landing page for articles, activity cards and categorized regulation PDFs, with exam-result tables pulled from reporting APIs.",
-    "th": "พอร์ทัล Next.js เดียวที่รวมงาน X-Ray 4 ด้าน ได้แก่ การเชื่อมโยง e-learning ต่ออายุ ส่วนร่างระบบขอ OSL film badge ฐานข้อมูลเครื่อง X-Ray แยกตาม site (รูปถ่าย วันบำรุงรักษา/ตรวจรังสี และเอกสารมิเตอร์) พร้อมหน้าแรกที่ทีมแก้ไขการ์ดบทความและเอกสารกฎหมาย PDF ได้เอง รวมถึงตารางผลสอบจาก reporting API"
+    "en": "A Next.js portal with four centers: a machine database by site (photos, limits, inspection and maintenance PDFs), a document center for regulations and forms, a training record that reads the e-learning exam results, and a Personal Dosimeter Center card that opens the new OSL film badge app. Admins edit the home-page cards, articles and documents themselves. The film badge app (Next.js, an ASP.NET Core API and SQL Server) handles new, change and cancel requests with admin review, plus a quarterly dose report: the admin uploads the vendor's Excel and PDF, rows are matched to badge holders, each employee acknowledges their result on the dashboard, and a SQL Server Agent job escalates late acknowledgements to supervisors by email.",
+    "th": "พอร์ทัล Next.js ที่มี 4 ศูนย์ ได้แก่ ฐานข้อมูลเครื่องแยกตาม site (รูป ค่าพิกัด และ PDF การตรวจรังสีและบำรุงรักษา) ศูนย์เอกสารกฎหมายและแบบฟอร์ม ประวัติการอบรมที่อ่านผลสอบจาก e-learning และการ์ดศูนย์ Personal Dosimeter ที่เปิดแอป OSL film badge ใหม่ แอดมินแก้ไขการ์ด บทความ และเอกสารบนหน้าแรกได้เอง ส่วนแอป film badge (Next.js, ASP.NET Core API และ SQL Server) รองรับคำขอใหม่ เปลี่ยนแปลง และยกเลิก พร้อมการตรวจโดยแอดมิน และรายงานปริมาณรังสีรายไตรมาส แอดมินอัปโหลด Excel และ PDF จาก vendor ระบบจับคู่แต่ละแถวกับผู้ถือ badge พนักงานกดรับทราบผลบน dashboard และ SQL Server Agent job ส่งอีเมลแจ้งหัวหน้างานเมื่อรับทราบล่าช้า"
   },
   "features": [
     {
-      "en": "Self-service landing page with article and activity cards",
-      "th": "หน้าแรกที่ทีมแก้ไขเอง พร้อมการ์ดบทความและกิจกรรม"
+      "en": "Self-service home page: admins edit cards, articles and documents in place",
+      "th": "หน้าแรกที่แอดมินแก้ไขการ์ด บทความ และเอกสารได้เอง"
     },
     {
-      "en": "Machine list by site with photos, details and file uploads",
-      "th": "รายการเครื่องแยกตาม site พร้อมรูป รายละเอียด และอัปโหลดไฟล์"
+      "en": "Machine database by site with photos, limits and inspection and maintenance PDFs",
+      "th": "ฐานข้อมูลเครื่องแยกตาม site พร้อมรูป ค่าพิกัด และ PDF การตรวจรังสีและบำรุงรักษา"
     },
     {
-      "en": "OSL film badge module and government-form portal structure",
-      "th": "โครงสร้างโมดูล OSL film badge และแบบฟอร์มราชการ"
+      "en": "Regulation library grouped into acts, ministerial regulations, notifications and forms",
+      "th": "คลังเอกสารกฎหมายแยกเป็นพระราชบัญญัติ กฎกระทรวง ประกาศ และแบบฟอร์ม"
     },
     {
-      "en": "Training records pulled from exam results",
-      "th": "ประวัติการอบรมดึงจากผลสอบ"
+      "en": "Training record that reads pass results and scores from the re-certification e-learning",
+      "th": "ประวัติการอบรมที่อ่านผลผ่านและคะแนนจาก e-learning ต่ออายุ"
     },
     {
-      "en": "Regulation documents grouped by category",
-      "th": "เอกสารกฎหมายจัดกลุ่มตามหมวด"
+      "en": "OSL film badge requests (new, change, cancel) with an HR lookup and admin review",
+      "th": "คำขอ OSL film badge (ใหม่ เปลี่ยนแปลง ยกเลิก) ดึงข้อมูลพนักงานจาก HR และให้แอดมินตรวจ"
+    },
+    {
+      "en": "Quarterly dose report: vendor files matched to badge holders and acknowledged by each employee",
+      "th": "รายงานปริมาณรังสีรายไตรมาส จับคู่ไฟล์จาก vendor กับผู้ถือ badge และให้พนักงานแต่ละคนกดรับทราบ"
+    },
+    {
+      "en": "Email escalation to supervisors one and three days after the due date",
+      "th": "อีเมลแจ้งหัวหน้างานเมื่อเลยกำหนด 1 วันและ 3 วัน"
+    },
+    {
+      "en": "Central login with a role for each app",
+      "th": "เข้าสู่ระบบผ่าน login กลาง พร้อมสิทธิ์แยกตามแอป"
     }
   ],
-  "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Ant Design", "SQL Server"],
+  "tech": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Ant Design",
+    "ASP.NET Core",
+    "SQL Server"
+  ],
   "captions": {
     "01-overview.png": {
-      "en": "Overview of the X-Ray Centralization Portal, its four connected systems and estimated annual impact.",
-      "th": "ภาพรวมพอร์ทัลงาน X-Ray ที่เชื่อมสี่ระบบไว้ด้วยกัน พร้อมมูลค่าประโยชน์ต่อปีโดยประมาณ"
+      "en": "Overview: the portal's four centers, with the OSL film badge app as the Personal Dosimeter Center (demo copies, fictional data)",
+      "th": "ภาพรวม: 4 ศูนย์ของพอร์ทัล โดยมีแอป OSL film badge เป็นศูนย์ Personal Dosimeter (ระบบสาธิต ข้อมูลสมมติ)"
     },
     "02-portal-modules.jpg": {
       "en": "The four parts of the X-Ray Centralization portal",
       "th": "4 ส่วนของพอร์ทัลรวมงาน X-Ray"
+    },
+    "03-connected-systems.png": {
+      "en": "How the portal connects to the re-certification e-learning, the OSL film badge app and shared company services",
+      "th": "การเชื่อมต่อระหว่างพอร์ทัล e-learning ต่ออายุ แอป OSL film badge และบริการกลางของบริษัท"
+    },
+    "04-portal-home.jpg": {
+      "en": "Portal home: a card for each center (demo copy, fictional data)",
+      "th": "หน้าแรกพอร์ทัล: การ์ดของแต่ละศูนย์ (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "05-self-service-editing.jpg": {
+      "en": "Edit mode: admins change a card's title, text and picture in place",
+      "th": "โหมดแก้ไข: แอดมินเปลี่ยนหัวข้อ ข้อความ และรูปของการ์ดได้ทันที"
+    },
+    "06-machine-showcase.jpg": {
+      "en": "Machine showcase: photos, serial number, limits and the machine's PDFs",
+      "th": "หน้าแสดงเครื่อง: รูป หมายเลขเครื่อง ค่าพิกัด และ PDF ของเครื่อง"
+    },
+    "07-machine-records.jpg": {
+      "en": "Machine records: totals by site and machine type above the full table",
+      "th": "รายการเครื่อง: ยอดรวมแยกตาม site และชนิดเครื่อง เหนือตารางทั้งหมด"
+    },
+    "08-regulations.jpg": {
+      "en": "Regulation library: grouped PDFs for acts, regulations, notifications and forms",
+      "th": "คลังเอกสารกฎหมาย: PDF จัดกลุ่มเป็นพระราชบัญญัติ กฎกระทรวง ประกาศ และแบบฟอร์ม"
+    },
+    "09-training-record.jpg": {
+      "en": "Training record: pass results and scores from the e-learning exam",
+      "th": "ประวัติการอบรม: ผลผ่านและคะแนนจากการสอบ e-learning"
+    },
+    "10-badge-request-form.jpg": {
+      "en": "Film badge app: a new badge request; name, department and position fill in from the HR master",
+      "th": "แอป film badge: คำขอ badge ใหม่ ชื่อ หน่วยงาน และตำแหน่งเติมให้จากฐานข้อมูลพนักงานของ HR"
+    },
+    "11-badge-request-detail.jpg": {
+      "en": "Request detail with the requested data and the assigned badge",
+      "th": "รายละเอียดคำขอ พร้อมข้อมูลที่ขอและ badge ที่กำหนดให้"
+    },
+    "12-badge-review-queue.jpg": {
+      "en": "Admin review queue: every request with its type, status and last update",
+      "th": "คิวตรวจของแอดมิน: ทุกคำขอพร้อมประเภท สถานะ และเวลาอัปเดตล่าสุด"
+    },
+    "13-dose-report-flow.png": {
+      "en": "Quarterly dose report: upload, match, publish, acknowledge and escalate",
+      "th": "รายงานปริมาณรังสีรายไตรมาส: อัปโหลด จับคู่ เผยแพร่ รับทราบ และแจ้งเตือนเมื่อล่าช้า"
+    },
+    "14-dose-upload-check.jpg": {
+      "en": "Dose report upload: vendor files per site, matched rows and the check before publishing",
+      "th": "อัปโหลดรายงานปริมาณรังสี: ไฟล์ vendor แยกตาม site แถวที่จับคู่แล้ว และการตรวจก่อนเผยแพร่"
+    },
+    "15-dose-acknowledgement.jpg": {
+      "en": "Acknowledgement status per person, with progress and the due date",
+      "th": "สถานะการรับทราบรายบุคคล พร้อมความคืบหน้าและวันครบกำหนด"
+    },
+    "16-dose-supervisor-mails.jpg": {
+      "en": "Supervisor emails: the first notice and the two escalations",
+      "th": "อีเมลแจ้งหัวหน้างาน: แจ้งครั้งแรกและแจ้งเตือนอีก 2 ครั้ง"
+    },
+    "17-employee-dose-card.jpg": {
+      "en": "Employee dashboard: this quarter, this year and five years, then acknowledge",
+      "th": "dashboard ของพนักงาน: ไตรมาสนี้ สะสมรายปี และสะสม 5 ปี แล้วกดรับทราบ"
+    },
+    "18-dosimeter-users.jpg": {
+      "en": "Dosimeter user registry per site, imported from Excel or added by an admin",
+      "th": "ทะเบียนผู้ใช้แผ่นวัดรังสีแยกตาม site นำเข้าจาก Excel หรือแอดมินเพิ่มเอง"
     },
     "1796285895681.jpg": {
       "en": "Before and after: paper records, badge transport and manual requests give way to e-learning and online OSL film badge requests",
@@ -67,19 +151,41 @@
       "th": "ลำดับงาน OSL film badge: ตั้งแต่ขอใช้บริการ badge จนถึงผลตรวจออนไลน์ที่ผู้ใช้ต้องกดรับทราบภายใน 5 วัน"
     }
   },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "76-second silent overview: the scattered X-ray work, ten screens from demo copies with fictional data, how the portal connects to e-learning and the film badge app, the quarterly dose report and the four centers.",
+        "th": "วิดีโอสรุป 76 วินาทีแบบไม่มีเสียง: งาน X-Ray ที่กระจายอยู่หลายที่ หน้าจอ 10 หน้าจากระบบสาธิตที่ใช้ข้อมูลสมมติ การเชื่อมพอร์ทัลกับ e-learning และแอป film badge รายงานปริมาณรังสีรายไตรมาส และ 4 ศูนย์ในพอร์ทัลเดียว"
+      },
+      "muted": true
+    }
+  },
   "impact": {
-    "costSavingThbPerYear": 17975,
+    "costSavingThbPerYear": null,
     "label": {
-      "en": "4 systems in one portal",
-      "th": "รวม 4 ระบบไว้ในพอร์ทัลเดียว"
+      "en": "4 centers in one portal",
+      "th": "รวม 4 ศูนย์งานไว้ในพอร์ทัลเดียว"
     }
   },
   "links": [],
   "sourceItems": [7, 15, 17, 21],
   "hiddenImages": ["upload-476809d8-c19e-4f3a-90be-dcc9e1ddb4b1.png"],
   "hiddenSections": [],
-  "customSections": [],
+  "customSections": [
+    {
+      "id": "6f1c2a4e-8b3d-4e5f-9a7c-2d4b6e8f0a13",
+      "heading": {
+        "en": "How it connects",
+        "th": "การเชื่อมต่อกับระบบอื่น"
+      },
+      "body": {
+        "en": "The portal is the front door. Its e-learning card opens the X-ray re-certification course on the E-Learning Center (its own case study), and the training record reads the exam results back. Its film badge card opens the OSL film badge app, a separate app with its own API and database. Both sign in through the company's central login; the film badge app reads the HRD employee master and queues mail through the central mail queue. Film badge Phase 1 and the quarterly dose report are in user acceptance testing (November 2026).",
+        "th": "พอร์ทัลเป็นทางเข้าหลัก การ์ด e-learning เปิดหลักสูตรต่ออายุ X-Ray บน E-Learning Center (มีหน้าโปรเจกต์ของตัวเอง) และประวัติการอบรมอ่านผลสอบกลับมา การ์ด film badge เปิดแอป OSL film badge ซึ่งเป็นแอปแยกที่มี API และฐานข้อมูลของตัวเอง ทั้งสองระบบเข้าสู่ระบบผ่าน login กลางของบริษัท แอป film badge อ่านข้อมูลพนักงานจาก HRD และส่งเมลผ่านคิวเมลกลาง ขณะนี้ film badge เฟส 1 และรายงานปริมาณรังสีรายไตรมาสอยู่ระหว่างทดสอบโดยผู้ใช้ (UAT) พฤศจิกายน 2026"
+      }
+    }
+  ],
   "thumbnailImage": "02-portal-modules.jpg",
+  "heroImage": "04-portal-home.jpg",
   "diagramImage": "50ea5605-40ca-47fe-ab22-44ad4555118a.png",
   "diagramTitle": {
     "en": "Re-certification E-learning Flow",

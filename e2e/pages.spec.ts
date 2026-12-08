@@ -316,3 +316,29 @@ test("the e-coupon project shows its payment-split diagram, video, event boards 
   await expect(page.locator("#diagram-title")).toHaveText("การตัดยอดคูปองแต่ละครั้ง");
   await expect(page.getByRole("heading", { level: 2, name: "งานที่รองรับ" })).toBeVisible();
 });
+
+test("the x-ray project shows its video, connected-systems and dose screens, and how it connects", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/xray-centralization-portal/");
+  await expect(page.locator("#diagram-title")).toHaveText("Re-certification E-learning Flow");
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/xray-centralization-portal/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+  await expect(page.locator("figure img[src$='/03-connected-systems.png']").first()).toBeAttached();
+  await expect(page.locator("figure img[src$='/13-dose-report-flow.png']").first()).toBeAttached();
+  await expect(
+    page.locator("figure img[src$='/15-dose-acknowledgement.jpg']").first(),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "How it connects", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("4 centers in one portal").first()).toBeVisible();
+  await expect(page.getByText(/17,975|18K/)).toHaveCount(0);
+  await expect(page.locator("img[src*='/upload-']")).toHaveCount(0);
+
+  await page.goto("/th/projects/xray-centralization-portal/");
+  await expect(page.locator("#diagram-title")).toHaveText("ลำดับการอบรม e-learning ต่ออายุ");
+  await expect(page.getByRole("heading", { level: 2, name: "การเชื่อมต่อกับระบบอื่น" })).toBeVisible();
+});
