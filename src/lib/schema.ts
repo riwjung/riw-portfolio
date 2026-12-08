@@ -237,4 +237,6 @@ export const dictionarySchema = z.strictObject({
   "case.galleryShow": text,
   "case.videos": text,
   "case.video": text,
+  "case.lockedTitle": text,
+  "case.lockedBody": text,
 });

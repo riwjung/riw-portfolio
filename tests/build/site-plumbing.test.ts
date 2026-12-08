@@ -82,7 +82,7 @@ describe("complete static export", () => {
           const slug = /^(?:en|th)\/projects\/([^/]+)\/index\.html$/.exec(file)?.[1];
           const allowed = element.closest("nav.social-rail")
             ? socialLinks.has(url.href)
-            : element.closest("footer, main #contact")
+            : element.closest("footer, main #contact, main [aria-labelledby='locked-title']")
               ? footerLinks.has(url.href)
               : slug !== undefined &&
                 element.closest("main") !== null &&

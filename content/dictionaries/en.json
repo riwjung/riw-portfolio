@@ -79,5 +79,7 @@
   "case.galleryPlay": "Play slideshow",
   "case.galleryShow": "Show image",
   "case.videos": "Video walkthrough",
-  "case.video": "Video"
+  "case.video": "Video",
+  "case.lockedTitle": "Contact me for more details",
+  "case.lockedBody": "The screenshots, diagram, video, features and tech stack of this project are available on request."
 }
