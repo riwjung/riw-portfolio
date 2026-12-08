@@ -40,11 +40,56 @@
       "th": "เจ้าของอัปเดตรายละเอียดและรูปเอง"
     }
   ],
-  "tech": ["Next.js", "React", "TypeScript", "SQL Server"],
+  "tech": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Ant Design",
+    "MUI Data Grid",
+    "Tailwind CSS",
+    "SQL Server"
+  ],
   "captions": {
     "01-overview.png": {
       "en": "Spare Part Online automates spare-part imports, yearly owner reviews and manager escalation at 14 and 21 days.",
       "th": "ภาพรวมระบบนำเข้าข้อมูลอะไหล่ ทบทวนประจำปีโดยเจ้าของ และส่งต่อให้ผู้จัดการเมื่อรอครบ 14 และ 21 วัน"
+    },
+    "02-parts-list.jpg": {
+      "en": "Every spare part in one list: search by part or description, export to Excel; the same part in two plants is two records (demo copy, fictional data)",
+      "th": "อะไหล่ทุกรายการอยู่ในรายการเดียว ค้นหาด้วยรหัสหรือคำอธิบาย และ Export เป็น Excel ได้ อะไหล่รหัสเดียวกันคนละ Plant นับเป็นคนละรายการ (ระบบเดโม ข้อมูลสมมติ)"
+    },
+    "03-part-history.jpg": {
+      "en": "Click a part to see its update history; admins hand the part to a new owner from the panel on the right",
+      "th": "คลิกอะไหล่เพื่อดูประวัติการแก้ไข แอดมินโอนอะไหล่ให้เจ้าของคนใหม่ได้จากกล่องด้านขวา"
+    },
+    "04-review-email.jpg": {
+      "en": "Review request e-mail on Day 351: a template preview rebuilt from the SQL job, with fictional data",
+      "th": "อีเมลขอให้ทบทวนเมื่อครบ 351 วัน: ตัวอย่างเทมเพลตที่สร้างจาก SQL job ด้วยข้อมูลสมมติ"
+    },
+    "05-owner-review.jpg": {
+      "en": "Owner Review: pick a waiting request, then keep it, change the owner or safety stock, or mark it obsolete",
+      "th": "หน้า Owner Review: เลือกคำขอที่รออยู่ แล้วคงไว้ เปลี่ยนเจ้าของหรือ Safety Stock หรือแจ้งเลิกใช้"
+    },
+    "06-confirm-review.jpg": {
+      "en": "The confirmation shows the old and new owner and safety stock before the review is submitted",
+      "th": "หน้าต่างยืนยันแสดงเจ้าของและ Safety Stock เดิมกับใหม่ ก่อนส่งผลการทบทวน"
+    },
+    "07-update-details.jpg": {
+      "en": "Owners keep operation, product, process, machine, picture and remark up to date",
+      "th": "เจ้าของอัปเดต Operation ผลิตภัณฑ์ กระบวนการ เครื่องจักร รูป และหมายเหตุได้เอง"
+    },
+    "08-close-request.jpg": {
+      "en": "Admins close changed and obsolete requests, several at a time",
+      "th": "แอดมินปิดคำขอที่มีการเปลี่ยนแปลงหรือเลิกใช้ได้ทีละหลายรายการ"
+    }
+  },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "76-second silent overview: overdue reviews chased by hand, eight screens from a demo copy with fictional data, the yearly review cycle as a diagram, the scheduled jobs and the estimated saving.",
+        "th": "คลิปสรุป 76 วินาทีแบบไม่มีเสียง: ปัญหาการตามรายการที่ค้างด้วยมือ หน้าจอ 8 หน้าจากระบบฉบับเดโมที่ใช้ข้อมูลสมมติ diagram รอบการทบทวนประจำปี job ที่ทำงานตามเวลา และการประหยัดโดยประมาณ"
+      },
+      "muted": true
     }
   },
   "impact": {
@@ -55,5 +100,16 @@
     }
   },
   "links": [],
-  "sourceItems": [4]
+  "sourceItems": [4],
+  "thumbnailImage": "01-overview.png",
+  "heroImage": "02-parts-list.jpg",
+  "diagramImage": "8d9667a4-886d-4f5e-9683-cb1b75ed3819.png",
+  "diagramTitle": {
+    "en": "The Yearly Review Cycle",
+    "th": "รอบการทบทวนอะไหล่ประจำปี"
+  },
+  "diagramDescription": {
+    "en": "A daily job imports new part and plant pairs. On Day 351 after a record's last review, a job creates a Waiting request and e-mails the owner. With no change the review completes at once; a change of owner or safety stock, or an obsolete part, waits In progress until an admin closes it. Every completed review joins the part's history, and the next one comes on Day 351 again. If the owner has not answered, the section manager is e-mailed on day 14 and the department manager on day 21.",
+    "th": "job รายวันนำเข้าอะไหล่และ Plant คู่ใหม่ เมื่อครบ 351 วันหลังการทบทวนครั้งล่าสุด job จะสร้างคำขอสถานะ Waiting และส่งอีเมลถึงเจ้าของ ถ้าไม่มีการเปลี่ยนแปลงจะเสร็จทันที ถ้าเปลี่ยนเจ้าของหรือ Safety Stock หรือแจ้งเลิกใช้ คำขอจะรอสถานะ In progress จนแอดมินปิดงาน ทุกการทบทวนที่เสร็จจะเก็บในประวัติของอะไหล่ และรอบถัดไปเริ่มเมื่อครบ 351 วันอีกครั้ง ถ้าเจ้าของยังไม่ตอบ ระบบส่งอีเมลถึงผู้จัดการแผนกเมื่อครบ 14 วัน และผู้จัดการฝ่ายเมื่อครบ 21 วัน"
+  }
 }

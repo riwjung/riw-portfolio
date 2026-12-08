@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Spare Part Online: a yearly review for every spare part. Each owner gets a request on Day 351, overdue reviews reach managers, and every answer lands in the part's history. Screens come from a demo copy with fictional data.
+
+00:06.000 --> 00:15.000
+Problem: each spare part needs its owner to confirm, once a year, that it is still in use and how many to keep. New parts lived in a separate stock system, and overdue reviews were followed up by hand.
+
+00:15.000 --> 00:19.000
+Step 1: every part in one list. Search by part or description and export to Excel; the same part in two plants is two records.
+
+00:19.000 --> 00:23.000
+Step 2: on Day 351 a daily job e-mails the owner the part, its last review date and safety stock, with a link to review.
+
+00:23.000 --> 00:27.000
+Step 3, owner: keep it, change the owner or safety stock, or mark it obsolete with a reason. Here the stock goes from 6 to 8.
+
+00:27.000 --> 00:31.000
+Step 4: a summary shows the old and new owner and safety stock before anything is saved.
+
+00:31.000 --> 00:35.000
+Step 5: owners keep operation, product, process, machine, picture and remark up to date at any time.
+
+00:35.000 --> 00:39.000
+Step 6, admin: changes and obsolete parts wait In progress until an admin closes them, several at a time.
+
+00:39.000 --> 00:43.000
+Step 7: admins hand a part to a new owner, picked by employee number or name.
+
+00:43.000 --> 00:47.000
+Step 8: the closed review adds a row to the part history: safety stock 6 to 8, on the day it closed.
+
+00:47.000 --> 00:56.000
+Review cycle: daily import, Day 351 request, owner review, then a check. No change completes at once; a change or obsolete part goes to the admin close. Each completed review is kept in the part history, and the next one comes on Day 351 again. With no reply, managers are e-mailed on day 14 and day 21.
+
+00:56.000 --> 01:06.000
+Behind the screens, SQL Server jobs do the chasing: a daily import of new part and plant pairs, the Day 351 request, and escalation e-mails on day 14 and day 21. A log makes sure each reminder goes out only once.
+
+01:06.000 --> 01:16.000
+Estimated impact: about 29,000 THB a year, with every part reviewed by its owner each year and no manual chasing. Built with Next.js, React, TypeScript, Ant Design, MUI Data Grid and SQL Server.

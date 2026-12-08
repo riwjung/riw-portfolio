@@ -169,15 +169,6 @@ test.describe("project gallery", () => {
     await expect(gallery.getByText(/^1 \/ \d+$/)).toBeVisible();
   });
 
-  test("a single image keeps its natural layout on desktop", async ({ page }) => {
-    await page.goto("/en/projects/spare-part-online/");
-    const gallery = page.getByRole("region", { name: "Screenshots" });
-    await expect(gallery.locator("figure")).toHaveCount(1);
-    await expect(gallery).not.toHaveAttribute("aria-roledescription", /./);
-    await expect(gallery.locator("figure")).toHaveCSS("position", "static");
-    await expect(gallery.getByRole("button", { name: "Next image" })).toHaveCount(0);
-  });
-
   test.describe("on a phone", () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
@@ -258,4 +249,25 @@ test("the medication project shows its ward-round diagram, video, gallery and se
 
   await page.goto("/th/projects/medication-dispensing-app/");
   await expect(page.locator("#diagram-title")).toHaveText("รอบการให้ยาในหอผู้ป่วย");
+});
+
+test("the spare-part project shows its review-cycle diagram, video and demo screens", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/spare-part-online/");
+  await expect(page.locator("#diagram-title")).toHaveText("The Yearly Review Cycle");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(/^\/images\/diagrams\/spare-part-online\/[a-f0-9-]+\.png$/);
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/spare-part-online/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+  await expect(page.locator("figure img[src$='/05-owner-review.jpg']").first()).toBeAttached();
+  await expect(page.locator("img[src*='/upload-']")).toHaveCount(0);
+
+  await page.goto("/th/projects/spare-part-online/");
+  await expect(page.locator("#diagram-title")).toHaveText("รอบการทบทวนอะไหล่ประจำปี");
 });

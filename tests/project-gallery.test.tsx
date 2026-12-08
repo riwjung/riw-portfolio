@@ -182,7 +182,9 @@ it("does not treat a touch on a thumbnail as a hover preview", () => {
 
 it("shows no slideshow controls for a single image", () => {
   mockMedia({ desktop: true });
-  renderGallery(images.slice(0, 1));
+  const { container } = renderGallery(images.slice(0, 1));
   expect(screen.queryByRole("button", { name: "Next image" })).toBeNull();
   expect(screen.getByRole("region")).not.toHaveAttribute("aria-roledescription");
+  // No project has a single image any more, so its stacked desktop layout is checked here.
+  expect(container.querySelector("figure")?.className).not.toContain("lg:absolute");
 });
