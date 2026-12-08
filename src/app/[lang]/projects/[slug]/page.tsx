@@ -2,10 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CategoryIcon } from "@/components/projects/CategoryIcon";
+import { LockedDetails } from "@/components/projects/LockedDetails";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { TechIcon } from "@/components/projects/TechIcon";
 import { ZoomImage } from "@/components/projects/ZoomImage";
-import { listProjectImages, listProjectVideos, loadProjects } from "@/lib/content";
+import { blurPreview } from "@/lib/blur-preview";
+import { CASE_STUDIES_LOCKED, LOCKED_SECTIONS } from "@/lib/case-studies";
+import { listProjectImages, listProjectVideos, loadProfile, loadProjects } from "@/lib/content";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { categoryLabel, kindLabel, periodText, savingText } from "@/lib/project-view";
 import { readLocale } from "@/lib/route-locale";
@@ -54,10 +57,27 @@ export default async function ProjectPage(props: ProjectProps) {
     ({ file }) => !project.hiddenImages?.includes(file),
   );
   const visible = (section: NonNullable<typeof project.hiddenSections>[number]) =>
-    !project.hiddenSections?.includes(section);
+    !project.hiddenSections?.includes(section) &&
+    !(CASE_STUDIES_LOCKED && LOCKED_SECTIONS.includes(section));
   const videos = listProjectVideos(project.slug);
   const diagramTitle = project.diagramTitle?.[lang] ?? "Use Case Diagram";
   const cover = images.find(({ file }) => file === project.heroImage) ?? images[0];
+  const imagePath = (file: string) => `images/projects/${project.slug}/${file}`;
+  // A locked page only references tiny blurred previews, never the original files.
+  const coverSrc =
+    cover && CASE_STUDIES_LOCKED ? await blurPreview(imagePath(cover.file)) : cover?.src;
+  const previews = CASE_STUDIES_LOCKED
+    ? await Promise.all(
+        [
+          ...(project.diagramImage
+            ? [`images/diagrams/${project.slug}/${project.diagramImage}`]
+            : []),
+          ...images.filter((image) => image !== cover).map(({ file }) => imagePath(file)),
+        ]
+          .slice(0, 3)
+          .map((path) => blurPreview(path)),
+      )
+    : [];
   const [primaryLink, ...otherLinks] = visible("links") ? project.links : [];
   const meta = [
     project.period ? periodText(project.period, lang, dict) : null,
@@ -66,15 +86,15 @@ export default async function ProjectPage(props: ProjectProps) {
   return (
     <article aria-labelledby="project-title">
       <header className="relative isolate grid min-h-[clamp(18rem,34vw,30rem)] place-items-center overflow-hidden bg-band px-5 py-14 text-center text-surface">
-        {cover ? (
+        {coverSrc ? (
           <>
             <Image
-              src={cover.src}
+              src={coverSrc}
               alt=""
               fill
-              preload
+              preload={!CASE_STUDIES_LOCKED}
               sizes="100vw"
-              className="-z-20 object-cover object-[center_35%]"
+              className={`-z-20 object-cover object-[center_35%] ${CASE_STUDIES_LOCKED ? "scale-110 blur-2xl" : ""}`}
             />
             <div
               aria-hidden="true"
@@ -153,6 +173,10 @@ export default async function ProjectPage(props: ProjectProps) {
             </div>
           </>
         )}
+        {CASE_STUDIES_LOCKED ? (
+          <LockedDetails dict={dict} contacts={loadProfile().contacts} previews={previews} />
+        ) : null}
+
         {visible("diagram") && (project.diagramDescription || project.diagramImage) ? (
           <section className="grid gap-4" aria-labelledby="diagram-title">
             <h2 id="diagram-title" className={sectionTitle}>
@@ -339,12 +363,14 @@ export default async function ProjectPage(props: ProjectProps) {
           </section>
         ) : null}
 
-        {project.customSections?.map(({ id, heading, body }) => (
-          <section key={id} className="grid gap-3">
-            <h2 className={sectionTitle}>{heading[lang]}</h2>
-            <p className="whitespace-pre-line text-lg text-muted">{body[lang]}</p>
-          </section>
-        ))}
+        {(CASE_STUDIES_LOCKED ? [] : (project.customSections ?? [])).map(
+          ({ id, heading, body }) => (
+            <section key={id} className="grid gap-3">
+              <h2 className={sectionTitle}>{heading[lang]}</h2>
+              <p className="whitespace-pre-line text-lg text-muted">{body[lang]}</p>
+            </section>
+          ),
+        )}
 
         <nav
           aria-label={dict["page.projects"]}

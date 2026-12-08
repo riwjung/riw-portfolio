@@ -79,5 +79,7 @@
   "case.galleryPlay": "เลื่อนอัตโนมัติ",
   "case.galleryShow": "แสดงรูปที่",
   "case.videos": "วิดีโอสาธิต",
-  "case.video": "วิดีโอ"
+  "case.video": "วิดีโอ",
+  "case.lockedTitle": "ติดต่อผมเพื่อดูรายละเอียดเพิ่มเติม",
+  "case.lockedBody": "ภาพหน้าจอ diagram วิดีโอ ฟีเจอร์ และ tech stack ของโปรเจกต์นี้ ขอดูได้เมื่อติดต่อมา"
 }
