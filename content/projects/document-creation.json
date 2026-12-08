@@ -113,5 +113,6 @@
   "diagramDescription": {
     "en": "PE and QE engineers use a Next.js web app, served as static files, that calls one ASP.NET Core 8 API over REST with a JWT. The API stores every revision in SQL Server through stored procedures, signs staff in through the company login center, and reads a read-only SAP routing mirror to seed a first draft. A released revision is read-only, and a new revision never edits the old one.",
     "th": "วิศวกร PE และ QE ใช้งานผ่านเว็บแอป Next.js ที่ให้บริการเป็นไฟล์ static และเรียก ASP.NET Core 8 API ตัวเดียวผ่าน REST พร้อม JWT ตัว API เก็บทุก revision ใน SQL Server ผ่าน stored procedure ยืนยันตัวตนพนักงานผ่านระบบ login กลางของบริษัท และอ่านข้อมูล SAP routing แบบอ่านอย่างเดียวเพื่อสร้างร่างแรก revision ที่ปล่อยแล้วแก้ไขไม่ได้ และ revision ใหม่ไม่แก้ของเดิม"
-  }
+  },
+  "thumbnailImage": "upload-b8ba8355-b03e-47f2-835a-db823c3e7f1c.jpg"
 }
