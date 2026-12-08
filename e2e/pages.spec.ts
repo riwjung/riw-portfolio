@@ -342,3 +342,34 @@ test("the x-ray project shows its video, connected-systems and dose screens, and
   await expect(page.locator("#diagram-title")).toHaveText("ลำดับการอบรม e-learning ต่ออายุ");
   await expect(page.getByRole("heading", { level: 2, name: "การเชื่อมต่อกับระบบอื่น" })).toBeVisible();
 });
+
+test("the lcr project shows its program flow, overview video and rule screens, without the old tools", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/manufacturing-tools-improvements/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("LCR Program File Generate");
+  await expect(page.locator("#diagram-title")).toHaveText("LCR Program Flow");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(
+    /^\/images\/diagrams\/manufacturing-tools-improvements\/[a-f0-9-]+\.png$/,
+  );
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/manufacturing-tools-improvements/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+  await expect(page.locator("figure img[src$='/08-rule-matching.png']").first()).toBeAttached();
+  await expect(page.locator("figure img[src$='/09-exported-csv.png']").first()).toBeAttached();
+  await expect(page.locator("img[src$='/02-lcr-size-setup.jpg']")).toHaveCount(0);
+  await expect(page.getByText(/Equipment Online|equipment search/i)).toHaveCount(0);
+  expect(
+    (
+      await request.get("/videos/projects/manufacturing-tools-improvements/01-lcr-workflow.mp4")
+    ).status(),
+  ).toBe(404);
+
+  await page.goto("/th/projects/manufacturing-tools-improvements/");
+  await expect(page.locator("#diagram-title")).toHaveText("ลำดับการสร้างโปรแกรม LCR");
+});

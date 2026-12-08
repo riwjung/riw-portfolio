@@ -1,8 +1,8 @@
 {
   "slug": "manufacturing-tools-improvements",
   "title": {
-    "en": "Manufacturing Tools Improvements",
-    "th": "ปรับปรุงเครื่องมือในงานผลิต"
+    "en": "LCR Program File Generate",
+    "th": "ระบบสร้างไฟล์โปรแกรม LCR"
   },
   "kind": "work",
   "category": "web",
@@ -11,33 +11,41 @@
   "highlight": false,
   "order": 12,
   "summary": {
-    "en": "Three upgrades to in-house tools: the component-placement program creator (LCR), drafts for new equipment requests, and a faster equipment search.",
-    "th": "ปรับปรุงเครื่องมือภายใน 3 ตัว ได้แก่ ระบบสร้างโปรแกรมวางชิ้นส่วน (LCR) การบันทึกร่างคำขออุปกรณ์ใหม่ และหน้าค้นหาอุปกรณ์ที่เร็วขึ้น"
+    "en": "A web app that turns a component BOM into LCR test programs: engineers upload the BOM and place each position, master rules fill in each part's test settings, and the app exports one CSV per board side and zone.",
+    "th": "เว็บแอปที่แปลง BOM ชิ้นส่วนเป็นโปรแกรมทดสอบ LCR วิศวกรอัปโหลด BOM และจัดลำดับตำแหน่ง กฎจากตารางตั้งค่ากำหนดค่าทดสอบของแต่ละชิ้นส่วน แล้วระบบ export ไฟล์ CSV แยกตามด้านและโซนของบอร์ด"
   },
   "problem": {
-    "en": "Engineers re-entered BOM data for every revision and checked quantities, sides, zones and skip positions by hand. Equipment requests could not be saved as drafts, and the equipment search page was hard to use.",
-    "th": "วิศวกรต้องกรอก BOM ใหม่ทุก revision และตรวจจำนวน ด้าน zone และตำแหน่ง skip เอง คำขออุปกรณ์บันทึกร่างไม่ได้ และหน้าค้นหาอุปกรณ์ใช้งานยาก"
+    "en": "Engineers re-entered BOM data for every revision and checked quantities, sides, zones and skip positions by hand.",
+    "th": "วิศวกรต้องกรอก BOM ใหม่ทุก revision และตรวจจำนวน ด้าน zone และตำแหน่ง skip เอง"
   },
   "solution": {
-    "en": "LCR now uploads and parses BOM files, separates Top and Bottom sides with natural reference sorting, filters skipped parts, validates saves, and copies a BOM revision's header, detail and reference rows to a new target revision. Equipment Online gained a Draft/Save button and a list of drafted requests, and a new search page uses server-side pagination and count caching to find equipment faster.",
-    "th": "LCR อัปโหลดและอ่านไฟล์ BOM อัตโนมัติ แยกฝั่ง Top และ Bottom พร้อมเรียงลำดับ reference คัดกรองแถวที่ข้าม ตรวจสอบก่อนบันทึก และคัดลอก revision (หัวเอกสาร รายการ และ reference) เป็น revision ใหม่ ระบบ Equipment Online เพิ่มปุ่มบันทึกร่างและหน้ารายการร่าง และหน้าค้นหาใหม่ใช้ server-side pagination ช่วยหาอุปกรณ์ได้เร็วและแม่นขึ้น"
+    "en": "A Next.js app with an ASP.NET Core API and SQL Server. The engineer uploads the Excel BOM; the app checks the columns, splits each row into references by side and zone, and counts components, leaving out PCB and skipped rows. On the sequence page the engineer sets the measuring order for each side and zone by drag and drop and flags skipped positions, and a revision can be copied to a new rev with its BOM rows and references. The program preview reads each part's value and tolerance from its description and looks up six master setup tables (material type, prefix test method, LCR size, measurement prefix, measurement unit and additional condition) for its type, test method, prefix, unit and any override, then shows the program total beside the BOM component count. One click exports a ZIP with one CSV per side and zone, named with the customer, document, rev and board code.",
+    "th": "แอป Next.js ที่ใช้ API ASP.NET Core และ SQL Server วิศวกรอัปโหลด BOM จาก Excel ระบบตรวจคอลัมน์ แยกแต่ละแถวเป็น reference ตามด้านและโซน และนับจำนวนชิ้นส่วนโดยไม่นับ PCB และแถวที่ skip ในหน้าจัดลำดับ วิศวกรกำหนดลำดับการวัดของแต่ละด้านและโซนแบบลากวาง และทำเครื่องหมายตำแหน่งที่ skip และคัดลอก revision เป็น rev ใหม่พร้อมแถว BOM และ reference ได้ หน้าพรีวิวโปรแกรมอ่านค่าและความคลาดเคลื่อนจาก description ของแต่ละชิ้นส่วน และค้นตารางตั้งค่าหลัก 6 ตาราง (ประเภทวัสดุ วิธีทดสอบตาม prefix ขนาด LCR prefix การวัด หน่วยการวัด และเงื่อนไขเพิ่มเติม) เพื่อกำหนดประเภท วิธีทดสอบ prefix หน่วย และค่าที่ต้อง override แล้วแสดงยอดรวมของโปรแกรมคู่กับจำนวนชิ้นส่วนใน BOM กดครั้งเดียวเพื่อ export ไฟล์ ZIP ที่มี CSV หนึ่งไฟล์ต่อด้านและโซน ตั้งชื่อตามลูกค้า เลขเอกสาร rev และรหัสบอร์ด"
   },
   "features": [
     {
-      "en": "BOM upload, column validation and side/zone filtering",
-      "th": "อัปโหลด ตรวจสอบคอลัมน์ และคัดกรอง BOM ตามฝั่งและโซน"
+      "en": "BOM upload with column checks and component counting",
+      "th": "อัปโหลด BOM พร้อมตรวจคอลัมน์และนับจำนวนชิ้นส่วน"
     },
     {
-      "en": "Copy BOM revision with details and references",
-      "th": "คัดลอก BOM revision พร้อมรายการและ reference"
+      "en": "Drag-and-drop measuring order per side and zone, with skip flags",
+      "th": "จัดลำดับการวัดแบบลากวางตามด้านและโซน พร้อมทำเครื่องหมาย skip"
     },
     {
-      "en": "Draft equipment requests",
-      "th": "บันทึกร่างคำขออุปกรณ์"
+      "en": "Copy a BOM revision with its rows and references",
+      "th": "คัดลอก BOM revision พร้อมแถวและ reference"
     },
     {
-      "en": "Faster paginated equipment search",
-      "th": "หน้าค้นหาอุปกรณ์แบบแบ่งหน้า"
+      "en": "Six master setup tables that set each part's test settings",
+      "th": "ตารางตั้งค่าหลัก 6 ตารางที่กำหนดค่าทดสอบของแต่ละชิ้นส่วน"
+    },
+    {
+      "en": "Program total shown beside the BOM component count",
+      "th": "แสดงยอดรวมของโปรแกรมคู่กับจำนวนชิ้นส่วนใน BOM"
+    },
+    {
+      "en": "ZIP export with one CSV per side and zone",
+      "th": "Export ไฟล์ ZIP ที่มี CSV หนึ่งไฟล์ต่อด้านและโซน"
     }
   ],
   "tech": [
@@ -45,41 +53,98 @@
     "React",
     "TypeScript",
     "Ant Design",
-    ".NET 8",
-    "ASP.NET Web Forms",
-    "Visual Basic .NET",
+    "Tailwind CSS",
+    "ASP.NET Core",
     "SQL Server"
   ],
   "captions": {
     "01-overview.png": {
-      "en": "Overview of BOM processing, revision copying, equipment request drafts, and improved equipment search.",
-      "th": "ภาพรวมการปรับปรุงงาน BOM การคัดลอก revision การบันทึกคำขออุปกรณ์ฉบับร่าง และการค้นหาอุปกรณ์"
+      "en": "Overview: from a BOM file to LCR test programs in four steps (demo copy, fictional data)",
+      "th": "ภาพรวม: จากไฟล์ BOM สู่โปรแกรมทดสอบ LCR ใน 4 ขั้นตอน (ระบบสาธิต ข้อมูลสมมติ)"
     },
-    "02-lcr-size-setup.jpg": {
-      "en": "LCR size setup page for material sizes and test methods",
-      "th": "หน้าตั้งค่าขนาดวัตถุดิบและวิธีทดสอบของ LCR"
+    "02-bom-upload.jpg": {
+      "en": "BOM upload: board, document and rev, the Excel file and the component count (demo copy, fictional data)",
+      "th": "อัปโหลด BOM: บอร์ด เลขเอกสาร rev ไฟล์ Excel และจำนวนชิ้นส่วน (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "03-sequence-position.jpg": {
+      "en": "Sequence position: the measuring order for one side and zone, with the PCB row flagged as a skip (demo copy, fictional data)",
+      "th": "จัดลำดับตำแหน่ง: ลำดับการวัดของด้านและโซนหนึ่ง โดยแถว PCB ถูกทำเครื่องหมาย skip (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "04-add-reference.jpg": {
+      "en": "Adding a position: the list offers only references not yet placed (demo copy, fictional data)",
+      "th": "เพิ่มตำแหน่ง: รายการแสดงเฉพาะ reference ที่ยังไม่ได้จัดลำดับ (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "05-copy-revision.jpg": {
+      "en": "Copying rev A to rev B: the BOM rows and references carry over (demo copy, fictional data)",
+      "th": "คัดลอก rev A เป็น rev B: แถว BOM และ reference ถูกคัดลอกไปด้วย (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "06-program-preview.jpg": {
+      "en": "Program preview after export: the program total beside the BOM count, and the ZIP of CSV files (demo copy, fictional data)",
+      "th": "พรีวิวโปรแกรมหลัง export: ยอดรวมของโปรแกรมคู่กับจำนวนใน BOM และไฟล์ ZIP ของ CSV (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "07-rule-matched-rows.jpg": {
+      "en": "Program rows with type, method, value, prefix, unit and tolerance; the skipped PCB row is marked (demo copy, fictional data)",
+      "th": "แถวโปรแกรมที่มีประเภท วิธีทดสอบ ค่า prefix หน่วย และความคลาดเคลื่อน แถว PCB ที่ skip ถูกทำเครื่องหมายไว้ (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "08-rule-matching.png": {
+      "en": "How one part gets its test settings from the six setup tables",
+      "th": "ชิ้นส่วนหนึ่งได้ค่าทดสอบจากตารางตั้งค่า 6 ตารางอย่างไร"
+    },
+    "09-exported-csv.png": {
+      "en": "The three exported CSV files for one board: two zones on the top side and one on the bottom (demo copy, fictional data)",
+      "th": "ไฟล์ CSV 3 ไฟล์ที่ export สำหรับบอร์ดหนึ่ง: ด้านบน 2 โซน และด้านล่าง 1 โซน (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "10-material-type-setup.jpg": {
+      "en": "Material type setup: a lookup word in the description or reference sets the type (demo copy, fictional data)",
+      "th": "ตั้งค่าประเภทวัสดุ: คำค้นใน description หรือ reference กำหนดประเภท (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "11-prefix-test-method-setup.jpg": {
+      "en": "Prefix test method setup: each material type is measured on the LCR or checked visually (demo copy, fictional data)",
+      "th": "ตั้งค่าวิธีทดสอบ: แต่ละประเภทวัสดุวัดด้วย LCR หรือตรวจด้วยสายตา (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "12-lcr-size-setup.jpg": {
+      "en": "LCR size setup: very small sizes go to a visual check (demo copy, fictional data)",
+      "th": "ตั้งค่าขนาด LCR: ขนาดเล็กมากส่งไปตรวจด้วยสายตา (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "13-additional-condition-setup.jpg": {
+      "en": "Additional condition setup: a matching description sets its own value and tolerance (demo copy, fictional data)",
+      "th": "ตั้งค่าเงื่อนไขเพิ่มเติม: description ที่ตรงกันกำหนดค่าและความคลาดเคลื่อนเอง (ระบบสาธิต ข้อมูลสมมติ)"
+    },
+    "14-sign-in.jpg": {
+      "en": "Sign-in page (demo copy, fictional data)",
+      "th": "หน้าเข้าสู่ระบบ (ระบบสาธิต ข้อมูลสมมติ)"
     }
   },
   "videos": {
-    "01-lcr-workflow.mp4": {
+    "01-overview.mp4": {
       "caption": {
-        "en": "Narrated Thai walkthrough of the LCR workflow: BOM upload, drag-and-drop sequencing, master rule matching, and grouped ZIP CSV export (synthetic demo data).",
-        "th": "วิดีโอเล่าขั้นตอนการทำงานของ LCR (เสียงพากย์ไทย): อัปโหลด BOM จัดลำดับแบบลากวาง จับคู่กฎ และส่งออก CSV ในไฟล์ ZIP (ใช้ข้อมูลจำลอง)"
-      }
+        "en": "76-second silent overview: re-entering BOM data by hand, ten screens from a demo copy with fictional data, the program flow, how one part gets its test settings, and the estimated saving.",
+        "th": "วิดีโอสรุป 76 วินาทีแบบไม่มีเสียง: ปัญหาการกรอก BOM เอง หน้าจอ 10 หน้าจากระบบสาธิตที่ใช้ข้อมูลสมมติ ลำดับการสร้างโปรแกรม การได้ค่าทดสอบของชิ้นส่วน และผลประหยัดที่คาดการณ์"
+      },
+      "muted": true
     }
   },
   "impact": {
     "costSavingThbPerYear": 37593,
     "label": {
-      "en": "3 tool upgrades",
-      "th": "ปรับปรุงเครื่องมือ 3 ตัว"
+      "en": "BOM to LCR test programs",
+      "th": "จาก BOM สู่โปรแกรมทดสอบ LCR"
     }
   },
   "links": [],
   "sourceItems": [2, 8, 14],
-  "hiddenImages": ["02-lcr-size-setup.jpg"],
+  "hiddenImages": [],
   "hiddenSections": [],
   "customSections": [],
   "thumbnailImage": "upload-6a4361ed-b363-4e8f-b55e-681ce0a970f5.png",
-  "heroImage": "01-overview.png"
+  "heroImage": "06-program-preview.jpg",
+  "diagramImage": "32c04783-756e-4bc2-8ff5-967750757b5b.png",
+  "diagramTitle": {
+    "en": "LCR Program Flow",
+    "th": "ลำดับการสร้างโปรแกรม LCR"
+  },
+  "diagramDescription": {
+    "en": "The engineer uploads the BOM; the app checks the columns, splits each row into references by side and zone, and counts components without PCB or skipped rows. The engineer then places each position in measuring order. The program preview looks up the six master setup tables in SQL Server for each part's type, test method, prefix, unit and any override; when several rules match, the longest match wins, then the latest edit. The preview sets the program total against the BOM quantity and flags a mismatch, so missing positions can be placed. The export writes one ZIP with a CSV per side and zone for the LCR tester, and the file names carry the customer, document, rev and board code. A copied revision brings the BOM rows and references, and its positions are placed again.",
+    "th": "วิศวกรอัปโหลด BOM ระบบตรวจคอลัมน์ แยกแต่ละแถวเป็น reference ตามด้านและโซน และนับจำนวนชิ้นส่วนโดยไม่นับ PCB และแถวที่ skip จากนั้นวิศวกรจัดลำดับการวัดของแต่ละตำแหน่ง หน้าพรีวิวโปรแกรมค้นตารางตั้งค่าหลัก 6 ตารางใน SQL Server เพื่อหาประเภท วิธีทดสอบ prefix หน่วย และค่าที่ต้อง override ของแต่ละชิ้นส่วน ถ้ามีหลายกฎที่ตรงกัน ระบบใช้กฎที่ตรงยาวที่สุด ตามด้วยกฎที่แก้ไขล่าสุด พรีวิวแสดงยอดรวมของโปรแกรมเทียบกับจำนวนใน BOM และแจ้งเมื่อไม่ตรงกัน เพื่อให้จัดตำแหน่งที่ขาด การ export สร้างไฟล์ ZIP ที่มี CSV หนึ่งไฟล์ต่อด้านและโซนให้เครื่อง LCR โดยชื่อไฟล์มีลูกค้า เลขเอกสาร rev และรหัสบอร์ด revision ที่คัดลอกมาจะได้แถว BOM และ reference ไปด้วย แล้วจึงจัดลำดับตำแหน่งใหม่"
+  }
 }
