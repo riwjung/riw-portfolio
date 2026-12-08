@@ -6,21 +6,21 @@
   },
   "kind": "work",
   "category": "web",
-  "period": "2026-03/2026-09",
+  "period": "2024-03/2026-09",
   "teams": ["Company-wide"],
   "highlight": false,
   "order": 11,
   "summary": {
-    "en": "Adapted the online registration and e-coupon web apps for two company-wide events, with new themes and new coupon rules.",
-    "th": "ปรับเว็บแอปลงทะเบียนออนไลน์และ e-coupon สำหรับงานบริษัท 2 งาน พร้อมธีมใหม่และกติกาคูปองใหม่"
+    "en": "Built and re-themed the online registration and e-coupon web apps for five company events from 2024 to 2026, with new coupon rules when an event needed them.",
+    "th": "พัฒนาและปรับธีมเว็บแอปลงทะเบียนออนไลน์และ e-coupon สำหรับงานบริษัท 5 งานระหว่างปี 2024 ถึง 2026 พร้อมกติกาคูปองใหม่เมื่องานนั้นต้องการ"
   },
   "problem": {
     "en": "Every employee pays with e-coupons at company events, and each event needs its own theme and coupon rules.",
     "th": "พนักงานทุกคนใช้ e-coupon จ่ายเงินในงานของบริษัท และแต่ละงานต้องมีธีมและกติกาคูปองของตัวเอง"
   },
   "solution": {
-    "en": "Re-themed online registration and the e-coupon app for each event, a Lanna theme and a rock theme, and changed the coupon logic to daily and monthly allowances split by category.",
-    "th": "ปรับธีมระบบลงทะเบียนออนไลน์และแอป e-coupon ให้เข้ากับแต่ละงาน (ธีมล้านนาและธีมร็อก) และเปลี่ยน logic คูปองเป็นวงเงินรายวันและรายเดือนแยกตามหมวด"
+    "en": "Re-themed the e-coupon app for each event: Neon & Foam Party (Songkran 2024), Sexy On the Beach (Songkran 2025), Family Day 2025, a Lanna Songkran theme and a rock party theme in 2026. The coupon logic moved from three 100 THB category wallets to a single 200 THB wallet for Family Day, then to daily and monthly allowances split by category in 2026.",
+    "th": "ปรับธีมแอป e-coupon ให้เข้ากับแต่ละงาน ได้แก่ Neon & Foam Party (สงกรานต์ 2024), Sexy On the Beach (สงกรานต์ 2025), Family Day 2025 รวมถึงธีมล้านนาสำหรับงานสงกรานต์และธีมร็อกสำหรับงานปาร์ตี้ในปี 2026 ส่วน logic คูปองเปลี่ยนจากวงเงิน 3 หมวด หมวดละ 100 บาท เป็นวงเงินเดียว 200 บาทในงาน Family Day และเป็นวงเงินรายวันและรายเดือนแยกตามหมวดในปี 2026"
   },
   "features": [
     {
@@ -28,35 +28,123 @@
       "th": "ลงทะเบียนออนไลน์"
     },
     {
-      "en": "Event themes",
-      "th": "ธีมตามงาน"
+      "en": "A new theme for each event: five events, 2024–2026",
+      "th": "ธีมใหม่ทุกงาน: 5 งาน ระหว่างปี 2024–2026"
     },
     {
-      "en": "Daily and monthly coupon allowances by category",
-      "th": "วงเงินคูปองรายวันและรายเดือนแยกตามหมวด"
+      "en": "Category wallets, a single wallet, or daily and monthly allowances by category",
+      "th": "วงเงินแยกหมวด วงเงินเดียว หรือวงเงินรายวันและรายเดือนแยกตามหมวด"
+    },
+    {
+      "en": "Live shop history and totals",
+      "th": "ประวัติการขายของร้านและยอดรวมแบบเรียลไทม์"
     }
   ],
-  "tech": [],
+  "tech": ["React", "TypeScript", "Vite", "Ant Design", "Three.js", "ASP.NET Core", "SQL Server"],
   "captions": {
+    "00-overview.png": {
+      "en": "Overview: scan the shop's QR, sign in, enter the amount, confirm and get a receipt (demo copy, fictional data)",
+      "th": "ภาพรวม: สแกน QR ของร้าน เข้าสู่ระบบ ใส่จำนวนเงิน ยืนยัน และรับใบเสร็จ (ระบบจำลอง ข้อมูลสมมติ)"
+    },
     "01-rock-poster.jpg": {
       "en": "Rock-themed poster for the 2026 company party e-coupon",
       "th": "โปสเตอร์ธีมร็อกของ e-coupon งานปาร์ตี้บริษัทปี 2026"
     },
     "02-lanna-signin.jpg": {
-      "en": "Lanna-themed shop sign-in for the Songkran e-coupon",
-      "th": "หน้าเข้าสู่ระบบร้านค้าธีมล้านนาของ e-coupon งานสงกรานต์"
+      "en": "Lanna-themed shop sign-in for the 2026 Songkran e-coupon",
+      "th": "หน้าเข้าสู่ระบบร้านค้าธีมล้านนาของ e-coupon งานสงกรานต์ปี 2026"
+    },
+    "03-rock-signin.jpg": {
+      "en": "Rock theme: the shop's QR opens its sign-in page, and employees sign in with their employee number",
+      "th": "ธีมร็อก: QR ของร้านเปิดหน้าเข้าสู่ระบบของร้านนั้น และพนักงานเข้าสู่ระบบด้วยรหัสพนักงาน"
+    },
+    "04-rock-amount.jpg": {
+      "en": "Food, drink and other balances, with the most this shop can take shown before paying",
+      "th": "ยอดคงเหลือหมวดอาหาร เครื่องดื่ม และอื่นๆ พร้อมแสดงยอดสูงสุดที่ใช้กับร้านนี้ได้ก่อนชำระ"
+    },
+    "05-rock-confirm.jpg": {
+      "en": "Confirm dialog with the shop, the amount and the balance left after paying",
+      "th": "หน้าต่างยืนยันที่แสดงร้าน จำนวนเงิน และยอดคงเหลือหลังชำระ"
+    },
+    "06-rock-receipt.jpg": {
+      "en": "Receipt for a 120 THB food payment: the food allowance covers 100 and the other 20 comes from the Other allowance",
+      "th": "ใบเสร็จค่าอาหาร 120 บาท: ใช้วงเงินอาหาร 100 บาท และอีก 20 บาทตัดจากวงเงินอื่นๆ"
+    },
+    "07-shop-history.jpg": {
+      "en": "The shop's live payment history, with each new payment marked",
+      "th": "ประวัติการชำระเงินของร้านแบบเรียลไทม์ พร้อมทำเครื่องหมายรายการใหม่"
+    },
+    "08-shop-summary.jpg": {
+      "en": "Totals by shop for the organisers, refreshed automatically",
+      "th": "ยอดรวมแยกตามร้านสำหรับผู้จัดงาน รีเฟรชอัตโนมัติ"
+    },
+    "09-lanna-amount.jpg": {
+      "en": "Lanna theme for the Songkran fair: the same payment page at a drinks stall",
+      "th": "ธีมล้านนาสำหรับงานสงกรานต์: หน้าชำระเงินเดียวกันที่ร้านเครื่องดื่ม"
+    },
+    "10-lanna-receipt.jpg": {
+      "en": "Lanna-theme receipt with the balances after paying",
+      "th": "ใบเสร็จธีมล้านนาพร้อมยอดคงเหลือหลังชำระ"
+    },
+    "11-five-events.jpg": {
+      "en": "Five company events, five themes: Neon & Foam Party 2024, Sexy On the Beach 2025, Family Day 2025, the Lanna Songkran and the rock party in 2026 (2024–2025 from the events' how-to clips, 2026 from the demo copy)",
+      "th": "งานบริษัท 5 งาน 5 ธีม: Neon & Foam Party 2024, Sexy On the Beach 2025, Family Day 2025 ธีมสงกรานต์ล้านนา และปาร์ตี้ธีมร็อกปี 2026 (ปี 2024–2025 จากคลิปสอนใช้งานของแต่ละงาน ปี 2026 จากระบบจำลอง)"
+    },
+    "12-neon-foam-2024.jpg": {
+      "en": "Hana Summer 2024, Neon & Foam Party: three 100 THB wallets for food, drink and other (frames from the event's how-to clip)",
+      "th": "Hana Summer 2024 ธีม Neon & Foam Party: วงเงิน 3 หมวด อาหาร เครื่องดื่ม และอื่นๆ หมวดละ 100 บาท (ภาพจากคลิปสอนใช้งานของงาน)"
+    },
+    "13-on-the-beach-2025.jpg": {
+      "en": "Hana Summer 2025, Sexy On the Beach: the same three wallets in a beach theme; a 10 THB food payment leaves food at 90",
+      "th": "Hana Summer 2025 ธีม Sexy On the Beach: วงเงิน 3 หมวดเหมือนเดิมในธีมชายหาด จ่ายค่าอาหาร 10 บาท วงเงินอาหารเหลือ 90"
+    },
+    "14-family-day-2025.jpg": {
+      "en": "Hana Family Day 2025: one 200 THB wallet for every stall; a 10 THB payment leaves 190",
+      "th": "Hana Family Day 2025: วงเงินเดียว 200 บาท ใช้ได้ทุกร้าน จ่าย 10 บาท เหลือ 190"
+    }
+  },
+  "videos": {
+    "01-overview.mp4": {
+      "caption": {
+        "en": "75-second silent overview: a new theme and new rules for each event since 2024, eight screens from a demo copy with fictional data, how a payment is split, the five event themes and the estimated saving.",
+        "th": "วิดีโอสรุป 75 วินาทีแบบไม่มีเสียง: ธีมและกติกาใหม่ของแต่ละงานตั้งแต่ปี 2024 หน้าจอ 8 หน้าจากระบบจำลองที่ใช้ข้อมูลสมมติ ขั้นตอนการตัดยอดคูปอง ธีมของทั้ง 5 งาน และการประหยัดโดยประมาณ"
+      },
+      "muted": true
     }
   },
   "impact": {
     "costSavingThbPerYear": 60000,
     "label": {
-      "en": "Payments for every employee at two events",
-      "th": "รองรับการจ่ายเงินของพนักงานทุกคนใน 2 งาน"
+      "en": "Payments for every employee at company events since 2024",
+      "th": "รองรับการจ่ายเงินของพนักงานทุกคนในงานบริษัทตั้งแต่ปี 2024"
     }
   },
   "links": [],
   "sourceItems": [6, 18],
   "hiddenImages": [],
   "hiddenSections": [],
-  "customSections": []
+  "customSections": [
+    {
+      "id": "7e72a4c9-3af8-43e5-b0dc-efe40e73e861",
+      "heading": {
+        "en": "Events",
+        "th": "งานที่รองรับ"
+      },
+      "body": {
+        "en": "Five company events from 2024 to 2026, each with its own theme: Hana Summer 2024 (Neon & Foam Party, three 100 THB wallets for food, drink and other), Hana Summer 2025 (Sexy On the Beach, the same three wallets), Hana Family Day 2025 (an Isan-style theme with one 200 THB wallet for every stall), and the two 2026 events, a Lanna Songkran and a Born to Be Rock company party, with daily and monthly allowances split by category and rules by employee class.",
+        "th": "งานบริษัท 5 งานระหว่างปี 2024 ถึง 2026 แต่ละงานมีธีมของตัวเอง ได้แก่ Hana Summer 2024 (Neon & Foam Party วงเงิน 3 หมวด อาหาร เครื่องดื่ม และอื่นๆ หมวดละ 100 บาท), Hana Summer 2025 (Sexy On the Beach ใช้วงเงิน 3 หมวดเหมือนเดิม), Hana Family Day 2025 (ธีมอีสาน วงเงินเดียว 200 บาท ใช้ได้ทุกร้าน) และงานปี 2026 อีก 2 งาน คือสงกรานต์ธีมล้านนาและปาร์ตี้บริษัทธีม Born to Be Rock ซึ่งใช้วงเงินรายวันและรายเดือนแยกตามหมวด และกติกาตามกลุ่มพนักงาน"
+      }
+    }
+  ],
+  "thumbnailImage": "01-rock-poster.jpg",
+  "heroImage": "01-rock-poster.jpg",
+  "diagramImage": "58a59c31-c214-4bc6-97c2-22a74eeb9b84.png",
+  "diagramTitle": {
+    "en": "How a Payment Is Split",
+    "th": "การตัดยอดคูปองแต่ละครั้ง"
+  },
+  "diagramDescription": {
+    "en": "An employee scans the shop's QR code and signs in. The available balance is the shop category's allowance plus the Other allowance. If the amount fits the food or drink allowance it is paid from that allowance; otherwise that allowance goes to zero and the rest comes from Other. The employee gets a receipt and the shop's history updates. Class M employees pay for food from the Other allowance.",
+    "th": "พนักงานสแกน QR ของร้านแล้วเข้าสู่ระบบ ยอดที่ใช้ได้คือวงเงินหมวดของร้านรวมกับวงเงินอื่นๆ ถ้าจำนวนเงินไม่เกินวงเงินอาหารหรือเครื่องดื่ม ระบบจะตัดจากหมวดนั้น ถ้าเกิน หมวดนั้นจะเหลือศูนย์และส่วนที่เหลือตัดจากวงเงินอื่นๆ พนักงานได้รับใบเสร็จและประวัติของร้านอัปเดตทันที พนักงานกลุ่ม M จ่ายค่าอาหารจากวงเงินอื่นๆ"
+  }
 }

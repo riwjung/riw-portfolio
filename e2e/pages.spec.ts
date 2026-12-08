@@ -292,3 +292,27 @@ test("the e-learning project shows its exam-flow diagram, video and demo screens
   await page.goto("/th/projects/elearning-center/");
   await expect(page.locator("#diagram-title")).toHaveText("ขั้นตอนการสอบของผู้เรียน");
 });
+
+test("the e-coupon project shows its payment-split diagram, video, event boards and events section", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/projects/event-e-coupon/");
+  await expect(page.locator("#diagram-title")).toHaveText("How a Payment Is Split");
+  const diagramSrc = await page
+    .locator("section[aria-labelledby='diagram-title'] a.zoom-trigger img")
+    .getAttribute("src");
+  expect(diagramSrc).toMatch(/^\/images\/diagrams\/event-e-coupon\/[a-f0-9-]+\.png$/);
+  expect((await request.get(diagramSrc ?? "")).status()).toBe(200);
+  const videoSrc = await page.locator("video source").getAttribute("src");
+  expect(videoSrc).toBe("/videos/projects/event-e-coupon/01-overview.mp4");
+  expect((await request.get(videoSrc ?? "")).status()).toBe(200);
+  await expect(page.locator("figure img[src$='/06-rock-receipt.jpg']").first()).toBeAttached();
+  await expect(page.locator("figure img[src$='/11-five-events.jpg']").first()).toBeAttached();
+  await expect(page.getByRole("heading", { level: 2, name: "Events", exact: true })).toBeVisible();
+  await expect(page.locator("img[src*='/upload-']")).toHaveCount(0);
+
+  await page.goto("/th/projects/event-e-coupon/");
+  await expect(page.locator("#diagram-title")).toHaveText("การตัดยอดคูปองแต่ละครั้ง");
+  await expect(page.getByRole("heading", { level: 2, name: "งานที่รองรับ" })).toBeVisible();
+});

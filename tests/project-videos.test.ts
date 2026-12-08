@@ -111,6 +111,16 @@ it("lists folder videos with their real size and caption tracks", () => {
     height: 720,
   });
   expect(elearningVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
+
+  const couponVideos = listProjectVideos("event-e-coupon");
+  expect(couponVideos).toHaveLength(1);
+  expect(couponVideos[0]).toMatchObject({
+    file: "01-overview.mp4",
+    src: "/videos/projects/event-e-coupon/01-overview.mp4",
+    width: 1280,
+    height: 720,
+  });
+  expect(couponVideos[0].tracks.map(({ srclang }) => srclang)).toEqual(["en", "th"]);
   expect(listProjectVideos("no-such-project")).toEqual([]);
 });
 

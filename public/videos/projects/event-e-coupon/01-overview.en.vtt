@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Hana E-Coupon: employees pay at company event stalls with a phone. They scan the shop's QR, sign in, and the amount comes off their food, drink and other allowances. Most screens come from a demo copy with fictional data; the older event themes come from the events' how-to clips.
+
+00:06.000 --> 00:15.000
+Problem: employees pay with this app at company events. Five events from 2024 to 2026 each needed its own theme, and the coupon rules changed along the way: three 100 THB wallets, one 200 THB wallet for Family Day, then allowances by category in 2026.
+
+00:15.000 --> 00:19.000
+Step 1, employee: the shop's QR opens the coupon page for that shop, and the employee signs in with an employee number.
+
+00:19.000 --> 00:23.000
+Step 2: food, drink and other balances, under the shop and its category.
+
+00:23.000 --> 00:27.000
+Step 3: enter the amount. The most this shop can take is shown first: here 200, food plus other.
+
+00:27.000 --> 00:31.000
+Step 4: a dialog repeats the shop and the amount, and what will be left, before paying.
+
+00:31.000 --> 00:35.000
+Step 5: a receipt on the spot. 120 at a food stall: the food allowance covered 100, the other 20 came from Other.
+
+00:35.000 --> 00:39.000
+Step 6: after the split, food is used up, drink stays at 100 and Other drops to 80.
+
+00:39.000 --> 00:43.000
+Step 7, shop: the stall's tablet refreshes every few seconds and marks each new payment.
+
+00:43.000 --> 00:47.000
+Step 8, organisers: sales totals for every shop, refreshed automatically.
+
+00:47.000 --> 00:56.000
+How a payment is split: scan the shop's QR, sign in, see the available balance, enter and confirm. If the amount fits the category's allowance it is paid from there; otherwise the rest comes from the Other allowance, then the receipt.
+
+00:56.000 --> 01:05.000
+One app, five events since 2024: Neon & Foam in 2024, On the Beach and Family Day in 2025, then a Lanna Songkran fair and a rock party in 2026. The pages and the payment flow stay the same; the coupon rules changed when an event needed it.
+
+01:05.000 --> 01:15.000
+Estimated impact: about 60,000 THB a year. Every employee has paid by phone at company events since 2024, and every shop sees its sales live. Built with React, TypeScript, Vite, Three.js, ASP.NET Core and SQL Server.
