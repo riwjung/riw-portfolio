@@ -1,8 +1,8 @@
 {
   "slug": "elearning-center",
   "title": {
-    "en": "Hana E-Learning Center",
-    "th": "Hana E-Learning Center"
+    "en": "Company Hana E-Learning Center",
+    "th": "Company E-Learning Center"
   },
   "kind": "work",
   "category": "web",
@@ -121,10 +121,13 @@
   },
   "links": [],
   "sourceItems": [12, 13],
-  "hiddenImages": ["upload-5e6412f0-98b8-401a-844f-9d168564504a.png"],
+  "hiddenImages": [
+    "upload-5e6412f0-98b8-401a-844f-9d168564504a.png",
+    "upload-9b4431df-c4fb-46a9-b5de-b2b6fa434f58.png"
+  ],
   "hiddenSections": [],
   "customSections": [],
-  "thumbnailImage": "upload-89113805-be70-4bcd-9616-82608b4f4c45.png",
+  "thumbnailImage": "01-overview.png",
   "heroImage": "02-course-catalogue.jpg",
   "diagramImage": "1f3f05fd-d2ef-423f-9deb-b9c53d8413cc.png",
   "diagramTitle": {
