@@ -51,7 +51,7 @@ The full table, with the CSV item mapping and cost savings, is in section 5.2 of
 - **Work (9):** document-creation, pdm-ai-chatbot, rfid-garment-tracking, change-management-portal, xray-centralization-portal, elearning-center, event-e-coupon, manufacturing-tools-improvements, spare-part-online.
 - **Personal (2):** maemorkratai-tarot, ai-video-pipeline (D14).
 - **Academic and early career (2):** medication-dispensing-app, network-internship.
-- **Case-study details:** published in full. They were locked from 2026-12-08 to 2026-12-09 (D31); setting `CASE_STUDIES_LOCKED` in `src/lib/case-studies.ts` to `true` shows only the title, summary and impact again, with blurred previews and a contact prompt.
+- **Case-study details:** locked (D31; first locked on 2026-12-08, briefly published in full on 2026-12-09, then locked again). Pages show the title, summary and impact, plus blurred previews and a contact prompt; setting `CASE_STUDIES_LOCKED` in `src/lib/case-studies.ts` to `false` publishes the full pages.
 - **Home highlights (6):** document-creation, pdm-ai-chatbot, rfid-garment-tracking, change-management-portal, maemorkratai-tarot, ai-video-pipeline.
 - **Cost savings:** shown per project and in total (D12). All 12 delivered work projects sum to 6,739,610.44 THB per year, shown as "~6.7M". The stats strip keeps that total and the 21 delivered items, including the three projects the site no longer lists (D30); the 9 listed work projects sum to 6,541,788 THB.
 

@@ -8,7 +8,7 @@ type Section = NonNullable<Project["hiddenSections"]>[number];
  * by blurred previews and a contact prompt (decision D31). While false, the
  * full case studies are published.
  */
-export const CASE_STUDIES_LOCKED = false;
+export const CASE_STUDIES_LOCKED = true;
 
 /** The sections a locked case study does not render. */
 export const LOCKED_SECTIONS: readonly Section[] = [
